@@ -1,21 +1,4 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aryan’s engineering portfolio, with project case studies in digital design, embedded systems, and software.">
-<title>Bit-serial logic processor · Aryan</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="shell"><a class="brand" href="./">Aryan</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="https://github.com/aryan47230">GitHub</a></nav></header>
-<main id="main" class="shell case"><p><a href="projects.html#fpga">All FPGA projects</a></p><article class="card" id="logic-processor">
-<p class="label">ECE 385 · RTL control</p>
-<h1>Bit-serial logic processor</h1>
-<p>Extended a 4-bit logic processor to 8 bits in SystemVerilog. The design uses a finite state machine to sequence the registers and reuses a single computation stage across successive bits.</p>
-<details><summary>Design and verification</summary><p>The lab moved from a breadboard implementation to an FPGA design. Simulation and Vivado debug tooling provided ways to inspect the control sequence and the movement of data through the registers.</p></details>
-</article></main>
-<footer class="shell"><span>Aryan</span><a href="https://github.com/aryan47230">GitHub</a></footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bit-serial logic processor | Aryan</title><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="shell mast"><a class="brand" href="./">Aryan<span>.</span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav><button class="theme" type="button" aria-pressed="false" hidden>Dark mode</button></div></header>
+<main id="main" class="shell"><article class="case"><a href="projects.html">All projects</a><p class="eyebrow">FPGA / Digital design</p><h1>Bit-serial logic processor</h1><p class="intro">A processor that reuses one computation stage across successive bits, moving from a 4-bit breadboard design to an 8-bit SystemVerilog version.</p><figure><a href="logic.png"><img src="logic.png" alt="Register, computation, routing and control blocks" decoding="async"></a><figcaption>Block diagram from my ECE 385 logic processor report.</figcaption></figure><section><h2>Datapath</h2><p>Two shift registers hold operands A and B. The computation block selects one of eight bitwise operations. A routing block controls whether the result goes back into A or B or whether register contents are retained or swapped.</p></section><section><h2>Control sequence</h2><p>The control logic sequences register loading and shifts one bit through the datapath on each active cycle. The architectural tradeoff is a smaller reusable computation stage in exchange for additional cycles.</p><figure><a href="state.png"><img src="state.png" alt="State diagram for the logic processor controller" decoding="async"></a><figcaption>Controller state diagram from the logic processor report.</figcaption></figure></section><section><h2>FPGA checks</h2><p>The lab moved from discrete TTL logic to an 8-bit RTL design. Simulation and Vivado debug tooling were used to inspect sequencing and register behavior.</p></section></article></main><footer class="shell"><span>Aryan · Engineering portfolio</span><a href="https://github.com/aryan47230">GitHub</a></footer></body></html>

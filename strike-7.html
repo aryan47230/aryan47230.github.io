@@ -1,30 +1,4 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aryan’s engineering portfolio, with project case studies in digital design, embedded systems, and software.">
-<title>Strike-7 · Aryan</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="shell"><a class="brand" href="./">Aryan</a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="https://github.com/aryan47230">GitHub</a></nav></header>
-<main id="main" class="shell case"><p><a href="projects.html#fpga">All FPGA projects</a></p><article class="feature" id="strike-7">
-<div class="feature-inner">
-<p class="label">ECE 385 final project · Team project</p>
-<h1>Strike-7</h1>
-<p class="lead">Motion-controlled bowling on FPGA</p>
-<p>An I²C input path brings controller data into the design. SystemVerilog handles time-sensitive control and graphics, while the design uses AXI4-Lite to connect programmable logic with MicroBlaze software.</p>
-<ul class="tags" aria-label="Technologies"><li>SystemVerilog</li><li>Vivado</li><li>AXI4-Lite</li><li>I²C</li><li>MicroBlaze</li><li>HDMI</li></ul>
-</div>
-<div class="architecture">
-<p class="label">System architecture</p>
-<ol><li>Controller input <small>I²C</small></li><li>Game control and rendering <small>SystemVerilog</small></li><li>Display output <small>HDMI</small></li></ol>
-<p class="interface">MicroBlaze / C communicates with the programmable logic over AXI4-Lite.</p>
-</div>
-<div class="detail"><h2>Integration work</h2><p>I worked with AXI, I²C, and Vivado on the team project. The AXI register interface defined what the software could read and control while the display and game logic operated in hardware.</p></div>
-</article></main>
-<footer class="shell"><span>Aryan</span><a href="https://github.com/aryan47230">GitHub</a></footer>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strike-7 | Aryan</title><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="shell mast"><a class="brand" href="./">Aryan<span>.</span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a></nav><button class="theme" type="button" aria-pressed="false" hidden>Dark mode</button></div></header>
+<main id="main" class="shell"><article class="case"><a href="projects.html">All projects</a><p class="eyebrow">FPGA / Embedded systems</p><h1>Strike-7</h1><p class="intro">A bowling game designed around a controller, FPGA game logic, and an HDMI display. My team work included AXI, I²C, and Vivado.</p><figure><a href="bowling.png"><img src="bowling.png" alt="Strike-7 architecture diagram showing the controller, game logic and output paths" decoding="async"></a><figcaption>Proposed system architecture from the revised Strike-7 proposal.</figcaption></figure><section><h2>Follow the signal</h2><p>The proposed controller path starts with the Wii Nunchuk. The I²C interface reads input data, and a motion-processing state machine interprets it as game commands. Ball movement and pin interactions belong in the programmable logic, alongside the graphics path that feeds HDMI.</p></section><section><h2>The hardware–software boundary</h2><p>The design uses AXI4-Lite registers to connect MicroBlaze and the gameplay logic. The proposed split puts frame and scoring logic in C and keeps per-frame graphics and game updates in RTL. That separation also makes it possible to bring up graphics and input independently.</p></section><section><h2>Bring-up and verification plan</h2><ol><li>Check controller transactions and decoded input before connecting them to gameplay.</li><li>Exercise aim, release, roll, and reset in simulation with deterministic inputs.</li><li>Check register reads and writes from MicroBlaze and separate software behavior from RTL issues.</li><li>Bring up HDMI and integrate controller, game, and display on the board.</li></ol><p>The diagram and checklist describe the design and verification plan. Hardware demo results are still to be documented here.</p></section></article></main><footer class="shell"><span>Aryan · Engineering portfolio</span><a href="https://github.com/aryan47230">GitHub</a></footer></body></html>
