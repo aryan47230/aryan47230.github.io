@@ -55,3 +55,15 @@ footer { margin-top:4rem; border-top:1px solid var(--rule); color:var(--muted); 
 .flowcard:hover {border-color:var(--accent)}
 .topiclinks {border-top:1px solid var(--rule);padding-top:1.25rem;margin-top:2.5rem}
 @media(max-width:650px){.homehero{grid-template-columns:1fr}}
+
+.titlecard{border:1px solid var(--rule);background:var(--paper);border-radius:.45rem;overflow:hidden}
+.titlecard>a{display:block;color:inherit;text-decoration:none;height:100%}
+.titlecard img{display:block;aspect-ratio:16/9;width:100%;height:auto;object-fit:contain;background:white;border-bottom:1px solid var(--rule)}
+.cardcopy{padding:1.1rem 1.3rem}.cardcopy h2{margin:.25em 0}.cardcopy p:last-child{color:var(--muted)}
+.titlecard:hover h2,.titlecard:focus-within h2{color:var(--accent)}
+.titlecard a:focus-visible{outline-offset:-4px}
+.specs{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0}.specs li{font:.875rem ui-monospace,monospace;border:1px solid var(--rule);padding:.4rem .55rem}
+.pipeline{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}caption{text-align:left;margin-bottom:.4rem;color:var(--muted)}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--rule)}
+.delay-chart>div{display:grid;grid-template-columns:7rem minmax(2rem,1fr) auto;align-items:center;gap:.5rem;margin:.5rem 0}.delay-chart meter{width:100%}.delay-chart span:last-child{font-family:ui-monospace,monospace}
+@media(max-width:650px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}}
