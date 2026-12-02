@@ -46,3 +46,12 @@ dd { margin:0 0 .75rem; }
 footer { margin-top:4rem; border-top:1px solid var(--rule); color:var(--muted); }
 @media(max-width:650px) { .grid { grid-template-columns:1fr; } .mast { gap:.65rem; } }
 
+
+.homehero {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1rem,4vw,3rem)}
+.homehero figure {margin:0}
+.flow {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;padding:0;margin:1.25rem 0}
+.flow li {display:grid;place-items:center;text-align:center;background:var(--paper);border:1px solid var(--rule);padding:.65rem .35rem;min-height:3.2rem;color:var(--ink)}
+.flowcard {display:grid;align-items:center;aspect-ratio:16/10;background:var(--surface);border:1px solid var(--rule);padding:1rem;text-decoration:none}
+.flowcard:hover {border-color:var(--accent)}
+.topiclinks {border-top:1px solid var(--rule);padding-top:1.25rem;margin-top:2.5rem}
+@media(max-width:650px){.homehero{grid-template-columns:1fr}}
