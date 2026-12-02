@@ -3,54 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aryan’s engineering portfolio. Selected work in FPGA design, RTL verification, and hardware–software integration.">
-<title>Aryan · Engineering Portfolio</title>
+<meta name="description" content="Aryan’s engineering portfolio, with project case studies in digital design, embedded systems, and software.">
+<title>Engineering portfolio · Aryan</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="shell"><a class="brand" href="./">Aryan</a><nav aria-label="Main"><a href="#fpga">Projects</a><a href="https://github.com/aryan47230">GitHub</a></nav></header>
+<header class="shell"><a class="brand" href="./">Aryan</a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="https://github.com/aryan47230">GitHub</a></nav></header>
 <main id="main" class="shell">
-<section class="hero" aria-labelledby="name">
-<p class="label">University of Illinois Urbana-Champaign</p>
-<h1 id="name">Aryan<span>.</span></h1>
-<p class="intro">I build and debug digital systems where hardware and software meet.</p>
-<a class="button" href="#fpga">Explore selected work</a>
-</section>
-<section id="fpga" aria-labelledby="projects">
-<p class="label">Selected work</p>
-<h2 id="projects">FPGA &amp; Digital Design</h2>
-<article class="feature" id="strike-7">
-<div class="feature-inner">
-<p class="label">ECE 385 final project · Team project</p>
-<h3>Strike-7</h3>
-<p class="lead">Motion-controlled bowling on FPGA</p>
-<p>An I²C input path brings controller data into the design. SystemVerilog handles time-sensitive control and graphics, while the design uses AXI4-Lite to connect programmable logic with MicroBlaze software.</p>
-<ul class="tags" aria-label="Technologies"><li>SystemVerilog</li><li>Vivado</li><li>AXI4-Lite</li><li>I²C</li><li>MicroBlaze</li><li>HDMI</li></ul>
-</div>
-<div class="architecture">
-<p class="label">System architecture</p>
-<ol><li>Controller input <small>I²C</small></li><li>Game control and rendering <small>SystemVerilog</small></li><li>Display output <small>HDMI</small></li></ol>
-<p class="interface">MicroBlaze / C communicates with the programmable logic over AXI4-Lite.</p>
-</div>
-<div class="detail"><h4>Integration work</h4><p>I worked with AXI, I²C, and Vivado on the team project. The AXI register interface defined what the software could read and control while the display and game logic operated in hardware.</p></div>
-</article>
-<div class="grid">
-<article class="card" id="adders">
-<p class="label">ECE 385 · FPGA arithmetic</p>
-<h3>16-bit adder tradeoffs</h3>
-<p>Compared ripple-carry, carry-select, and carry-lookahead designs in SystemVerilog. The experiment exercised the same addition across three architectures and traced how carry handling affected FPGA timing and resource use.</p>
-<details><summary>Design and verification</summary><p>The ripple-carry design scaled the supplied 4-bit building block to 16 bits. The comparison used RTL simulation, Vivado synthesis and implementation, and critical-path and utilization reports.</p></details>
-</article>
-<article class="card" id="logic-processor">
-<p class="label">ECE 385 · RTL control</p>
-<h3>Bit-serial logic processor</h3>
-<p>Extended a 4-bit logic processor to 8 bits in SystemVerilog. The design uses a finite state machine to sequence the registers and reuses a single computation stage across successive bits.</p>
-<details><summary>Design and verification</summary><p>The lab moved from a breadboard implementation to an FPGA design. Simulation and Vivado debug tooling provided ways to inspect the control sequence and the movement of data through the registers.</p></details>
-</article>
-</div>
-</section>
-</main>
+<section class="hero"><p class="label">University of Illinois Urbana-Champaign</p>
+<h1>Aryan<span>.</span></h1><p class="intro">Engineering across hardware and software.</p>
+<p class="lede">I’m interested in how a system moves from a design on paper to something you can run, test, and debug.</p>
+<a class="button" href="projects.html">Explore projects</a></section>
+<section id="fpga"><p class="label">Featured case study</p><h2>Strike-7</h2>
+<p class="lede">An FPGA bowling project that brings controller input, programmable logic, and embedded software into the same design.</p>
+<p><a href="strike-7.html">Read the case study</a> · <a href="projects.html#fpga">Browse FPGA &amp; Digital Design</a></p></section></main>
 <footer class="shell"><span>Aryan</span><a href="https://github.com/aryan47230">GitHub</a></footer>
 </body>
 </html>

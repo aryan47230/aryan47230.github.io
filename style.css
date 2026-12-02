@@ -40,3 +40,13 @@ article p { color: #c7d1d6; }
 summary { cursor: pointer; color: #a9f0d0; }
 footer { margin-top: 4rem; border-top: 1px solid #334249; border-bottom: 0; }
 @media (max-width: 670px) { .feature, .grid { grid-template-columns: 1fr; } }
+
+.page-intro { padding-block: clamp(2rem, 6vw, 4.5rem) 2rem; }
+.page-intro h1, .case h1 { font-size: clamp(2.35rem, 7vw, 5rem); letter-spacing: -.055em; }
+.lede { max-width: 65ch; color: #c7d1d6; font-size: 1.15rem; }
+.topic { margin-top: 3rem; scroll-margin-top: 1rem; }
+.case { padding-top: 1.5rem; }
+.case-link { grid-column: 1 / -1; margin: 0; padding: 1rem clamp(1rem, 3.6vw, 2.35rem); }
+.card .case-link { padding: 1rem 0 0; }
+header nav, .page-intro nav { flex-wrap: wrap; }
+header nav [aria-current] { color: #fff; }
