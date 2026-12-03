@@ -1,4 +1,234 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engineering portfolio | Aryan</title><meta name="description" content="Aryan studies electrical engineering and computer science at UIUC."><meta property="og:title" content="Engineering portfolio | Aryan"><meta property="og:description" content="Aryan studies electrical engineering and computer science at UIUC."><meta property="og:image" content="https://aryan47230.github.io/bowling.png"><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="shell mast"><a class="brand" href="./">Aryan<span>.</span></a><nav aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a></nav><button class="theme" type="button" aria-pressed="false" hidden>Dark mode</button></div></header>
-<main id="main" class="shell"><div class="hero"><p class="eyebrow">Electrical Engineering · UIUC</p><h1>Aryan<span>.</span></h1><p class="intro">I build and debug systems where hardware meets software.</p><a class="action" href="projects.html">Explore my work</a></div><section id="fpga"><h2>Selected work</h2><div class="grid"><article class="titlecard"><a href="strike-7.html"><img src="strike-urbana-screen.jpg" width="1284" height="824" alt="Strike Urbana game mode menu and bowling lane" loading="lazy" decoding="async"><div class="cardcopy"><p class="eyebrow">Fall 2026 · ECE 385</p><h2>Strike Urbana</h2><p>Motion input, game logic, and HDMI output on an FPGA.</p></div></a></article><article class="titlecard"><a href="ml-labs.html"><img src="vision.png" width="1132" height="895" alt="Segmentation predictions on sample scenes" loading="lazy" decoding="async"><div class="cardcopy"><p class="eyebrow">Fall 2026 · ECE 364</p><h2>Machine learning lab notebook</h2><p>Four visual studies on optimization, regression, segmentation, and sequence models.</p></div></a></article></div><p><a href="hardware.html">Explore the full FPGA collection</a></p></section><section class="topiclinks"><h2>More areas</h2><p>Software and embedded project collections are coming soon.</p></section></main><footer class="shell"><span>Aryan · Engineering portfolio</span><span><a href="https://www.linkedin.com/in/aryan-aryan-172203233/">LinkedIn</a> · <a href="https://github.com/aryan47230">GitHub</a></span></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aryan | FPGA &amp; Digital Design</title>
+<meta name="description" content="Aryan studies Electrical Engineering at UIUC and builds FPGA systems in SystemVerilog: processors, AXI4-Lite peripherals, HDMI video pipelines, and timing-driven datapaths.">
+<meta property="og:title" content="Aryan | FPGA &amp; Digital Design">
+<meta property="og:description" content="RTL, AXI4-Lite integration, HDMI video and timing analysis on AMD FPGAs. UIUC Electrical Engineering.">
+<meta property="og:image" content="https://aryan47230.github.io/aryan.jpg">
+<meta name="theme-color" content="#c2410c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="shell mast"><a class="brand" href="./">Aryan<span>.</span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a></nav><button class="theme" type="button" aria-pressed="false" hidden>Dark mode</button></div></header>
+
+<main id="main" class="shell">
+
+  <!-- ============ Hero ============ -->
+  <section class="home-hero">
+    <div>
+      <p class="kicker rise">Electrical Engineering · CS minor · UIUC</p>
+      <h1 class="rise" style="--d:.08s">Hi, I'm Aryan<span>.</span></h1>
+      <p class="role rise" style="--d:.16s" aria-label="FPGA and digital design engineer">&gt; <span class="typed" data-roles='["FPGA & digital design","SystemVerilog RTL","AXI4-Lite integration","timing closure in Vivado","hardware bring-up"]'>FPGA &amp; digital design</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="intro rise" style="--d:.24s">I build hardware that has to agree with software: processor datapaths, memory-mapped AXI peripherals, and HDMI video pipelines on AMD FPGAs. I like the part where a design works in simulation and then has to work on the bench.</p>
+      <p class="status rise" style="--d:.32s"><span class="dot" aria-hidden="true"></span>Looking for FPGA / digital design internships for Spring and Summer 2027.</p>
+      <div class="btns rise" style="--d:.4s">
+        <a class="btn primary" href="#work">See my FPGA work</a>
+        <a class="btn" href="https://www.linkedin.com/in/aryan-aryan-172203233/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/aryan47230"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    <figure class="portrait rise" style="--d:.2s">
+      <div class="frame"><img src="aryan.jpg" width="800" height="800" alt="Portrait of Aryan, smiling, wearing glasses and a white T-shirt"></div>
+      <figcaption><span>U_ARYAN · rev 2026</span><span>Urbana-Champaign, IL</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Stats ============ -->
+  <div class="stats" aria-label="Highlights">
+    <div><b>4.611<small> ns</small></b><span>16-bit CLA critical path, down 35% from ripple carry</span></div>
+    <div><b>640×480</b><span>HDMI raster at a 25 MHz pixel clock</span></div>
+    <div><b>AXI4-Lite</b><span>custom peripheral packaged for MicroBlaze</span></div>
+    <div><b>5<small> builds</small></b><span>FPGA designs taken from RTL to the board</span></div>
+  </div>
+
+  <!-- ============ About / signal ============ -->
+  <section class="block" id="about">
+    <div class="twocol">
+      <div>
+        <div class="sechead">
+          <p class="kicker">01 · About</p>
+          <h2>From fixed logic to working silicon</h2>
+        </div>
+        <p>I'm an Electrical Engineering student at the University of Illinois Urbana-Champaign with a Computer Science minor. Most of my recent work is in ECE 385 (Digital Systems Laboratory), where I've gone from a breadboarded 4-bit logic processor to a multi-cycle LC-3 CPU, a MicroBlaze system with a custom AXI4-Lite HDMI text controller, and a team FPGA game that reads a motion controller over I²C.</p>
+        <p>What I enjoy most is the full loop: write the RTL, prove it in simulation, read the timing report, find the slow path, then flash the board and check that what's on the screen matches what the waveform promised.</p>
+        <div class="wave" data-wave>
+          <div class="wave-top"><span><b>AXI4-Lite write</b> · the handshake behind my HDMI text controller</span><span>hover or tap to probe</span></div>
+          <div class="wave-plot"></div>
+          <div class="wave-read" aria-live="polite"></div>
+          <p class="wave-note">Shaded beats are where VALID and READY are both high, so the transfer happens on that clock edge.</p>
+        </div>
+      </div>
+      <dl class="facts">
+        <div><dt>Degree</dt><dd>B.S. Electrical Engineering<br>Computer Science minor</dd></div>
+        <div><dt>School</dt><dd>University of Illinois Urbana-Champaign</dd></div>
+        <div><dt>Graduation</dt><dd>Expected May 2028</dd></div>
+        <div><dt>Focus</dt><dd>FPGA design, RTL, SoC integration, timing</dd></div>
+        <div><dt>Toolchain</dt><dd>Vivado, Vivado Simulator, SystemVerilog</dd></div>
+        <div><dt>Coursework</dt><dd>Digital Systems Lab (ECE 385), Signal Processing, Computer Systems, Data Structures, Machine Learning (ECE 364)</dd></div>
+        <div><dt>Location</dt><dd>Champaign, Illinois</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ Skills ============ -->
+  <section class="block" id="skills">
+    <div class="sechead">
+      <p class="kicker">02 · Toolkit</p>
+      <h2>What I work with</h2>
+      <p>Highlighted items are the ones I've used most on real designs.</p>
+    </div>
+    <div class="skills">
+      <article class="skill">
+        <h3><i>RTL</i>Digital design</h3>
+        <p>Datapaths, control FSMs, and memory-mapped interfaces.</p>
+        <ul class="chips"><li class="hot">SystemVerilog</li><li class="hot">FSMs</li><li class="hot">Multi-cycle datapaths</li><li>Verilog</li><li>Carry-lookahead / select</li><li>Dual-port BRAM</li></ul>
+      </article>
+      <article class="skill">
+        <h3><i>SOC</i>Integration &amp; IP</h3>
+        <p>Packaging custom IP and connecting it to a soft processor.</p>
+        <ul class="chips"><li class="hot">AXI4-Lite</li><li class="hot">MicroBlaze</li><li>Vivado IP Integrator</li><li>I²C</li><li>GPIO</li><li>HDMI / VGA timing</li><li>Clocking IP</li></ul>
+      </article>
+      <article class="skill">
+        <h3><i>STA</i>Verification &amp; timing</h3>
+        <p>Proving behavior first, then checking it meets timing.</p>
+        <ul class="chips"><li class="hot">Vivado Simulator</li><li class="hot">Testbenches</li><li class="hot">Critical-path analysis</li><li>Utilization reports</li><li>Vivado debug tools</li><li>Waveform tracing</li></ul>
+      </article>
+      <article class="skill">
+        <h3><i>FLOW</i>Build &amp; bring-up</h3>
+        <p>Synthesis through bitstream, then debugging on the board.</p>
+        <ul class="chips"><li class="hot">Synthesis / P&amp;R</li><li class="hot">Bitstream + flashing</li><li>Board bring-up</li><li>Breadboard TTL logic</li></ul>
+      </article>
+      <article class="skill">
+        <h3><i>SW</i>Software side</h3>
+        <p>Enough software to meet the hardware halfway.</p>
+        <ul class="chips"><li class="hot">C on MicroBlaze</li><li class="hot">Python</li><li>REST / JSON pipelines</li><li>ROS 2</li><li>Arduino</li></ul>
+      </article>
+      <article class="skill">
+        <h3><i>DSP</i>Signals &amp; data</h3>
+        <p>Image and sequence data, from math model to implementation.</p>
+        <ul class="chips"><li>Signal processing</li><li>Image segmentation</li><li>Sequence models</li><li>Regression / optimization</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Work ============ -->
+  <section class="block" id="work">
+    <div class="sechead">
+      <p class="kicker">03 · Selected work</p>
+      <h2>FPGA &amp; digital design projects</h2>
+      <p>Each one has a full write-up with block diagrams, waveforms, and what I'd check next.</p>
+    </div>
+    <div class="grid">
+      <article class="titlecard feature"><a href="fpga-video.html">
+        <img src="video-pipeline.png" width="900" height="408" alt="AXI and dual-port video memory connected to the HDMI text pipeline" loading="lazy" decoding="async">
+        <div class="cardcopy">
+          <p class="eyebrow">ECE 385 · Labs 6–7 · Featured</p>
+          <h2>AXI4-Lite HDMI text controller</h2>
+          <p>Packaged a custom AXI4-Lite peripheral for a MicroBlaze system that renders an 80×30 color text display over HDMI. Moved video memory to dual-port BRAM so the bus and the renderer never fight over it.</p>
+          <ul class="specs"><li>AXI4-Lite</li><li>MicroBlaze</li><li>Dual-port BRAM</li><li>640×480 @ 25 MHz</li></ul>
+          <span class="more">Read the case study</span>
+        </div>
+      </a></article>
+      <article class="titlecard"><a href="strike-7.html">
+        <img src="strike-urbana-screen.jpg" width="1284" height="824" alt="Strike Urbana game mode menu and bowling lane" loading="lazy" decoding="async">
+        <div class="cardcopy">
+          <p class="eyebrow">ECE 385 · Final project · Team</p>
+          <h2>Strike Urbana</h2>
+          <p>FPGA bowling game: Wii Nunchuk motion over I²C in, HDMI graphics out, with scoring in C on MicroBlaze talking to the RTL through AXI4-Lite registers.</p>
+          <ul class="specs"><li>I²C</li><li>AXI4-Lite</li><li>HDMI</li><li>Vivado</li></ul>
+          <span class="more">Watch the demo</span>
+        </div>
+      </a></article>
+      <article class="titlecard"><a href="slc3.html">
+        <img src="lc3-datapath.png" width="1233" height="1307" alt="SLC-3.2 CPU datapath and control unit" loading="lazy" decoding="async">
+        <div class="cardcopy">
+          <p class="eyebrow">ECE 385 · Lab 5</p>
+          <h2>SLC-3.2 processor</h2>
+          <p>A multi-cycle LC-3 subset in SystemVerilog: shared 16-bit datapath, register file, ALU, and the fetch-decode-execute control FSM, verified with program-level simulation.</p>
+          <ul class="specs"><li>SystemVerilog</li><li>FSM control</li><li>16-bit datapath</li></ul>
+          <span class="more">See the datapath</span>
+        </div>
+      </a></article>
+      <article class="titlecard"><a href="adders.html">
+        <img src="adder.png" width="866" height="502" alt="Hierarchical carry-lookahead adder architecture" loading="lazy" decoding="async">
+        <div class="cardcopy">
+          <p class="eyebrow">ECE 385 · Timing study</p>
+          <h2>16-bit adder tradeoffs</h2>
+          <p>Ripple, carry-select, and carry-lookahead adders implemented and compared using Vivado post-implementation timing and utilization.</p>
+          <p class="metric"><b>7.121 → 4.611 ns</b> for +23 LUTs</p>
+          <span class="more">Compare the paths</span>
+        </div>
+      </a></article>
+      <article class="titlecard"><a href="logic-processor.html">
+        <img src="logic.png" width="1476" height="1085" alt="Register, computation, routing, and control blocks" loading="lazy" decoding="async">
+        <div class="cardcopy">
+          <p class="eyebrow">ECE 385 · Logic processor</p>
+          <h2>Bit-serial logic processor</h2>
+          <p>One reusable compute stage applied bit by bit, built first in discrete TTL on a breadboard and then rebuilt as 8-bit SystemVerilog.</p>
+          <ul class="specs"><li>TTL → RTL</li><li>Shift registers</li><li>Control FSM</li></ul>
+          <span class="more">Open the write-up</span>
+        </div>
+      </a></article>
+    </div>
+    <p style="margin-top:1.5rem"><a href="projects.html">All projects, including machine learning →</a></p>
+  </section>
+
+  <!-- ============ Experience ============ -->
+  <section class="block" id="experience">
+    <div class="sechead">
+      <p class="kicker">04 · Experience</p>
+      <h2>Where I've worked</h2>
+    </div>
+    <ol class="timeline">
+      <li>
+        <p class="when">Fall 2026</p>
+        <h3>Digital Systems Laboratory (ECE 385)</h3>
+        <p class="org">University of Illinois · FPGA coursework and team project</p>
+        <p>Designed, simulated, and brought up SystemVerilog designs on the Urbana FPGA board, from adders and a CPU to MicroBlaze SoCs with custom AXI4-Lite IP and HDMI output.</p>
+      </li>
+      <li>
+        <p class="when">Sep 2025 – Dec 2025</p>
+        <h3>Undergraduate Researcher</h3>
+        <p class="org">University of Illinois</p>
+        <p>Built an inventory analytics pipeline fed by shelf telemetry from an Arduino and wired reorder logic into Node-RED. <a href="inventory.html">Case study</a></p>
+      </li>
+      <li>
+        <p class="when">Autonomous team</p>
+        <h3>Autonomous Team Member</h3>
+        <p class="org">Illini EVConcept</p>
+        <p>Worked on ROS 2 perception and path planning and used Gazebo and RViz to inspect simulated vehicle behavior. <a href="evconcept.html">Case study</a></p>
+      </li>
+      <li>
+        <p class="when">CS 124 Honors</p>
+        <h3>Project Manager</h3>
+        <p class="org">NutriIllini · six-person team</p>
+        <p>Led the team building an Android dining-hall nutrition app and wrote the menu data pipeline. <a href="nutriillini.html">Case study</a></p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="block" id="contact">
+    <div class="contact">
+      <div>
+        <p class="kicker">05 · Contact</p>
+        <h2>Let's build something that meets timing.</h2>
+        <p>I'm looking for FPGA, RTL, and hardware validation internships. The fastest way to reach me is LinkedIn.</p>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="https://www.linkedin.com/in/aryan-aryan-172203233/">Message me on LinkedIn</a>
+        <a class="btn" href="https://github.com/aryan47230">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="shell"><span>© 2026 Aryan · Built by hand, no framework</span><span><a href="https://www.linkedin.com/in/aryan-aryan-172203233/">LinkedIn</a> · <a href="https://github.com/aryan47230">GitHub</a></span></footer>
+</body>
+</html>
