@@ -1,4 +1,74 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16-bit adder tradeoffs | Aryan</title><meta name="description" content="Vivado timing, utilization and estimated power for three adder designs."><meta property="og:title" content="16-bit adder tradeoffs | Aryan"><meta property="og:description" content="Vivado timing, utilization and estimated power for three adder designs."><meta property="og:image" content="https://aryan47230.github.io/adder.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="shell mast"><a class="brand" href="./">Aryan<span>.</span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a></nav><button class="theme" type="button" aria-pressed="false" hidden>Dark mode</button></div></header>
-<main id="main" class="shell"><article class="case"><a href="projects.html">All projects</a><p class="eyebrow">FPGA / Digital design</p><h1>16-bit adder tradeoffs</h1><p class="intro">Three circuits compute the same sum. Their carry paths tell three different timing stories.</p><figure><a href="adder.png"><img src="adder.png" alt="Hierarchical carry-lookahead diagram" decoding="async"></a><figcaption>Hierarchical carry-lookahead architecture from my ECE 385 report.</figcaption></figure><section><h2>What the carry path costs</h2><div class="tablewrap"><table><caption>Vivado post-implementation comparison</caption><thead><tr><th scope="col">Architecture</th><th scope="col">Path delay</th><th scope="col">LUTs</th><th scope="col">Est. power</th></tr></thead><tbody><tr><th scope="row">Ripple carry</th><td>7.121 ns</td><td>88</td><td>84 mW</td></tr><tr><th scope="row">Carry select</th><td>5.705 ns</td><td>95</td><td>83 mW</td></tr><tr><th scope="row">Carry lookahead</th><td>4.611 ns</td><td>111</td><td>83 mW</td></tr></tbody></table></div><div class="delay-chart"><p><strong>Critical-path delay</strong> · Smaller is better</p><div><span>Ripple carry</span><meter min="0" max="8" value="7.121" aria-label="Ripple carry, path delay in nanoseconds">7.121</meter><span>7.121 ns</span></div><div><span>Carry select</span><meter min="0" max="8" value="5.705" aria-label="Carry select, path delay in nanoseconds">5.705</meter><span>5.705 ns</span></div><div><span>Carry lookahead</span><meter min="0" max="8" value="4.611" aria-label="Carry lookahead, path delay in nanoseconds">4.611</meter><span>4.611 ns</span></div></div><p>Carry lookahead reduced the reported path delay by about 35% at the cost of 23 extra LUTs. Ripple carry waits for carries to propagate. Carry select computes alternatives in parallel, then selects the correct result. Lookahead computes group carries in advance.</p><p>Each design was implemented separately in Vivado. Power figures are low-confidence tool estimates and do not establish a meaningful power difference.</p></section><section><h2>Carry paths</h2><dl><dt>Ripple carry</dt><dd>Scale the supplied 4-bit building block to 16 bits. Carry moves serially from one stage to the next.</dd><dt>Carry select</dt><dd>Compute candidate upper sums for both carry-in values and select the appropriate result.</dd><dt>Carry lookahead</dt><dd>Combine bit-level propagate and generate signals into group signals that determine the carry between 4-bit blocks.</dd></dl></section><section><h2>Verification</h2><p>Compare the same addition across the three implementations in RTL simulation. Then use Vivado implementation reports to compare utilization and trace the critical path through the mapped logic.</p><figure><a href="waveform.png"><img src="waveform.png" alt="Annotated simulation waveform of the 16-bit ripple-carry adder" decoding="async"></a><figcaption>Annotated RTL waveform from the lab report.</figcaption></figure></section><section><h2>Timing evidence</h2><figure><a href="critical-path.png"><img src="critical-path.png" alt="Highlighted carry-lookahead critical path in Vivado" decoding="async"></a><figcaption>Vivado view of the implemented carry-lookahead critical path.</figcaption></figure></section></article></main><footer class="shell"><span>Aryan · Engineering portfolio</span><span><a href="https://www.linkedin.com/in/aryan-aryan-172203233/">LinkedIn</a> · <a href="https://github.com/aryan47230">GitHub</a></span></footer></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16-bit adder tradeoffs | Aryan</title>
+<meta name="description" content="Ripple-carry, carry-select and carry-lookahead adders implemented separately and compared with Vivado post-implementation timing and utilization.">
+<meta property="og:title" content="16-bit adder tradeoffs | Aryan">
+<meta property="og:description" content="Ripple-carry, carry-select and carry-lookahead adders implemented separately and compared with Vivado post-implementation timing and utilization.">
+<meta property="og:image" content="https://aryan47230.github.io/adder.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e84a27">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('aryan-theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=61443b0d">
+<script src="site.js?v=61443b0d" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="mark" href="index.html" aria-label="Aryan, home"><i>A</i>aryan.dev</a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="tools">
+<button class="iconbtn theme" type="button" aria-label="Toggle dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button class="iconbtn menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div><div class="progress"></div></header><main id="main"><section class="band"><svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M-20 120H300l40 40h260l30-30h220"/><circle cx="850" cy="130" r="4"/>
+<path d="M1460 90H1180l-40 40H980l-30 30H820"/><circle cx="820" cy="160" r="4"/>
+<path d="M-20 470H180l50-50h190l40 40h160"/><circle cx="620" cy="460" r="4"/>
+<path d="M1460 520H1250l-60-60H1040l-30 30H900"/><circle cx="900" cy="490" r="4"/>
+<path d="M1100 -20V60l40 40v120l-30 30v90"/><circle cx="1110" cy="340" r="4"/>
+<path d="M260 660V560l-40-40V380"/><circle cx="220" cy="380" r="4"/>
+</svg><div class="wrap"><div class="pagehero"><div><div class="crumbs rise"><a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>Adder tradeoffs</span></div><p class="kicker rise" style="--d:.05s">ECE 385 · Timing study</p><h1 class="rise" style="--d:.1s">16-bit adder tradeoffs</h1><p class="lede rise" style="--d:.18s">Ripple-carry, carry-select and carry-lookahead adders implemented separately and compared with Vivado post-implementation timing and utilization.</p><div class="rise" style="--d:.26s"><ul class="tags"><li>SystemVerilog</li><li>STA</li><li>Critical path</li><li>Vivado</li></ul><dl class="meta"><div><dt>Course</dt><dd>ECE 385</dd></div><div><dt>Term</dt><dd>Fall 2026</dd></div><div><dt>Result</dt><dd>−35% delay</dd></div><div><dt>Tool</dt><dd>Vivado</dd></div></dl></div></div><figure class="cover rise" style="--d:.2s"><img src="adder.png" width="866" height="502" alt="Hierarchical carry-lookahead adder architecture" style="view-transition-name:p-adders"></figure></div></div></section><div class="wrap"><div class="case"><aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span><a href="#question">The question</a><a href="#results">Results</a><a href="#paths">Carry paths</a><a href="#evidence">Timing evidence</a></nav></aside><article class="content">
+<section id="question" data-toc="The question">
+<span class="sn">01 · Question</span><h2>Same sum, three timing stories</h2>
+<p data-a="up">Three circuits compute the same 16-bit sum. The difference is how the carry travels, and that sets the critical path. I implemented each design separately in Vivado and compared the post-implementation reports.</p>
+<figure data-a="up"><a class="fig" href="adder.png"><img src="adder.png" width="866" height="502" alt="Hierarchical carry-lookahead diagram" loading="lazy" decoding="async"></a><figcaption>Hierarchical carry-lookahead architecture from my ECE 385 report.</figcaption></figure>
+</section>
+<section id="results" data-toc="Results">
+<span class="sn">02 · Results</span><h2>What the carry path costs</h2>
+<div class="bars" data-a="up"><h3>Critical-path delay · shorter is better</h3>
+<div class="row"><span>Ripple carry</span><div class="track"><div class="fill" style="--w:89"></div></div><span class="v">7.121 ns</span></div>
+<div class="row"><span>Carry select</span><div class="track"><div class="fill" style="--w:71.3"></div></div><span class="v">5.705 ns</span></div>
+<div class="row best"><span>Carry lookahead</span><div class="track"><div class="fill" style="--w:57.6"></div></div><span class="v">4.611 ns</span></div>
+</div>
+<div class="tablewrap" data-a="up"><table class="data"><caption>Vivado post-implementation comparison</caption><thead><tr><th>Architecture</th><th>Path delay</th><th>LUTs</th><th>Est. power</th></tr></thead><tbody>
+<tr><td>Ripple carry</td><td>7.121 ns</td><td>88</td><td>84 mW</td></tr>
+<tr><td>Carry select</td><td>5.705 ns</td><td>95</td><td>83 mW</td></tr>
+<tr class="best"><td>Carry lookahead</td><td>4.611 ns</td><td>111</td><td>83 mW</td></tr></tbody></table></div>
+<div class="callout" data-a="up"><p>Carry lookahead cut the reported path delay by about <b>35%</b> for <b>23 extra LUTs</b>. Power figures are low-confidence tool estimates and don't show a meaningful difference.</p></div>
+</section>
+<section id="paths" data-toc="Carry paths">
+<span class="sn">03 · Architectures</span><h2>How each carry moves</h2>
+<dl class="defs">
+<div data-a="up"><dt>Ripple carry</dt><dd>Scale the supplied 4-bit block to 16 bits. The carry moves serially from one stage to the next, so delay grows with width.</dd></div>
+<div data-a="up"><dt>Carry select</dt><dd>Compute candidate upper sums for both carry-in values in parallel, then select the right one when the real carry arrives.</dd></div>
+<div data-a="up"><dt>Carry lookahead</dt><dd>Combine bit-level propagate and generate signals into group signals that determine the carry between 4-bit blocks in advance.</dd></div>
+</dl>
+</section>
+<section id="evidence" data-toc="Timing evidence">
+<span class="sn">04 · Evidence</span><h2>Simulation and timing evidence</h2>
+<p data-a="up">The same additions ran through all three implementations in RTL simulation first. Then I traced the critical path through the mapped logic in the implementation view.</p>
+<figure data-a="up"><a class="fig" href="waveform.png"><img src="waveform.png" width="1400" height="491" alt="Annotated simulation waveform of the 16-bit ripple-carry adder" loading="lazy" decoding="async"></a><figcaption>Annotated RTL waveform from the lab report.</figcaption></figure>
+<figure data-a="up"><a class="fig" href="critical-path.png"><img src="critical-path.png" width="540" height="897" alt="Highlighted carry-lookahead critical path in Vivado" loading="lazy" decoding="async"></a><figcaption>Vivado view of the implemented carry-lookahead critical path.</figcaption></figure>
+</section>
+<nav class="pn" aria-label="More projects"><a class="prev" href="slc3.html" data-a="left"><span>← Previous</span><b>SLC-3.2 processor</b></a><a class="next" href="logic-processor.html" data-a="right"><span>Next →</span><b>Bit-serial logic processor</b></a></nav></article></div></div></main><footer class="foot"><div class="wrap row">
+<a class="mark" href="index.html"><i>A</i>Aryan · FPGA &amp; digital design</a>
+<nav aria-label="Footer"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="https://www.linkedin.com/in/aryan-aryan-172203233/">LinkedIn</a><a href="https://github.com/aryan47230">GitHub</a></nav>
+<span>© 2026 Aryan · hand-built, no framework</span>
+</div></footer>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</body>
+</html>
