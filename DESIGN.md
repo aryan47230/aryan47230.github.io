@@ -1,77 +1,61 @@
-# Portfolio design plan
+# Portfolio design plan · v3 (story-first)
 
-Working notes for rebuilding aryan47230.github.io. Every page follows this file.
-Target reader: a hiring engineer for FPGA / digital design roles (e.g. Rivian HIL FPGA intern).
+Working notes for aryan47230.github.io. Every page follows this file.
 
-## References and what we take from each
+## What changed from v2 and why
 
-| | mirzamalikbaig.github.io | sarthakgupta.github.io |
-|---|---|---|
-| Take | Two-column sections: sticky numbered label on the left, content on the right | Full-bleed colored hero band with the photo on the right |
-| Take | Stats strip with numbers that count up | "I'm" + big name + typed role line |
-| Take | Interactive timing diagram with a value column and cursor | Header that is transparent over the band, turns solid + shadow on scroll |
-| Take | Skills matrix: skill × project, filled squares | Zig-zag center-line timeline, items slide in from left / right |
-| Take | Project write-ups: tag line, title, bullets, side panel with bars | Project filter tabs (All / category) with animated re-flow |
-| Take | Reading-progress hairline under the header, nav highlights current section | Section header: short rule + small caps eyebrow, then big title |
-| Take | Portrait with corner brackets, clip-path "unwrap" on load | Every block animates in (fadeInUp, zoomIn, slideInLeft/Right) |
-| Take | Archivo (wide display) + IBM Plex Sans/Mono, warm paper + dark mode | Back-to-top button, lightbox on figures |
-| Skip | — | Preloader spinner, jQuery/Bootstrap, invented skill percentages |
+v2 was an FPGA lab notebook: timing diagrams, lab figures, RTL detail on every page. Aryan's feedback:
+it reads narrow and the lab figures are filler. His real range is **hardware ↔ AI**: embedded firmware,
+autonomy, validation, full-stack leadership, plus ECE 385 / ECE 364.
 
-## Visual system
+v3 rules:
+1. **Stories, not notes.** Every experience page reads like a short article: the problem, what made it hard,
+   what Aryan did, what broke, what he'd do next. Facts from LinkedIn + resume only.
+2. **One showcase.** Strike Urbana (ECE 385 final project) is the hero project. Two more are direct links on
+   the home page: **LoRa voice radio** (EV Concept embedded) and **YOLOv8 autonomy stack** (EV Concept autonomy).
+3. **Visuals that explain.** Real photos/videos from the team Discords and the bench. Where there is no photo,
+   draw the system as an inline SVG diagram (signal chain, ROS graph). No lab-report screenshots as decoration.
+4. **The resume is generated for the role.** `/resume.html?role=<id>` renders a one-page, printable resume from
+   the same data, choosing and ordering bullets by role tags. No single "portfolio resume".
+5. **Lenses, not separate sites.** Home leads with the through-line (*building where hardware meets AI*),
+   role pages (`/for/<role>`) reorder the same content for a recruiter.
+6. NDA: BeaconMedaes internship is described only at resume level (no screenshots, no internals).
 
-- **Fonts**: Archivo (display, `font-stretch` 112–125%), IBM Plex Sans (body), IBM Plex Mono (labels, data).
-- **Accent**: Illini orange `#e84a27` (band), text accent `#c2381a` light / `#ff7a52` dark. Teal `#0f766e` / `#5eead4` for signals.
-- **Paper**: light `#f4f2ec` / sheet `#fbfaf6`; dark `#0d0f11` / sheet `#14171a`. Grid-paper texture behind the top of pages.
-- **Band**: orange gradient + blueprint grid + faint circuit traces, angled bottom edge. White type.
-- Radius 6–14px. Hairline rules. Shadows only on hover / raised panels.
+## Role families (drive lenses + resumes)
 
-## Motion (all off under `prefers-reduced-motion`)
+| id | Label | Roles it covers | Lead stories |
+|---|---|---|---|
+| `hw` | Hardware & FPGA | FPGA, ASIC/RTL, design verification, post-silicon validation | Strike Urbana, ECE 385, BeaconMedaes validation |
+| `embedded` | Embedded & firmware | Embedded SW, firmware, HIL test | LoRa radio, BeaconMedaes, Inventory edge sensing |
+| `ai` | AI / ML engineering | ML eng, CV, AI eng, MLOps | YOLOv8 stack, ECE 364, Inventory analytics |
+| `robotics` | Robotics | Robotics, autonomy, CV | YOLOv8 stack, SIGRobotics, HackIllinois rover |
+| `swe` | Software & platforms | SWE, full-stack, FDE, infra | CS124H platform, Web lead, BeaconMedaes CI |
 
-1. Cross-page **view transitions**: header persists, page title morphs, project card image morphs into the case-study hero image (`view-transition-name: p-<slug>`).
-2. Hero: staggered rise of each line; portrait clip-path unwrap + slow zoom-out; floating tool chips.
-3. Typed role line with caret.
-4. Scroll reveals via IntersectionObserver: `fade-up` (default), `slide-left`, `slide-right`, `zoom`; siblings staggered 70ms.
-5. Stats count up once.
-6. Timing diagram traces draw on, cursor follows pointer, value column updates.
-7. Skills matrix squares pop in row by row.
-8. Project filter: cards fade/scale out and back in.
-9. Header: transparent → solid on scroll; progress bar; back-to-top button fades in.
-10. Figures open in a lightbox with a zoom transition.
-11. Theme toggle uses a view transition (circular reveal from the button).
+## Content inventory
 
-## Page inventory
+| Story | Org | When | Family tags |
+|---|---|---|---|
+| Strike Urbana (showcase) | ECE 385 | Fall 2026 | hw, embedded |
+| ECE 385 lab series (CPU, adders, AXI HDMI) | ECE 385 | Fall 2026 | hw |
+| LoRa driver radio (Codec2 on STM32) | Illini EV Concept | Jan 2026 – now | embedded, hw |
+| Autonomous driving stack (YOLOv8, A*) | Illini EV Concept | Jan – Dec 2025 | ai, robotics |
+| Safety stack (PID, Follow-the-Gap, iTTC) | SIGRobotics | Jan 2026 – now | robotics, embedded |
+| Firmware & software QA (NDA) | BeaconMedaes | Jun – Aug 2026 | embedded, hw, swe |
+| CS124H course lead + platform | Siebel School | Jan – Aug 2026 | swe, ai |
+| Web dev team lead (check-in system) | Siebel School | Aug 2025 – Aug 2026 | swe |
+| NutriIllini PM | CS124H | Aug – Dec 2025 | swe |
+| AI inventory automation | URSA / John Deere data | Aug – Dec 2025 | ai, embedded |
+| HackIllinois rover | John Deere track | Feb 2026 | robotics, embedded |
+| ECE 364 ML notebook | ECE 364 | Fall 2026 | ai |
 
-| Page | Template | Notes |
-|---|---|---|
-| index.html | home | hero band, stats, about, timing, projects (filter), skills matrix, experience timeline, education, contact |
-| projects.html | listing | all projects, filter tabs |
-| hardware.html, ml.html, embedded.html, swe.html | listing | same grid, filter preset to category |
-| about.html | about | band with photo, bio, focus, facts, coursework |
-| experience.html | experience | band, zig-zag timeline, education |
-| strike-7, fpga-video, slc3, adders, logic-processor | case | FPGA case studies |
-| ml-labs, exoplanets | case | ML |
-| nutriillini, inventory, evconcept, game-of-life | case | software / embedded / robotics |
+Dropped: Game of Life, exoplanets, standalone lab pages (folded into one ECE 385 story).
 
-**Case template**: band hero (breadcrumb, eyebrow, title, intro, tech chips, meta row: course / term / role / tools, cover image) →
-two columns: sticky table of contents built from `h2`s (highlights current) + content → prev / next project cards.
+## Visual system (kept from v2)
+
+Archivo / IBM Plex, Illini-orange band, blueprint paper, dark mode, view transitions, scroll reveals.
+Removed: AXI timing diagram, skills-by-FPGA-project matrix. Added: role switcher, story layout
+(pull quotes, "what broke" callouts, numbered beats), inline SVG system diagrams, media gallery.
 
 ## Build
 
-- `tools/build.py` renders every page from `tools/pages/*.html` body fragments + metadata in `tools/site.py`.
-- Shared layout (head, header, footer) lives in the build script only.
-- CSS/JS links carry `?v=<hash>` so GitHub Pages' 10-minute cache can never pair new HTML with an old stylesheet (the bug that broke the first redesign).
-- Run: `python tools/build.py` from the repo root, then commit the generated `*.html`.
-
-## Content rules
-
-- Only facts that are already in the repo or confirmed by Aryan. No invented percentages, dates, or tools.
-- FPGA first everywhere: order, featured slot, skills matrix columns.
-- Open items for Aryan: LinkedIn details (needs sign-in), résumé PDF, public email, C++ / lab-instrument experience, dates for EVConcept and NutriIllini.
-
-## Checklist per page
-
-- [ ] Renders at 375px, 768px, 1280px with no horizontal scroll
-- [ ] Light and dark both readable
-- [ ] Every image has width/height and alt
-- [ ] Animations play; page is fully readable with JS off and with reduced motion
-- [ ] No console errors
+`python tools/build.py` renders every page from `tools/content.py`. Assets are cache-busted with a content hash.

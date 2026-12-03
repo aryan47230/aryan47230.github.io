@@ -211,122 +211,162 @@
     });
   });
 
-  /* ---------- AXI4-Lite timing diagram ---------- */
-  var box = $('[data-timing]');
-  if (box) drawTiming(box);
+  /* ---------- Tabs (swing phases) ---------- */
+  $$('[data-rail]').forEach(function (rail) {
+    var tabs = $$('[role="tab"]', rail), panels = $$('[role="tabpanel"]', rail);
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x, j) { x.setAttribute('aria-selected', String(i === j)); panels[j].hidden = i !== j; });
+      });
+    });
+  });
 
-  function drawTiming(box) {
-    var NS = 'http://www.w3.org/2000/svg';
-    var N = 12, NAME = 92, VAL = 70, L = NAME + VAL + 14, W = 52, H = 18, ROW = 30, TOP = 46;
-    var S = [
-      { n: 'ACLK', clk: true },
-      { n: 'AWVALID', v: [0,1,1,0,0,0,0,0,0,0,0,0] },
-      { n: 'AWREADY', v: [0,0,1,0,0,0,0,0,0,0,0,0] },
-      { n: 'AWADDR',  b: ['','0x12','0x12','','','','','','','','',''] },
-      { n: 'WVALID',  v: [0,1,1,1,0,0,0,0,0,0,0,0] },
-      { n: 'WREADY',  v: [0,0,0,1,0,0,0,0,0,0,0,0] },
-      { n: 'WDATA',   b: ['','0x41','0x41','0x41','','','','','','','',''] },
-      { n: 'BVALID',  v: [0,0,0,0,1,1,0,0,0,0,0,0] },
-      { n: 'BREADY',  v: [0,0,0,0,0,1,0,0,0,0,0,0] },
-      { n: 'ARVALID', v: [0,0,0,0,0,0,0,1,1,0,0,0] },
-      { n: 'ARREADY', v: [0,0,0,0,0,0,0,0,1,0,0,0] },
-      { n: 'RVALID',  v: [0,0,0,0,0,0,0,0,0,1,1,0] },
-      { n: 'RDATA',   b: ['','','','','','','','','','0x41','0x41',''] }
-    ];
-    var EV = { 2: 'AW accepted', 3: 'W accepted → VRAM[0x12] = "A"', 5: 'B: OKAY', 8: 'AR accepted', 10: 'R: 0x41 ✓ matches write' };
-    var width = L + N * W + 10, height = TOP + S.length * ROW + 34;
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
-    svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'AXI4-Lite write of 0x41 to address 0x12, then a read that returns 0x41. Handshakes complete in cycles 2, 3, 5, 8 and 10.');
-    function mk(tag, at, parent) {
-      var e = document.createElementNS(NS, tag);
-      for (var k in at) e.setAttribute(k, at[k]);
-      (parent || svg).appendChild(e);
-      return e;
+  /* ---------- F1TENTH intro-lab simulation ---------- */
+  $$('[data-sim]').forEach(initSim);
+
+  function initSim(box) {
+    var cv = $('canvas', box), ctx = cv.getContext('2d');
+    var W = 960, H = 540, dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
+    var rd = {}; $$('[data-r]', box).forEach(function (e) { rd[e.dataset.r] = e; });
+    var playBtn = $('.sim-play', box);
+    function poly(pts) { var s = []; for (var i = 0; i < pts.length; i++) { var a = pts[i], b = pts[(i + 1) % pts.length]; s.push([a[0], a[1], b[0], b[1]]); } return s; }
+    function rr(x0, y0, x1, y1, c) { return [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]]; }
+    var OUT = rr(30, 30, 930, 510, 110), IN = rr(230, 190, 730, 350, 60);
+    var base = poly(OUT).concat(poly(IN));
+    var obstacles = [], aebObs = null, mode = 'wall', playing = !reduce, visible = false;
+    var car, trail, prevErr, braking, stopT, lastScan = [], target = null, minTTC = Infinity;
+    function reset() { car = { x: 470, y: 110, th: 0, v: 0, d: 0 }; trail = []; prevErr = 0; braking = false; stopT = 0; aebObs = null; }
+    reset();
+    function boxSegs(o) { var r = o.r; return poly([[o.x - r, o.y - r], [o.x + r, o.y - r], [o.x + r, o.y + r], [o.x - r, o.y + r]]); }
+    function segs() { var s = base.slice(); obstacles.concat(aebObs ? [aebObs] : []).forEach(function (o) { s = s.concat(boxSegs(o)); }); return s; }
+    function cast(px, py, ang, S) {
+      var dx = Math.cos(ang), dy = Math.sin(ang), best = 420;
+      for (var i = 0; i < S.length; i++) {
+        var s = S[i], ex = s[2] - s[0], ey = s[3] - s[1];
+        var den = dx * ey - dy * ex; if (Math.abs(den) < 1e-9) continue;
+        var t = ((s[0] - px) * ey - (s[1] - py) * ex) / den;
+        var u = ((s[0] - px) * dy - (s[1] - py) * dx) / den;
+        if (t > 0 && u >= 0 && u <= 1 && t < best) best = t;
+      }
+      return best;
     }
-    function x(c) { return L + c * W; }
-    // header
-    var t = mk('text', { class: 'hdr', x: 0, y: 14 }); t.textContent = 'SIGNAL';
-    t = mk('text', { class: 'hdr', x: NAME, y: 14 }); t.textContent = '@ CURSOR';
-    [['WRITE', 1, 6], ['READ', 7, 11]].forEach(function (p) {
-      mk('line', { class: 'phasebar', x1: x(p[1]) + 4, x2: x(p[2]) - 4, y1: 22, y2: 22 });
-      var tx = mk('text', { class: 'phase', x: (x(p[1]) + x(p[2])) / 2, y: 16 }); tx.textContent = p[0];
-    });
-    for (var c = 0; c <= N; c++) {
-      mk('line', { class: 'gl', x1: x(c), x2: x(c), y1: TOP - 14, y2: height - 30 });
-      if (c < N) { var ct = mk('text', { class: 'hdr', x: x(c) + W / 2 - 4, y: TOP - 18 }); ct.textContent = c; }
+    var N = 81, FOV = 270 * Math.PI / 180;
+    function beamAng(i) { return -FOV / 2 + FOV * i / (N - 1); }
+    function rangeAt(scan, a) { var i = Math.round((a + FOV / 2) / FOV * (N - 1)); return scan[Math.max(0, Math.min(N - 1, i))]; }
+    function inCorridor(x, y) {
+      function inside(P, x, y) { var c = false; for (var i = 0, j = P.length - 1; i < P.length; j = i++) { if (((P[i][1] > y) !== (P[j][1] > y)) && (x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0])) c = !c; } return c; }
+      return inside(OUT, x, y) && !inside(IN, x, y);
     }
-    mk('line', { class: 'colsep', x1: L - 8, x2: L - 8, y1: 4, y2: height - 4 });
-    // handshake highlights
-    [[2, 1], [3, 4], [5, 7], [8, 9], [10, 11]].forEach(function (h) {
-      mk('rect', { class: 'hs', x: x(h[0]), y: TOP + h[1] * ROW - 4, width: W, height: ROW * 2 - 4, rx: 4 });
-    });
-    var vals = [];
-    S.forEach(function (s, k) {
-      var y0 = TOP + k * ROW, hi = y0 + 2, lo = y0 + H, mid = (hi + lo) / 2;
-      var lt = mk('text', { class: 'lbl', x: 0, y: mid + 4 }); lt.textContent = s.n;
-      vals.push(mk('text', { class: 'val', x: NAME, y: mid + 4 }));
-      var d;
-      if (s.clk) {
-        d = 'M' + x(0) + ',' + lo;
-        for (var c = 0; c < N; c++) d += ' L' + x(c) + ',' + hi + ' L' + (x(c) + W / 2) + ',' + hi + ' L' + (x(c) + W / 2) + ',' + lo + ' L' + x(c + 1) + ',' + lo;
-        mk('path', { class: 'tr clk', d: d });
-      } else if (s.v) {
-        var y = s.v[0] ? hi : lo; d = 'M' + x(0) + ',' + y;
-        s.v.forEach(function (v, c) { var ny = v ? hi : lo; if (ny !== y) { d += ' L' + (x(c) + 4) + ',' + y + ' L' + (x(c) + 4) + ',' + ny; y = ny; } d += ' L' + (x(c + 1)) + ',' + y; });
-        mk('path', { class: 'tr', d: d });
+    function step(dt) {
+      var S = segs(), scan = [];
+      for (var i = 0; i < N; i++) scan.push(cast(car.x, car.y, car.th + beamAng(i), S));
+      lastScan = scan; target = null;
+      var vT = 0, d = 0;
+      if (mode === 'gap') {
+        var lo = Math.round((FOV / 2 - Math.PI / 2) / FOV * (N - 1)), hi = N - 1 - lo, r = scan.slice(lo, hi + 1).map(function (x) { return Math.min(x, 300); });
+        var mi = 0; r.forEach(function (x, k) { if (x < r[mi]) mi = k; });
+        var bub = Math.atan2(45, Math.max(r[mi], 1)), step_ = FOV / (N - 1);
+        r = r.map(function (x, k) { return Math.abs(k - mi) * step_ < bub ? 0 : x; });
+        var bs = 0, bl = 0, cs = -1;
+        for (var k = 0; k <= r.length; k++) { if (k < r.length && r[k] > 130) { if (cs < 0) cs = k; } else if (cs >= 0) { if (k - cs > bl) { bl = k - cs; bs = cs; } cs = -1; } }
+        if (bl > 0) {
+          var bi = bs; for (var k2 = bs; k2 < bs + bl; k2++) if (r[k2] > r[bi]) bi = k2;
+          var mid = bs + (bl - 1) / 2, pick = Math.round(0.5 * bi + 0.5 * mid);
+          var ang = beamAng(lo + pick); target = ang;
+          d = Math.max(-0.4, Math.min(0.4, ang * 0.7));
+        }
+        vT = Math.abs(d) < 0.12 ? 190 : Math.abs(d) < 0.28 ? 140 : 100;
       } else {
-        var c = 0;
-        while (c < N) {
-          if (!s.b[c]) { mk('path', { class: 'tr', d: 'M' + x(c) + ',' + mid + ' L' + x(c + 1) + ',' + mid }); c++; continue; }
-          var e = c; while (e + 1 < N && s.b[e + 1] === s.b[c]) e++;
-          var x1 = x(c) + 4, x2 = x(e + 1) + 4;
-          mk('path', { class: 'bus', d: 'M' + x1 + ',' + mid + ' L' + (x1 + 5) + ',' + hi + ' L' + (x2 - 5) + ',' + hi + ' L' + x2 + ',' + mid + ' L' + (x2 - 5) + ',' + lo + ' L' + (x1 + 5) + ',' + lo + ' Z' });
-          var bt = mk('text', { class: 'bt', x: (x1 + x2) / 2, y: mid + 4 }); bt.textContent = s.b[c];
-          c = e + 1;
+        var th = 50 * Math.PI / 180, b = rangeAt(scan, -Math.PI / 2), a = rangeAt(scan, -Math.PI / 2 + th);
+        var al = Math.atan2(a * Math.cos(th) - b, a * Math.sin(th)), D = b * Math.cos(al) + 60 * Math.sin(al);
+        var err = 85 - D, de = (err - prevErr) / dt; prevErr = err;
+        d = Math.max(-0.4, Math.min(0.4, 0.010 * err + 0.0012 * de));
+        target = -Math.PI / 2;
+        vT = mode === 'aeb' ? 220 : (Math.abs(d) < 0.1 ? 200 : Math.abs(d) < 0.25 ? 140 : 100);
+        if (mode === 'aeb' && !aebObs && !braking && car.v > 150) {
+          var ox = car.x + Math.cos(car.th) * 230, oy = car.y + Math.sin(car.th) * 230;
+          if (inCorridor(ox, oy)) aebObs = { x: ox, y: oy, r: 16 };
         }
       }
-    });
-    var evY = TOP + S.length * ROW + 14;
-    var evLabel = mk('text', { class: 'lbl', x: 0, y: evY }); evLabel.textContent = 'event';
-    var evText = mk('text', { class: 'ev', x: L, y: evY });
-    // cursor
-    var cur = mk('g', { class: 'cur' });
-    var cl = mk('line', { x1: 0, x2: 0, y1: TOP - 10, y2: height - 30 }, cur);
-    var cr = mk('rect', { x: 0, y: TOP - 30, width: 30, height: 15, rx: 3 }, cur);
-    var ctt = mk('text', { x: 0, y: TOP - 19 }, cur);
-    box.querySelector('.timing-scroll').appendChild(svg);
-    $$('.tr, .bus', svg).forEach(function (p) { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength())); } catch (err) {} });
-
-    function show(c) {
-      c = Math.max(0, Math.min(N - 1, c));
-      var cx = x(c) + W / 2 + 4;
-      cl.setAttribute('x1', cx); cl.setAttribute('x2', cx);
-      cr.setAttribute('x', cx - 15); ctt.setAttribute('x', cx); ctt.textContent = 't' + c;
-      S.forEach(function (s, k) {
-        vals[k].textContent = s.clk ? '↑' : s.v ? String(s.v[c]) : (s.b[c] || 'x');
+      // iTTC on every beam
+      minTTC = Infinity;
+      for (var j = 0; j < N; j++) { var rdot = -car.v * Math.cos(beamAng(j)); if (rdot < -1) { var t = scan[j] / -rdot; if (t < minTTC) minTTC = t; } }
+      if (minTTC < 0.5) braking = true;
+      if (braking) {
+        car.v = Math.max(0, car.v - 900 * dt);
+        if (car.v === 0) { stopT += dt; if (stopT > 1.1) { braking = false; stopT = 0; aebObs = null; if (mode !== 'aeb') { car.th += 0.0; } } }
+      } else {
+        car.v += Math.max(-500 * dt, Math.min(300 * dt, vT - car.v));
+      }
+      car.d += (d - car.d) * Math.min(1, dt * 12);
+      car.th += car.v / 33 * Math.tan(car.d) * dt;
+      car.x += Math.cos(car.th) * car.v * dt; car.y += Math.sin(car.th) * car.v * dt;
+      var mn = Infinity; scan.forEach(function (x) { if (x < mn) mn = x; });
+      if (mn < 10 || !inCorridor(car.x, car.y)) reset();
+      trail.push([car.x, car.y]); if (trail.length > 160) trail.shift();
+    }
+    var col = {};
+    function colors() { var cs = getComputedStyle(document.documentElement); ['--paper', '--sheet', '--ink', '--ink-2', '--accent', '--signal', '--rule', '--band-1', '--grid'].forEach(function (k) { col[k] = cs.getPropertyValue(k).trim(); }); }
+    colors();
+    new MutationObserver(colors).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    function Y(y) { return H - y; }
+    function path(P) { ctx.beginPath(); P.forEach(function (p, i) { i ? ctx.lineTo(p[0], Y(p[1])) : ctx.moveTo(p[0], Y(p[1])); }); ctx.closePath(); }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = col['--paper']; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = col['--grid']; ctx.lineWidth = 1;
+      for (var gx = 0; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+      for (var gy = 0; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+      path(OUT); ctx.fillStyle = col['--sheet']; ctx.fill();
+      path(IN); ctx.fillStyle = col['--paper']; ctx.fill();
+      ctx.lineWidth = 4; ctx.strokeStyle = col['--ink']; path(OUT); ctx.stroke(); path(IN); ctx.stroke();
+      obstacles.concat(aebObs ? [aebObs] : []).forEach(function (o) { ctx.fillStyle = o === aebObs ? col['--band-1'] : col['--ink']; ctx.fillRect(o.x - o.r, Y(o.y + o.r), o.r * 2, o.r * 2); });
+      ctx.strokeStyle = col['--accent']; ctx.globalAlpha = .35; ctx.lineWidth = 3; ctx.beginPath();
+      trail.forEach(function (p, i) { i ? ctx.lineTo(p[0], Y(p[1])) : ctx.moveTo(p[0], Y(p[1])); }); ctx.stroke(); ctx.globalAlpha = 1;
+      ctx.lineWidth = 1;
+      lastScan.forEach(function (r, i) {
+        var a = car.th + beamAng(i), hx = car.x + Math.cos(a) * r, hy = car.y + Math.sin(a) * r;
+        ctx.strokeStyle = col['--signal']; ctx.globalAlpha = .18; ctx.beginPath(); ctx.moveTo(car.x, Y(car.y)); ctx.lineTo(hx, Y(hy)); ctx.stroke();
+        ctx.globalAlpha = .9; ctx.fillStyle = col['--signal']; if (r < 420) ctx.fillRect(hx - 2, Y(hy) - 2, 4, 4);
       });
-      evText.textContent = EV[c] || '·';
-      evText.setAttribute('class', EV[c] ? 'ev hit' : 'ev');
-      evText.setAttribute('x', Math.min(cx + 8, width - 260));
+      ctx.globalAlpha = 1;
+      if (target !== null) { var ta = car.th + target, tl = mode === 'gap' ? 150 : 90; ctx.strokeStyle = col['--accent']; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); ctx.beginPath(); ctx.moveTo(car.x, Y(car.y)); ctx.lineTo(car.x + Math.cos(ta) * tl, Y(car.y + Math.sin(ta) * tl)); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.save(); ctx.translate(car.x, Y(car.y)); ctx.rotate(-car.th);
+      if (braking) { ctx.shadowColor = '#ff3b30'; ctx.shadowBlur = 18; }
+      ctx.fillStyle = braking ? '#ff3b30' : col['--band-1']; ctx.fillRect(-18, -10, 36, 20);
+      ctx.shadowBlur = 0; ctx.fillStyle = col['--paper']; ctx.fillRect(6, -6, 8, 12);
+      ctx.restore();
+      if (rd.v) rd.v.textContent = (car.v / 100).toFixed(2);
+      if (rd.d) rd.d.textContent = (car.d * 180 / Math.PI).toFixed(1);
+      if (rd.ttc) rd.ttc.textContent = isFinite(minTTC) && minTTC < 99 ? minTTC.toFixed(2) : '∞';
+      if (rd.state) { rd.state.textContent = braking ? 'iTTC BRAKE' : 'driving'; rd.state.classList.toggle('brake', braking); }
     }
-    function fromEvt(e) {
-      var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-      var p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      if (p.x < L) return;
-      show(Math.floor((p.x - L) / W));
+    var last = 0;
+    function loop(t) {
+      if (!playing || !visible) { last = 0; return; }
+      var dt = last ? Math.min(0.05, (t - last) / 1000) : 1 / 60; last = t;
+      for (var k = 0; k < 2; k++) step(dt / 2);
+      draw(); requestAnimationFrame(loop);
     }
-    svg.addEventListener('pointermove', fromEvt);
-    svg.addEventListener('pointerdown', fromEvt);
-    show(3);
-    if (reduce) { box.classList.add('on'); return; }
-    once(box, function () {
-      box.classList.add('on');
-      // auto-sweep the cursor once so visitors see it move
-      var c = 0;
-      var iv = setInterval(function () { show(c++); if (c > 10) { clearInterval(iv); show(3); } }, 160);
-      svg.addEventListener('pointermove', function () { clearInterval(iv); }, { once: true });
-    }, '0px 0px -25% 0px');
+    function kick() { if (playing && visible) requestAnimationFrame(loop); }
+    $$('[data-mode]', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.dataset.mode; $$('[data-mode]', box).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        reset(); if (!playing) { step(1 / 60); draw(); }
+      });
+    });
+    playBtn.addEventListener('click', function () { playing = !playing; playBtn.setAttribute('aria-pressed', String(playing)); playBtn.textContent = playing ? 'Pause' : 'Play'; kick(); });
+    if (!playing) { playBtn.setAttribute('aria-pressed', 'false'); playBtn.textContent = 'Play'; }
+    cv.addEventListener('click', function (e) {
+      var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, y = H - (e.clientY - r.top) / r.height * H;
+      if (!inCorridor(x, y) || Math.hypot(x - car.x, y - car.y) < 60) return;
+      obstacles.push({ x: x, y: y, r: 14 }); if (obstacles.length > 6) obstacles.shift();
+      if (!playing) { step(1 / 60); draw(); }
+    });
+    box.__sim = { step: step, reset: reset, get car() { return car; }, setMode: function (m) { mode = m; reset(); }, get braking() { return braking; }, get minTTC() { return minTTC; } };
+    step(1 / 60); draw();
+    if (hasIO) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick(); }, { threshold: 0.15 }).observe(box);
+    else { visible = true; kick(); }
   }
 })();

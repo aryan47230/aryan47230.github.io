@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driver radio over LoRa | Aryan</title>
+<meta name="description" content="Getting a driver's voice from a racecar to the pit wall on a radio link built for sensor pings: MEMS microphone, PDM-to-PCM, Codec2 under 5 kbps, and LoRa on STM32.">
+<meta property="og:title" content="Driver radio over LoRa | Aryan">
+<meta property="og:description" content="Getting a driver's voice from a racecar to the pit wall on a radio link built for sensor pings: MEMS microphone, PDM-to-PCM, Codec2 under 5 kbps, and LoRa on STM32.">
+<meta property="og:image" content="https://aryan47230.github.io/media/ev-breadboard.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e84a27">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('aryan-theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=b1f73319">
+<script src="site.js?v=b1f73319" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="mark" href="index.html" aria-label="Aryan, home"><i>A</i>aryan</a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="resume.html">Resume</a></nav>
+<div class="tools">
+<button class="iconbtn theme" type="button" aria-label="Toggle dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button class="iconbtn menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div><div class="progress"></div></header><main id="main"><section class="band"><svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M-20 120H300l40 40h260l30-30h220"/><circle cx="850" cy="130" r="4"/>
+<path d="M1460 90H1180l-40 40H980l-30 30H820"/><circle cx="820" cy="160" r="4"/>
+<path d="M-20 470H180l50-50h190l40 40h160"/><circle cx="620" cy="460" r="4"/>
+<path d="M1460 520H1250l-60-60H1040l-30 30H900"/><circle cx="900" cy="490" r="4"/>
+<path d="M1100 -20V60l40 40v120l-30 30v90"/><circle cx="1110" cy="340" r="4"/>
+<path d="M260 660V560l-40-40V380"/><circle cx="220" cy="380" r="4"/>
+</svg><div class="wrap"><div class="pagehero"><div><div class="crumbs rise"><a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>LoRa voice radio</span></div><p class="kicker rise" style="--d:.05s">Illini EV Concept · Embedded</p><h1 class="rise" style="--d:.1s">Driver radio over LoRa</h1><p class="lede rise" style="--d:.18s">Getting a driver's voice from a racecar to the pit wall on a radio link built for sensor pings: MEMS microphone, PDM-to-PCM, Codec2 under 5 kbps, and LoRa on STM32.</p><div class="rise" style="--d:.26s"><ul class="tags"><li>STM32F446RE</li><li>STM32WL55</li><li>Codec2</li><li>LoRa</li><li>CMake</li><li>HAL</li><li>CAN</li></ul><dl class="meta"><div><dt>Org</dt><dd>Illini EV Concept</dd></div><div><dt>When</dt><dd>Jan 2026 – present</dd></div><div><dt>Role</dt><dd>Embedded Software Engineer</dd></div><div><dt>Team</dt><dd>Embedded subteam</dd></div></dl></div></div><figure class="cover fill rise" style="--d:.2s"><img src="media/ev-breadboard.jpg" width="1100" height="1467" alt="Bench with a multimeter, breadboard and three STM32 Nucleo boards wired together" style="view-transition-name:p-lora-radio"></figure></div></div></section><div class="wrap"><div class="case"><aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span><a href="#problem">The problem</a><a href="#pipeline">Signal chain</a><a href="#codec">Codec2 on STM32</a><a href="#audio">Audio capture</a><a href="#lora">LoRa link tests</a><a href="#now">Where it is now</a><span class="t" style="margin-top:18px">Relevant for</span><p class="fams"><a href="for-embedded.html">Embedded</a> <a href="for-hw.html">Hardware</a> <a href="for-robotics.html">Robotics</a></p></nav></aside><article class="content story">
+<section id="problem" data-toc="The problem">
+<span class="sn">01 · The problem</span><h2>A voice link on a sensor network's budget</h2>
+<p class="lead" data-a="up">On the track, the driver needs to talk to the team. Off-the-shelf radios exist, but the team already had LoRa in the car for telemetry: long range, low power, and very little bandwidth. The question was whether we could squeeze speech through it.</p>
+<p data-a="up">Raw voice at 8 kHz and 16 bits is 128 kbps. A LoRa link at useful range moves a few kilobits per second in packets of at most 255 bytes. That's roughly a 40× gap, and closing it meant a real speech codec running on a microcontroller.</p>
+<div class="numbers" data-a="up"><div><b>128 kbps</b><span>raw 8 kHz, 16-bit voice</span></div><div><b>< 5 kbps</b><span>after Codec2</span></div><div><b>245 B</b><span>LoRa payload we planned around</span></div><div><b>3</b><span>STM32 boards in the chain</span></div></div>
+</section>
+
+<section id="pipeline" data-toc="Signal chain">
+<span class="sn">02 · Design</span><h2>Microphone to pit wall</h2>
+<div class="chain-wrap" data-a="up"><ol class="chain"><li><b>MEMS mic</b><span>MP34DT06J · PDM</span></li><li><b>PDM → PCM</b><span>STM32F446RE · HAL</span></li><li><b>Codec2 encode</b><span>< 5 kbps</span></li><li><b>UART</b><span>to radio MCU</span></li><li><b>LoRa TX</b><span>STM32WL55 · SX126x</span></li><li><b>Pit receiver</b><span>decode · playback</span></li></ol><p class="chain-note">The audio front end has to be an STM32F4: ST's PDM-to-PCM library supports F4/F7 parts, not the F1.</p></div>
+<div class="gallery"><figure class="" data-a="up"><a class="fig" href="media/ev-audio-fsm.jpg"><img src="media/ev-audio-fsm.jpg" width="750" height="1000" alt="Hand-drawn state machine: idle, audio record, compress, transmit, decompress, playback" loading="lazy" decoding="async"></a><figcaption>The radio's control flow sketched as a state machine: record, compress, transmit on one side; decompress and play on the other. <span class="credit">EV Concept embedded team</span></figcaption></figure><figure class="" data-a="up"><a class="fig" href="media/ev-lora-block.jpg"><img src="media/ev-lora-block.jpg" width="1080" height="494" alt="Block diagram: transmitter with STM32WL55JC, SX126 LoRa, GPS and CAN transceiver; receiver with STM32WL55JC to laptop over UART" loading="lazy" decoding="async"></a><figcaption>The LoRa link as the team uses it now: STM32WL55 + SX126x on each end, CAN and GPS on the car side. <span class="credit">EV Concept embedded team</span></figcaption></figure></div>
+</section>
+
+<section id="codec" data-toc="Codec2 on STM32">
+<span class="sn">03 · Firmware</span><h2>Getting Codec2 onto an STM32</h2>
+<p data-a="up">Codec2 is an open-source speech codec built for HF and VHF digital radio, running between 700 and 3200 bits per second. It's written for desktop builds, not an STM32 project. I cross-compiled it into the existing <b>STM32F446RE</b> firmware by bringing the library into the project's <b>CMake</b> build, so it compiles and links with the rest of the firmware instead of living as a side experiment.</p>
+<div class="callout warn" data-a="up"><b>What broke</b><p>The first encode/decode round trip kept the <em>shape</em> of our test signals (superimposed sine waves) but shrank their amplitude by roughly 100×. Synthetic tones aren't speech, so the next step was testing with real voice before deciding whether the codec, the scaling, or the test itself was at fault.</p></div>
+</section>
+
+<section id="audio" data-toc="Audio capture">
+<span class="sn">04 · Audio</span><h2>Capturing sound the hard way</h2>
+<p data-a="up">The microphone, an <b>MP34DT06J</b> on an X-NUCLEO-CCA02M2 expansion board, doesn't output samples. It outputs <b>PDM</b>, a one-bit stream at a high clock rate that has to be filtered and decimated into PCM before any codec can use it. I built that path with the STM32 HAL and ST's PDM-to-PCM library, then validated the whole loop: capture, Codec2 encode and decode, and playback on hardware. Recording and playback were working by April.</p>
+</section>
+
+<section id="lora" data-toc="LoRa link tests">
+<span class="sn">05 · Radio</span><h2>Finding the link's limits</h2>
+<p data-a="up">On a pair of <b>NUCLEO-WL55JC</b> boards I set up ping-pong tests: one board transmits, the other replies, and you measure what survives. Payloads go up to 255 bytes; 245 is plenty for compressed voice frames. Then came the real trade-off, <b>spreading factor</b>. Higher spreading factors reach farther but carry less data, so the job was finding the setting that kept voice intelligible at track distances.</p>
+<div class="gallery"><figure class="" data-a="up"><a class="fig" href="media/ev-telemetry-bench.jpg"><img src="media/ev-telemetry-bench.jpg" width="1000" height="1333" alt="Bench with LoRa radio boards, CAN adapter and battery" loading="lazy" decoding="async"></a><figcaption>The LoRa hardware on the bench, now carrying car telemetry. <span class="credit">EV Concept embedded team</span></figcaption></figure><figure class="" data-a="up"><a class="fig" href="media/ev-breadboard.jpg"><img src="media/ev-breadboard.jpg" width="1100" height="1467" alt="Multimeter, breadboard and three STM32 Nucleo boards" loading="lazy" decoding="async"></a><figcaption>Late-night bring-up: three Nucleos and a breadboard. ECE 110 flashbacks, as the team put it. <span class="credit">EV Concept embedded team</span></figcaption></figure></div>
+<figure class="log" data-a="up"><a class="fig" href="media/ev-can-lora-log.png"><img src="media/ev-can-lora-log.png" width="1345" height="127" alt="Serial logs: CAN message received, sent over LoRa, received on the other side" loading="lazy" decoding="async"></a><figcaption>A CAN frame crossing the LoRa link end to end: TX on the left, RX on the right. <span class="credit">EV Concept embedded team</span></figcaption></figure>
+</section>
+
+<section id="now" data-toc="Where it is now">
+<span class="sn">06 · Status</span><h2>Where it is now</h2>
+<p data-a="up">In late August the team paused voice to get regular telemetry running first. That turned out to reuse almost everything: the same WL55 radios, the same packet budget, the same link tests. Telemetry now carries CAN frames over LoRa, and the audio state machine above is how voice gets folded back in on the same link.</p>
+<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Codec2 is in the firmware build</b><p>Cross-compiled with CMake into the F446RE project, not a separate experiment.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Audio capture works end to end</b><p>PDM microphone → PCM → encode/decode → playback on hardware.</p></div></li><li data-a="up"><span class="n">03</span><div><b>The link is characterised</b><p>Payload size and spreading-factor trade-offs measured with ping-pong tests.</p></div></li></ol>
+</section>
+<nav class="pn" aria-label="More stories"><a class="prev" href="strike-urbana.html" data-a="left"><span>← Previous</span><b>Strike Urbana</b></a><a class="next" href="autonomy-stack.html" data-a="right"><span>Next →</span><b>Autonomous driving stack</b></a></nav></article></div></div></main><footer class="foot"><div class="wrap row">
+<a class="mark" href="index.html"><i>A</i>Aryan · hardware meets AI</a>
+<nav aria-label="Footer"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="resume.html">Resume</a><a href="mailto:aryan15@illinois.edu">Email</a><a href="https://www.linkedin.com/in/aryan-aryan-172203233/">LinkedIn</a><a href="https://github.com/aryan47230">GitHub</a></nav>
+<span>© 2026 Aryan · hand-built, no framework</span>
+</div></footer>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</body>
+</html>

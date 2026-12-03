@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strike Urbana | Aryan</title>
+<meta name="description" content="A bowling game you play by actually swinging: a Wii Nunchuk on I²C, physics and HDMI graphics in SystemVerilog, scoring on a MicroBlaze, and a 204 Hz telemetry stream that became a training dataset.">
+<meta property="og:title" content="Strike Urbana | Aryan">
+<meta property="og:description" content="A bowling game you play by actually swinging: a Wii Nunchuk on I²C, physics and HDMI graphics in SystemVerilog, scoring on a MicroBlaze, and a 204 Hz telemetry stream that became a training dataset.">
+<meta property="og:image" content="https://aryan47230.github.io/media/su-release.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e84a27">
+<script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('aryan-theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=b1f73319">
+<script src="site.js?v=b1f73319" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar">
+<a class="mark" href="index.html" aria-label="Aryan, home"><i>A</i>aryan</a>
+<nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="projects.html" aria-current="page">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="resume.html">Resume</a></nav>
+<div class="tools">
+<button class="iconbtn theme" type="button" aria-label="Toggle dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<button class="iconbtn menu" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></div><div class="progress"></div></header><main id="main"><section class="band"><svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M-20 120H300l40 40h260l30-30h220"/><circle cx="850" cy="130" r="4"/>
+<path d="M1460 90H1180l-40 40H980l-30 30H820"/><circle cx="820" cy="160" r="4"/>
+<path d="M-20 470H180l50-50h190l40 40h160"/><circle cx="620" cy="460" r="4"/>
+<path d="M1460 520H1250l-60-60H1040l-30 30H900"/><circle cx="900" cy="490" r="4"/>
+<path d="M1100 -20V60l40 40v120l-30 30v90"/><circle cx="1110" cy="340" r="4"/>
+<path d="M260 660V560l-40-40V380"/><circle cx="220" cy="380" r="4"/>
+</svg><div class="wrap"><div class="pagehero"><div><div class="crumbs rise"><a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>Strike Urbana</span></div><p class="kicker rise" style="--d:.05s">ECE 385 final project · Showcase</p><h1 class="rise" style="--d:.1s">Strike Urbana</h1><p class="lede rise" style="--d:.18s">A bowling game you play by actually swinging: a Wii Nunchuk on I²C, physics and HDMI graphics in SystemVerilog, scoring on a MicroBlaze, and a 204 Hz telemetry stream that became a training dataset.</p><div class="rise" style="--d:.26s"><ul class="tags"><li>SystemVerilog</li><li>Vivado</li><li>I²C</li><li>AXI4-Lite</li><li>MicroBlaze</li><li>HDMI</li><li>Telemetry</li></ul><dl class="meta"><div><dt>Org</dt><dd>ECE 385 · Digital Systems Lab</dd></div><div><dt>When</dt><dd>Fall 2026</dd></div><div><dt>Role</dt><dd>Everything: RTL, SoC, firmware, tools</dd></div><div><dt>Team</dt><dd>2 people</dd></div></dl></div></div><figure class="cover rise" style="--d:.2s"><img src="media/su-release.jpg" width="1054" height="596" alt="Strike Urbana mid-swing: RELEASE Z NOW prompt, aim arrow and power meter" style="view-transition-name:p-strike-urbana"></figure></div></div></section><div class="wrap"><div class="case"><aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span><a href="#idea">The idea</a><a href="#demo">Watch it</a><a href="#architecture">Architecture</a><a href="#swing">The swing FSM</a><a href="#telemetry">Telemetry → dataset</a><a href="#bench">On the bench</a><a href="#lessons">What I learned</a><span class="t" style="margin-top:18px">Relevant for</span><p class="fams"><a href="for-hw.html">Hardware</a> <a href="for-embedded.html">Embedded</a> <a href="for-ai.html">AI / ML</a></p></nav></aside><article class="content story">
+<section id="idea" data-toc="The idea">
+<span class="sn">01 · The idea</span><h2>Make the controller the hard part</h2>
+<p class="lead" data-a="up">Most ECE 385 final projects take keyboard input and put something on a screen. My partner and I wanted the input itself to be the engineering problem: you should bowl by <em>swinging your arm</em>, and the FPGA should work out how hard, which way, and with what spin.</p>
+<p data-a="up">That one decision shaped everything after it. A swing is a burst of noisy accelerometer samples, not a keypress. Turning it into a believable throw meant an I²C front end, calibration, a swing state machine, a physics model and a renderer, all running in hardware on an AMD Spartan-7, with a soft processor handling the game rules on the side.</p>
+<div class="numbers" data-a="up"><div><b>2</b><span>people, every layer split between us</span></div><div><b>5</b><span>swing phases in the FSM</span></div><div><b>204 Hz</b><span>motion telemetry over UART</span></div><div><b>2</b><span>player modes</span></div></div>
+</section>
+
+<section id="demo" data-toc="Watch it">
+<span class="sn">02 · Demo</span><h2>Watch a frame</h2>
+<figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="596" poster="media/su-release.jpg" aria-label="Strike Urbana gameplay capture"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Gameplay straight off the board's HDMI output: move, aim, hold Z, swing, release.</figcaption></figure>
+<div class="gallery"><figure class="" data-a="up"><a class="fig" href="media/su-release.jpg"><img src="media/su-release.jpg" width="1054" height="596" alt="Mid-swing with RELEASE Z NOW prompt and power meter" loading="lazy" decoding="async"></a><figcaption>The swing: the power meter fills while you hold Z; letting go releases the ball.</figcaption></figure><figure class="" data-a="up"><a class="fig" href="media/su-strike.jpg"><img src="media/su-strike.jpg" width="1054" height="596" alt="Pins scattered after a throw, scoreboard updated" loading="lazy" decoding="async"></a><figcaption>After the roll: pin deck, frame and both players' scores update.</figcaption></figure></div>
+</section>
+
+<section id="architecture" data-toc="Architecture">
+<span class="sn">03 · Architecture</span><h2>From a wrist flick to pixels</h2>
+<p data-a="up">The pipeline runs left to right. Everything with a deadline (sampling the controller, advancing the ball, drawing each pixel) lives in SystemVerilog. Everything that only changes on events (whose turn it is, the score, the menus) lives in C on a MicroBlaze, talking to the hardware through AXI4-Lite registers.</p>
+<div class="chain-wrap" data-a="up"><ol class="chain"><li><b>Wii Nunchuk</b><span>accel · joystick · C/Z</span></li><li><b>I²C master</b><span>SystemVerilog decoder</span></li><li><b>Motion</b><span>calibration · swing FSM</span></li><li><b>Physics</b><span>ball, gutters, pin hits</span></li><li><b>Game FSM</b><span>turns · pin reset</span></li><li><b>HDMI</b><span>lane, sprites, scoreboard</span></li></ol><p class="chain-note">MicroBlaze sits beside the game FSM: scoring and menus in C, exchanged through AXI4-Lite control/status registers.</p></div>
+<figure class="" data-a="up"><a class="fig" href="bowling.png"><img src="bowling.png" width="1124" height="759" alt="Strike Urbana block diagram: Nunchuk, I2C master, motion processing, physics, game FSM, graphics, PWM audio and MicroBlaze" loading="lazy" decoding="async"></a><figcaption>The plan we committed to: solid blocks were the MVP, dashed hexagons were stretch goals.</figcaption></figure>
+<div class="callout " data-a="up"><b>Why split hardware and software here?</b><p>Physics and rendering need a result every clock or every pixel; a processor would add jitter. Scoring and menus change a few times per frame at most, and they're far easier to write and change in C. The AXI4-Lite register map is the contract between the two halves.</p></div>
+</section>
+
+<section id="swing" data-toc="The swing FSM">
+<span class="sn">04 · Input</span><h2>Five phases of a throw</h2>
+<p data-a="up">The hardest part was making a swing feel intentional. Raw samples are noisy, people hold the controller differently, and a throw has to be recognised once, not three times. The answer was a state machine that only advances on deliberate actions, prompting the player at each step. Click through the phases:</p>
+<div class="rail" data-rail data-a="up">
+<div class="rail-tabs" role="tablist">
+<button role="tab" aria-selected="true">Position</button><button role="tab">Angle</button><button role="tab">Ready</button><button role="tab">Swing</button><button role="tab">Roll</button>
+</div>
+<div class="rail-panels">
+<div role="tabpanel"><b>Position</b><p>The joystick's X axis slides the ball along the foul line. On screen: <code>MOVE STICK X C</code>. C confirms.</p></div>
+<div role="tabpanel" hidden><b>Angle</b><p>The aim arrow sweeps; the same stick sets the launch direction the physics engine will use.</p></div>
+<div role="tabpanel" hidden><b>Ready</b><p><code>HOLD STILL Z UP</code>: the FSM waits for a steady controller so the swing starts from a known baseline, not mid-motion.</p></div>
+<div role="tabpanel" hidden><b>Swing</b><p><code>HOLD Z AND SWING</code>: acceleration fills the power meter. Hook mode (no hook, hold Z, swing release, left or right hook) changes how the throw is interpreted. <code>RELEASE Z NOW</code> lets go.</p></div>
+<div role="tabpanel" hidden><b>Roll</b><p>Speed and direction hand off to the physics block: ball travel, gutters, ball–pin collisions. Then <code>C FOR NEXT BALL</code>, and scoring updates through MicroBlaze.</p></div>
+</div></div>
+</section>
+
+<section id="telemetry" data-toc="Telemetry → dataset">
+<span class="sn">05 · Tooling</span><h2>Seeing what the controller sees</h2>
+<p data-a="up">Tuning thresholds by squinting at a bowling animation doesn't work. So I streamed the FPGA's motion data out over UART at 115200 baud, about <b>204 samples a second</b>, into a companion telemetry app. It shows acceleration magnitude, arm and wrist angles and Z-button state live, has a two-step calibration (arm down, then arm forward), and summarises each throw's speed, spin and release angle.</p>
+<div class="split-media">
+<figure class="wide" data-a="up"><a class="fig" href="media/su-telemetry.jpg"><img src="media/su-telemetry.jpg" width="1440" height="750" alt="Telemetry app: 3D bowler animation and live sensor panel" loading="lazy" decoding="async"></a><figcaption>Demo 2: a throw replayed next to the live sensor panel.</figcaption></figure>
+<figure class="tall" data-a="up"><a class="fig" href="media/su-panel.jpg"><img src="media/su-panel.jpg" width="320" height="750" alt="Telemetry panel: connected at 115200 baud, 204 Hz, calibration, live angles, last throw 16.8 mph, record swings" loading="lazy" decoding="async"></a><figcaption>The panel: 16.8 mph, straight, released at −10.4°.</figcaption></figure>
+</div>
+<blockquote class="pull" data-a="blur"><p>The same tool that let me tune the swing FSM also turned every practice throw into a labeled training example.</p></blockquote>
+<p data-a="up">The record panel labels each swing (for example <code>soft_straight</code>) and exports CSV or JSON. The point was a dataset: real, labeled arm motion captured straight off the hardware, to train a swing classifier, the "optional classifier" block on our original diagram. It's the bridge between this FPGA project and the ML work I want to do next.</p>
+<figure class="hero-video" data-a="up"><video controls playsinline preload="none" width="1440" height="750" poster="media/su-telemetry.jpg" aria-label="Telemetry and 3D visualization recording"><source src="strike-urbana-demo-2.mp4" type="video/mp4"></video><figcaption>Full telemetry recording.</figcaption></figure>
+</section>
+
+<section id="bench" data-toc="On the bench">
+<span class="sn">06 · Hardware</span><h2>On the bench</h2>
+<div class="gallery"><figure class="" data-a="up"><a class="fig" href="strike-urbana-board.jpg"><img src="strike-urbana-board.jpg" width="1284" height="1712" alt="Urbana FPGA board wired to the Nunchuk breakout" loading="lazy" decoding="async"></a><figcaption>The Urbana board with the Nunchuk breakout on its I²C header.</figcaption></figure><figure class="" data-a="up"><a class="fig" href="strike-urbana-setup.jpg"><img src="strike-urbana-setup.jpg" width="500" height="437" alt="Bench setup with monitor, board and controller" loading="lazy" decoding="async"></a><figcaption>The full setup during testing.</figcaption></figure></div>
+</section>
+
+<section id="lessons" data-toc="What I learned">
+<span class="sn">07 · Reflection</span><h2>What I'd do next</h2>
+<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Put the contract first</b><p>The AXI4-Lite register map was the most valuable document we wrote. Once it was fixed, hardware and software could move in parallel without stepping on each other.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Build the instrument before the feature</b><p>The telemetry app took time away from gameplay, and it paid that back many times over: every threshold we tuned was tuned against data, not guesses.</p></div></li><li data-a="up"><span class="n">03</span><div><b>Close the loop with ML</b><p>Next step: train the swing classifier on the recorded dataset and run inference in fixed point on the FPGA, replacing hand-tuned thresholds with a learned model.</p></div></li></ol>
+</section>
+<nav class="pn" aria-label="More stories"><a class="prev" href="ece364.html" data-a="left"><span>← Previous</span><b>Machine learning, from gradients to attention</b></a><a class="next" href="lora-radio.html" data-a="right"><span>Next →</span><b>Driver radio over LoRa</b></a></nav></article></div></div></main><footer class="foot"><div class="wrap row">
+<a class="mark" href="index.html"><i>A</i>Aryan · hardware meets AI</a>
+<nav aria-label="Footer"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="resume.html">Resume</a><a href="mailto:aryan15@illinois.edu">Email</a><a href="https://www.linkedin.com/in/aryan-aryan-172203233/">LinkedIn</a><a href="https://github.com/aryan47230">GitHub</a></nav>
+<span>© 2026 Aryan · hand-built, no framework</span>
+</div></footer>
+<button class="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</body>
+</html>

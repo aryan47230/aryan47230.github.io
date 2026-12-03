@@ -1,8 +1,4 @@
-"""Build every page of the portfolio from one layout.
-
-Run from the repo root:  python tools/build.py
-Edit content in tools/content.py; edit layout here. See DESIGN.md.
-"""
+"""Build every page of the portfolio (v3, story-first). Run from repo root: python tools/build.py"""
 import hashlib
 import pathlib
 import re
@@ -11,10 +7,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import content as C  # noqa: E402
-
-SITE = "https://aryan47230.github.io/"
-LINKEDIN = "https://www.linkedin.com/in/aryan-aryan-172203233/"
-GITHUB = "https://github.com/aryan47230"
+import stories as ST  # noqa: E402
 
 
 def asset_version():
@@ -33,10 +26,12 @@ ICON = {
     "up": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
     "li": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.84-2.05 3.78-2.05 4.04 0 4.79 2.66 4.79 6.12V21h-4v-5.5c0-1.31-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H9z"/></svg>',
     "gh": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+    "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
     "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
 }
 
-# Decorative PCB-style traces for every band
 TRACES = """<svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <path d="M-20 120H300l40 40h260l30-30h220"/><circle cx="850" cy="130" r="4"/>
 <path d="M1460 90H1180l-40 40H980l-30 30H820"/><circle cx="820" cy="160" r="4"/>
@@ -46,10 +41,10 @@ TRACES = """<svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMid
 <path d="M260 660V560l-40-40V380"/><circle cx="220" cy="380" r="4"/>
 </svg>"""
 
-NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("experience.html", "Experience"), ("about.html", "About"), ("index.html#contact", "Contact")]
+NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("experience.html", "Experience"), ("about.html", "About"), ("resume.html", "Resume")]
 
 
-def head(title, desc, image="aryan.jpg"):
+def head(title, desc, image="aryan.jpg", extra=""):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -59,26 +54,24 @@ def head(title, desc, image="aryan.jpg"):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}{image}">
+<meta property="og:image" content="{C.SITE}{image}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#e84a27">
 <script>(function(){{var d=document.documentElement;d.classList.add('js');var t=null;try{{t=localStorage.getItem('aryan-theme')}}catch(e){{}}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
 <link rel="stylesheet" href="style.css?v={V}">
-<script src="site.js?v={V}" defer></script>
+<script src="site.js?v={V}" defer></script>{extra}
 </head>"""
 
 
 def header(current):
-    links = "".join(
-        f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV
-    )
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV)
     return f"""<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
-<a class="mark" href="index.html" aria-label="Aryan, home"><i>A</i>aryan.dev</a>
+<a class="mark" href="index.html" aria-label="Aryan, home"><i>A</i>aryan</a>
 <nav class="nav" aria-label="Main">{links}</nav>
 <div class="tools">
 <button class="iconbtn theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">{ICON['moon']}{ICON['sun']}</button>
@@ -88,8 +81,8 @@ def header(current):
 
 def footer():
     return f"""<footer class="foot"><div class="wrap row">
-<a class="mark" href="index.html"><i>A</i>Aryan · FPGA &amp; digital design</a>
-<nav aria-label="Footer"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="about.html">About</a><a href="{LINKEDIN}">LinkedIn</a><a href="{GITHUB}">GitHub</a></nav>
+<a class="mark" href="index.html"><i>A</i>Aryan · hardware meets AI</a>
+<nav aria-label="Footer"><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="resume.html">Resume</a><a href="mailto:{C.EMAIL}">Email</a><a href="{C.LINKEDIN}">LinkedIn</a><a href="{C.GITHUB}">GitHub</a></nav>
 <span>© 2026 Aryan · hand-built, no framework</span>
 </div></footer>
 <button class="totop" type="button" aria-label="Back to top">{ICON['up']}</button>
@@ -98,233 +91,295 @@ def footer():
 """
 
 
-def tags(items):
-    return '<ul class="tags">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
+def tags(items, cls="tags"):
+    return f'<ul class="{cls}">' + "".join(f"<li>{t}</li>" for t in items) + "</ul>"
 
 
 def gthumb(steps):
-    inner = "".join(f"<span>{s}</span>" for s in steps)
-    return f'<div class="gthumb" aria-hidden="true">{inner}</div>'
+    return '<div class="gthumb" aria-hidden="true">' + "".join(f"<span>{s}</span>" for s in steps) + "</div>"
 
 
-def thumb_html(p, vt=True):
-    style = f' style="view-transition-name:p-{p["slug"]}"' if vt else ""
-    if p.get("img"):
-        w, h = p["size"]
-        cls = "thumb fill" if p.get("fill") else "thumb"
-        return f'<div class="{cls}"><img src="{p["img"]}" width="{w}" height="{h}" alt="{p["alt"]}" loading="lazy" decoding="async"{style}></div>'
-    return f'<div class="thumb"{style}>{gthumb(p["flow"])}</div>'
+def thumb(s, cls="thumb"):
+    vt = f' style="view-transition-name:p-{s["slug"]}"'
+    if s.get("img"):
+        w, h = s["size"]
+        c = cls + (" fill" if s.get("fill") else "")
+        return f'<div class="{c}"><img src="{s["img"]}" width="{w}" height="{h}" alt="{s["alt"]}" loading="lazy" decoding="async"{vt}></div>'
+    return f'<div class="{cls}"{vt}>{gthumb(s["flow"])}</div>'
 
 
-def card(p, feature=False, anim="up"):
-    cls = "card feature" if feature else "card"
-    metric = f'<p class="metric">{p["metric"]}</p>' if p.get("metric") else ""
-    return f"""<a class="{cls}" href="{p['slug']}.html" data-cat="{p['cat']}" data-a="{anim}">
-{thumb_html(p)}
-<div class="body"><span class="eyebrow">{p['eyebrow']}</span><h3>{p['title']}</h3><p>{p['summary']}</p>{metric}{tags(p['tags'][:4])}</div>
-</a>"""
+def card(s, cls="card", anim="up"):
+    m = f'<p class="metric">{s["metric"]}</p>' if s.get("metric") else ""
+    return f"""<a class="{cls}" href="{s['slug']}.html" data-cat="{' '.join(s['cat'])}" data-a="{anim}">
+{thumb(s)}
+<div class="body"><span class="eyebrow">{s['kicker']}</span><h3>{s['title']}</h3><p>{s['hook']}</p>{m}{tags(s['tags'][:4])}</div></a>"""
 
 
-def soon_card(title, text, cat):
-    return f"""<div class="card soon" data-cat="{cat}" data-a="up"><div class="thumb"><b>In progress</b></div>
-<div class="body"><span class="eyebrow">Coming soon</span><h3>{title}</h3><p>{text}</p></div></div>"""
+def band(inner, cls="band"):
+    return f'<section class="{cls}">{TRACES}<div class="wrap">{inner}</div></section>'
 
 
-CATS = [("all", "All"), ("fpga", "FPGA &amp; RTL"), ("ml", "Machine learning"), ("embedded", "Embedded &amp; robotics"), ("sw", "Software")]
-
-
-def filters(grid_id, preset="all"):
-    counts = {k: sum(1 for p in C.PROJECTS if k == "all" or p["cat"] == k) for k, _ in CATS}
-    btns = "".join(
-        f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == preset else "false"}">{t}<span>{counts[k]}</span></button>'
-        for k, t in CATS
-    )
-    return f'<div class="filters" data-for="{grid_id}" data-preset="{preset}" role="group" aria-label="Filter projects">{btns}</div>'
-
-
-def band(inner):
-    return f'<section class="band">{TRACES}<div class="wrap">{inner}</div></section>'
-
-
-def sec(num, sid, title, blurb, body):
-    return f"""<section class="sec" id="{sid}">
+def sec(num, sid, title, blurb, body, cls="sec"):
+    return f"""<section class="{cls}" id="{sid}">
 <div class="sec-label"><div class="inner" data-a="left"><span class="sec-num">{num}</span><h2>{title}</h2><p>{blurb}</p></div></div>
-<div class="sec-body">{body}</div>
-</section>"""
+<div class="sec-body">{body}</div></section>"""
 
 
-def page_hero(kicker, title, lede, side="", crumbs="", extra=""):
+def crumbs(*parts):
+    out = '<a href="index.html">Home</a>'
+    for href, label in parts:
+        out += "<span>/</span>" + (f'<a href="{href}">{label}</a>' if href else f"<span>{label}</span>")
+    return f'<div class="crumbs rise">{out}</div>'
+
+
+def page_hero(kicker, title, lede, side="", crumb="", extra=""):
     cls = "pagehero" if side else "pagehero solo"
-    cr = f'<div class="crumbs rise">{crumbs}</div>' if crumbs else ""
-    return band(f"""<div class="{cls}"><div>{cr}<p class="kicker rise" style="--d:.05s">{kicker}</p><h1 class="rise" style="--d:.1s">{title}</h1><p class="lede rise" style="--d:.18s">{lede}</p>{extra}</div>{side}</div>""")
+    return band(f'<div class="{cls}"><div>{crumb}<p class="kicker rise" style="--d:.05s">{kicker}</p><h1 class="rise" style="--d:.1s">{title}</h1><p class="lede rise" style="--d:.18s">{lede}</p>{extra}</div>{side}</div>')
 
 
 def write(name, html):
     (ROOT / name).write_text(html, encoding="utf-8", newline="\n")
-    print("wrote", name)
 
 
-# ---------------------------------------------------------------- pages
-
-def build_home():
-    fp = [p for p in C.PROJECTS]
-    feature = fp[0]
-    cards = card(feature, feature=True, anim="zoom") + "".join(card(p) for p in fp[1:]) + "".join(soon_card(*s) for s in C.SOON)
-    hero = band(f"""<div class="hero">
-<div>
-<p class="im rise">Hello, I'm</p>
-<h1 class="rise" style="--d:.08s">Aryan<span style="color:#ffd7c4">.</span></h1>
-<p class="typed-line rise" style="--d:.16s"><span data-typed='{C.TYPED}'>FPGA &amp; digital design engineer</span><span class="caret" aria-hidden="true"></span></p>
-<p class="lede rise" style="--d:.24s">{C.HOME_LEDE}</p>
-<p class="seeking rise" style="--d:.32s">{C.SEEKING}</p>
-<div class="btns rise" style="--d:.4s"><a class="btn solid" href="#projects">See my FPGA work {ICON['arrow']}</a><a class="btn" href="{LINKEDIN}">{ICON['li']}LinkedIn</a><a class="btn" href="{GITHUB}">{ICON['gh']}GitHub</a></div>
-</div>
-<figure class="portrait rise" style="--d:.15s">
-<div class="media unwrap"><img src="aryan.jpg" width="800" height="800" alt="Portrait of Aryan" fetchpriority="high"></div>
-<span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
-<span class="chip-float f1">SystemVerilog</span><span class="chip-float f2">AXI4-Lite</span><span class="chip-float f3">Vivado</span>
-<figcaption><span>Champaign, Illinois</span><span>UIUC · ECE</span></figcaption>
-</figure>
-</div>""")
-    stats = '<div class="wrap"><div class="stats" data-a="up">' + "".join(
-        f'<a class="stat" href="{s[4]}"><span class="k">{s[0]}</span><b><span data-count="{s[1]}">{s[1]}</span><small>{s[2]}</small></b><span>{s[3]}</span></a>'
-        for s in C.STATS) + "</div></div>"
-
-    about = sec("01", "about", "About", "Electrical Engineering at UIUC, focused on FPGAs.", f"""
-<p class="lead" data-a="up">{C.ABOUT_LEAD}</p>
-<div class="split">
-<div class="prose" data-a="up">{C.ABOUT_BODY}<div class="panel" style="margin-top:1.4rem"><h3>What I'm working toward</h3><ul class="ticks">{''.join(f'<li>{t}</li>' for t in C.WORKING_TOWARD)}</ul></div></div>
-<dl class="facts" data-a="right">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in C.FACTS)}</dl>
-</div>""")
-
-    signal = sec("02", "signal", "Timing diagram", "One AXI4-Lite write and read-back, the transaction my HDMI text controller handles. Move the cursor across it.", """
-<div class="timing" data-timing data-a="up">
-<div class="timing-head"><span><b>AXI4-Lite · write then read</b> · text-controller register bus</span><span>hover or tap to probe ▸</span></div>
-<div class="timing-scroll"></div>
-<p class="timing-foot">Shaded beats mark VALID and READY both high: the transfer happens on that clock edge. Address and data values are illustrative; the protocol behavior matches the Lab 7 controller.</p>
-</div>""")
-
-    projects = sec("03", "projects", "Projects", "FPGA case studies first, then machine learning, embedded and software work.", f"""
-{filters('grid-home')}
-<div class="cards" id="grid-home">{cards}</div>""")
-
-    skills = sec("04", "skills", "Skills", "Where each skill shows up in my FPGA projects.", matrix() + '<p class="legend"><span><i class="dot"></i> used in the project</span><span><i class="dot no"></i> not used</span></p>' + f"""
-<div class="panel" data-a="up"><h3>Also comfortable with</h3>{tags(C.ALSO)}</div>""")
-
-    exp = sec("05", "experience", "Experience", "Coursework, research and team roles.", zigzag(C.EXPERIENCE))
-    edu = sec("06", "education", "Education", "", education())
-    contact = f"""<section class="sec" id="contact" style="grid-template-columns:1fr"><div class="contact" data-a="zoom">
-<p class="kicker">07 · Contact</p><h2>Let's build something that meets timing.</h2>
-<p>{C.CONTACT_TEXT}</p>
-<div class="links"><a class="linkrow" href="{LINKEDIN}"><span>LinkedIn</span><b>Message me →</b></a><a class="linkrow" href="{GITHUB}"><span>GitHub</span><b>@aryan47230 →</b></a></div>
-</div></section>"""
-
-    html = head("Aryan | FPGA & Digital Design Portfolio", C.META_DESC) + header("index.html") + \
-        f'<main id="main">{hero}{stats}<div class="wrap">{about}{signal}{projects}{skills}{exp}{edu}{contact}</div></main>' + footer()
-    write("index.html", html)
-
-
-def matrix():
-    cols = C.MATRIX_COLS
-    head_cells = "".join(f'<th scope="col"><a href="{c[2]}.html" style="color:inherit;text-decoration:none">{c[0]}</a><small>{c[1]}</small></th>' for c in cols)
-    rows = ""
-    for grp, items in C.MATRIX:
-        rows += f'<tr class="grp"><th colspan="{len(cols) + 1}" scope="rowgroup">{grp}</th></tr>'
-        for name, marks in items:
-            cells = "".join('<td><i class="dot" aria-label="yes"></i></td>' if m else '<td><i class="dot no" aria-label="no"></i></td>' for m in marks)
-            rows += f'<tr><th scope="row">{name}</th>{cells}</tr>'
-    return f'<div class="matrix" data-a="up"><table><caption class="sr" style="position:absolute;left:-9999px">Skills by project</caption><thead><tr><th scope="col">Skill</th>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>'
+def role_chips(active=None, cls="rolechips"):
+    out = f'<nav class="{cls}" aria-label="View by role">'
+    for r in C.ROLE_ORDER:
+        a = ' aria-current="page"' if r == active else ""
+        out += f'<a href="for-{r}.html"{a}><b>{C.ROLES[r]["short"]}</b><span>{C.ROLES[r]["covers"]}</span></a>'
+    return out + "</nav>"
 
 
 def zigzag(items):
     out = '<ol class="zz">'
     for i, e in enumerate(items):
         side = "left" if i % 2 == 0 else "right"
-        more = f'<a class="more" href="{e["link"][0]}">{e["link"][1]} →</a>' if e.get("link") else ""
-        bullets = "".join(f"<li>{b}</li>" for b in e["bullets"])
-        out += f'<li data-a="{side}"><span class="when">{e["when"]}</span><div class="box"><h3>{e["role"]}</h3><p class="org">{e["org"]}</p><ul>{bullets}</ul>{more}</div></li>'
+        b = "".join(f"<li>{x}</li>" for x in e["bullets"])
+        out += f'<li data-a="{side}"><span class="when">{e["when"]}</span><div class="box"><h3>{e["role"]}</h3><p class="org">{e["org"]}</p><ul>{b}</ul><a class="more" href="{e["link"]}">Read the story →</a></div></li>'
     return out + "</ol>"
 
 
 def education():
-    courses = "".join(f"<li><b>{c[0]}</b>{c[1]}</li>" for c in C.COURSES)
+    courses = "".join(f"<li><b>{c}</b>{n}</li>" for c, n in C.COURSES)
     return f"""<div class="panel" data-a="up"><div class="edu"><div class="logo" aria-hidden="true">I</div>
 <div><h3>University of Illinois Urbana-Champaign</h3><p>B.S. Electrical Engineering · Computer Science minor</p></div>
-<div class="when">Expected May 2028<br>Urbana-Champaign, IL</div></div>
-<ul class="course-list">{courses}</ul></div>"""
+<div class="when">Aug 2024 – May 2028<br>Urbana-Champaign, IL</div></div><ul class="course-list">{courses}</ul></div>"""
 
 
-def build_listing(name, title, kicker, lede, preset, three=True):
-    cards = "".join(card(p) for p in C.PROJECTS) + "".join(soon_card(*s) for s in C.SOON)
-    hero = page_hero(kicker, title, lede, crumbs='<a href="index.html">Home</a><span>/</span><span>Projects</span>')
-    body = f"""<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px">
-<div class="sec-body">{filters('grid', preset)}<div class="cards{' three' if three else ''}" id="grid">{cards}</div></div></section></div>"""
-    html = head(f"{title} | Aryan", lede) + header("projects.html") + f'<main id="main">{hero}{body}</main>' + footer()
-    write(name, html)
+def contact_block(num="06"):
+    return f"""<section class="sec" id="contact" style="grid-template-columns:1fr"><div class="contact" data-a="zoom">
+<p class="kicker">{num} · Contact</p><h2>Let's build something real.</h2>
+<p>I'm looking for 2027 internships in hardware, embedded and AI engineering. Email is fastest; every resume on this site is generated for the role you're hiring for.</p>
+<div class="links"><a class="linkrow" href="mailto:{C.EMAIL}"><span>Email</span><b>{C.EMAIL} →</b></a><a class="linkrow" href="resume.html"><span>Resume</span><b>Pick a role →</b></a><a class="linkrow" href="{C.LINKEDIN}"><span>LinkedIn</span><b>Connect →</b></a><a class="linkrow" href="{C.GITHUB}"><span>GitHub</span><b>@aryan47230 →</b></a></div>
+</div></section>"""
+
+
+# ----------------------------------------------------------------- home
+def build_home():
+    sh = C.story(C.SHOWCASE)
+    hero = band(f"""<div class="hero">
+<div>
+<p class="im rise">Hello, I'm</p>
+<h1 class="rise" style="--d:.08s">Aryan<span style="color:#ffd7c4">.</span></h1>
+<p class="typed-line rise" style="--d:.16s">I build <span data-typed='{C.TYPED}'>FPGA &amp; digital design</span><span class="caret" aria-hidden="true"></span></p>
+<p class="lede rise" style="--d:.24s">{C.HOME_LEDE}</p>
+<p class="seeking rise" style="--d:.32s">{C.SEEKING}</p>
+<div class="btns rise" style="--d:.4s"><a class="btn solid" href="#showcase">See the showcase {ICON['arrow']}</a><a class="btn" href="resume.html">{ICON['doc']}Resume</a><a class="btn" href="mailto:{C.EMAIL}">{ICON['mail']}Email</a></div>
+</div>
+<figure class="portrait rise" style="--d:.15s">
+<div class="media unwrap"><img src="aryan.jpg" width="800" height="800" alt="Portrait of Aryan" fetchpriority="high"></div>
+<span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+<span class="chip-float f1">SystemVerilog</span><span class="chip-float f2">STM32</span><span class="chip-float f3">ROS 2 · YOLOv8</span>
+<figcaption><span>Champaign, Illinois</span><span>UIUC · ECE</span></figcaption>
+</figure></div>""")
+    stats = '<div class="wrap"><div class="stats" data-a="up">' + "".join(
+        f'<a class="stat" href="{s[4]}"><span class="k">{s[0]}</span><b><span data-count="{s[1]}">{s[1]}</span><small>{s[2]}</small></b><span>{s[3]}</span></a>' for s in C.STATS) + "</div></div>"
+
+    lenses = f"""<section class="lensbar" data-a="up"><div><p class="kicker">Hiring for a specific role?</p><h2>See my work through your lens</h2>
+<p>Each view reorders the stories and generates a one-page resume for that role.</p></div>{role_chips()}</section>"""
+
+    showcase = f"""<section class="showcase" id="showcase">
+<div class="sc-head" data-a="up"><span class="sec-num">01 · Showcase</span><h2>{sh['title']}</h2><p class="lead">{sh['hook']}</p></div>
+<div class="sc-grid">
+<a class="sc-media" href="{sh['slug']}.html" data-a="zoom"><img src="media/su-release.jpg" width="1054" height="596" alt="{sh['alt']}" style="view-transition-name:p-{sh['slug']}"><span class="play">{ICON['play']} Read the full story</span></a>
+<div class="sc-side">
+<a class="sc-tile" href="{sh['slug']}.html#telemetry" data-a="right"><img src="media/su-panel.jpg" width="320" height="750" alt="Telemetry panel" loading="lazy"><div><b>204 Hz telemetry</b><span>Live arm and wrist angles, calibration and labeled swing capture for a classifier dataset.</span></div></a>
+<a class="sc-tile" href="{sh['slug']}.html#swing" data-a="right"><img src="media/su-strike.jpg" width="1054" height="596" alt="Pins scattered after a strike" loading="lazy"><div><b>5-phase swing FSM</b><span>Position, angle, ready, swing, roll, with five hook modes.</span></div></a>
+<a class="sc-tile" href="{sh['slug']}.html#architecture" data-a="right"><img src="strike-urbana-board.jpg" width="1284" height="1712" alt="Urbana FPGA board wired to the Nunchuk" loading="lazy"><div><b>Hardware / software split</b><span>Physics and HDMI in SystemVerilog, scoring in C over AXI4-Lite.</span></div></a>
+</div></div>
+<div class="sc-foot" data-a="up">{tags(sh['tags'])}<a class="btn solid" href="{sh['slug']}.html">Read the Strike Urbana story {ICON['arrow']}</a></div>
+</section>"""
+
+    feats = "".join(card(C.story(s), cls="card big", anim="up") for s in C.FEATURED)
+    featured = sec("02", "featured", "Featured", "Two more stories I'd point a hiring manager to first: one deep in firmware, one deep in AI.", f'<div class="cards">{feats}</div>')
+
+    rest = [s for s in C.STORIES if s["slug"] not in [C.SHOWCASE] + C.FEATURED]
+    cats = [("all", "All")] + [(r, C.ROLES[r]["short"]) for r in C.ROLE_ORDER]
+    btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in cats)
+    more = sec("03", "stories", "More stories", "Filter by the kind of role you're hiring for.",
+               f'<div class="filters" data-for="grid-more" role="group" aria-label="Filter stories">{btns}</div><div class="cards three" id="grid-more">' + "".join(card(s) for s in rest) + "</div>")
+    exp = sec("04", "experience", "Experience", "Most recent first. Every entry links to its story.", zigzag(C.EXPERIENCE))
+    edu = sec("05", "education", "Education", "", education())
+    html = head("Aryan | Hardware meets AI", C.META_DESC) + header("index.html") + \
+        f'<main id="main">{hero}{stats}<div class="wrap">{lenses}{showcase}{featured}{more}{exp}{edu}{contact_block()}</div></main>' + footer()
+    write("index.html", html)
+
+
+# ----------------------------------------------------------------- stories
+def build_story(i, s):
+    meta = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (("Org", s["org"]), ("When", s["when"]), ("Role", s["role"]), ("Team", s["team"])))
+    if s.get("img"):
+        w, h = s["size"]
+        side = f'<figure class="cover{" fill" if s.get("fill") else ""} rise" style="--d:.2s"><img src="{s["img"]}" width="{w}" height="{h}" alt="{s["alt"]}" style="view-transition-name:p-{s["slug"]}"></figure>'
+    else:
+        side = f'<figure class="cover rise" style="--d:.2s"><div style="width:100%;height:100%;view-transition-name:p-{s["slug"]}">{gthumb(s["flow"])}</div></figure>'
+    fams = " ".join(f'<a href="for-{r}.html">{C.ROLES[r]["short"]}</a>' for r in s["cat"])
+    hero = page_hero(s["kicker"], s["title"], s["hook"], side=side, crumb=crumbs(("projects.html", "Projects"), (None, s["short"])),
+                     extra=f'<div class="rise" style="--d:.26s">{tags(s["tags"])}<dl class="meta">{meta}</dl></div>')
+    body = ST.S[s["slug"]]
+    secs = re.findall(r'<section id="([^"]+)" data-toc="([^"]+)"', body)
+    toc = ('<aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span>' + "".join(f'<a href="#{a}">{b}</a>' for a, b in secs) +
+           f'<span class="t" style="margin-top:18px">Relevant for</span><p class="fams">{fams}</p></nav></aside>')
+    order = C.STORIES
+    prev_s = order[i - 1] if i > 0 else order[-1]
+    next_s = order[(i + 1) % len(order)]
+    pn = (f'<nav class="pn" aria-label="More stories"><a class="prev" href="{prev_s["slug"]}.html" data-a="left"><span>← Previous</span><b>{prev_s["title"]}</b></a>'
+          f'<a class="next" href="{next_s["slug"]}.html" data-a="right"><span>Next →</span><b>{next_s["title"]}</b></a></nav>')
+    img = s.get("img") or "aryan.jpg"
+    html = head(f'{s["title"]} | Aryan', s["hook"], img) + header("projects.html") + \
+        f'<main id="main">{hero}<div class="wrap"><div class="case">{toc}<article class="content story">{body}{pn}</article></div></div></main>' + footer()
+    write(s["slug"] + ".html", html)
+
+
+# ----------------------------------------------------------------- lenses
+def build_lens(r):
+    R = C.ROLES[r]
+    ordered = [C.story(x) for x in R["order"]]
+    lead, rest = ordered[0], ordered[1:]
+    hero = page_hero(f"For {R['label']} roles", R["headline"], R["pitch"], crumb=crumbs((None, f"For {R['short']}")),
+                     extra=f'<div class="btns rise" style="--d:.28s;margin-top:1.4rem"><a class="btn solid" href="resume-{r}.html">{ICON["doc"]}Resume for this role</a><a class="btn" href="mailto:{C.EMAIL}">{ICON["mail"]}Email me</a></div>')
+    s1 = sec("01", "lead", "Start here", f"The single best example of my {R['short'].lower()} work.", card(lead, cls="card feature", anim="zoom"))
+    s2 = sec("02", "more", "Also relevant", "Ordered by how closely they match this role.", '<div class="cards">' + "".join(card(s) for s in rest) + "</div>")
+    s3 = sec("03", "skills", "Toolkit", R["covers"], f'<div class="panel" data-a="up">{tags(R["skills"], "tags big")}</div>')
+    s4 = sec("04", "other", "Other lenses", "Same work, different emphasis.", role_chips(r))
+    html = head(f"Aryan | {R['label']}", R["pitch"]) + header("projects.html") + \
+        f'<main id="main">{hero}<div class="wrap">{s1}{s2}{s3}{s4}{contact_block("05")}</div></main>' + footer()
+    write(f"for-{r}.html", html)
+
+
+# ----------------------------------------------------------------- resumes
+def pick(bullets, r, n):
+    scored = [(p[r], t) for t, p in bullets if r in p]
+    scored.sort(key=lambda x: -x[0])
+    return [t for _, t in scored[:n]]
+
+
+def build_resume(r):
+    R = C.RESUME
+    E = R["education"]
+    exp = sorted([e for e in R["experience"] if e["roles"].get(r, 0) >= 3], key=lambda e: -e["roles"][r])
+    # keep chronological among the top ones for readability
+    order = {id(e): i for i, e in enumerate(R["experience"])}
+    exp = sorted(exp[:5], key=lambda e: order[id(e)])
+    projs = sorted([p for p in R["projects"] if p["roles"].get(r, 0) >= 5], key=lambda p: -p["roles"][r])[:2]
+    budget = {e["org"] + e["title"]: (3 if e["roles"][r] >= 8 else 2 if e["roles"][r] >= 5 else 1) for e in exp}
+    exp_html = ""
+    for e in exp:
+        b = pick(e["bullets"], r, budget[e["org"] + e["title"]])
+        if not b:
+            continue
+        exp_html += f'<div class="r-item"><div class="r-row"><b>{e["org"]}</b><span>{e["where"]}</span></div><div class="r-row sub"><i>{e["title"]}</i><span>{e["when"]}</span></div><ul>' + "".join(f"<li>{x}</li>" for x in b) + "</ul></div>"
+    proj_html = ""
+    for p in projs:
+        b = pick(p["bullets"], r, 3 if p["roles"][r] >= 8 else 2)
+        proj_html += f'<div class="r-item"><div class="r-row"><b>{p["name"]}</b> <span class="stack">{p["stack"]}</span><span>{p["when"]}</span></div><ul>' + "".join(f"<li>{x}</li>" for x in b) + "</ul></div>"
+    skills = "".join(f"<p><b>{k}:</b> {v}</p>" for k, v in R["skills"][r])
+    switch = "".join(f'<a href="resume-{x}.html"{" aria-current=\"page\"" if x == r else ""}>{C.ROLES[x]["short"]}</a>' for x in C.ROLE_ORDER)
+    html = f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aryan Aryan · Resume · {C.ROLES[r]['label']}</title>
+<meta name="description" content="Resume for {C.ROLES[r]['label']} roles, generated from aryan47230.github.io.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="style.css?v={V}"></head>
+<body class="resume-body">
+<div class="r-bar"><a href="index.html">← Portfolio</a><nav aria-label="Resume role">{switch}</nav><button type="button" onclick="window.print()">Download PDF</button></div>
+<main class="resume" id="main">
+<header><h1>{C.FULL_NAME}</h1><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a> | <a href="{C.LINKEDIN}">linkedin.com/in/aryan-aryan-172203233</a> | <a href="{C.GITHUB}">github.com/aryan47230</a> | <a href="{C.SITE}for-{r}.html">aryan47230.github.io</a></p></header>
+<h2>Education</h2>
+<div class="r-item"><div class="r-row"><b>{E['school']}</b><span>{E['where']}</span></div><div class="r-row sub"><i>{E['degree']}</i><span>{E['when']}</span></div><ul><li>Coursework: {E['courses'][r]}</li></ul></div>
+<h2>Experience</h2>{exp_html}
+<h2>Projects</h2>{proj_html}
+<h2>Technical Skills</h2><div class="r-skills">{skills}</div>
+</main></body></html>
+"""
+    write(f"resume-{r}.html", html)
+
+
+def build_resume_index():
+    cards = "".join(f'<a class="rcard" href="resume-{r}.html" data-a="up"><b>{C.ROLES[r]["label"]}</b><span>{C.ROLES[r]["covers"]}</span><em>Open resume →</em></a>' for r in C.ROLE_ORDER)
+    hero = page_hero("Resume", "One resume per role", "Every resume here is generated from the same stories, choosing and ordering bullets for the role. Pick yours, then use Download PDF.", crumb=crumbs((None, "Resume")))
+    html = head("Resume | Aryan", "Role-specific resumes generated from Aryan's portfolio.") + header("resume.html") + \
+        f'<main id="main">{hero}<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="rgrid">{cards}</div></section></div></main>' + footer()
+    write("resume.html", html)
+
+
+# ----------------------------------------------------------------- other pages
+def build_projects():
+    cats = [("all", "All")] + [(r, C.ROLES[r]["short"]) for r in C.ROLE_ORDER]
+    btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in cats)
+    cards = "".join(card(s) for s in C.STORIES)
+    hero = page_hero("Projects", "Every story", "Experiences, projects and coursework, each written as the story of a problem. Filter by the kind of role you're hiring for.", crumb=crumbs((None, "Projects")))
+    body = f'<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="sec-body"><div class="filters" data-for="grid" role="group" aria-label="Filter">{btns}</div><div class="cards three" id="grid">{cards}</div></div></section></div>'
+    write("projects.html", head("Projects | Aryan", "All of Aryan's project stories.") + header("projects.html") + f'<main id="main">{hero}{body}</main>' + footer())
+
+
+def build_experience():
+    hero = page_hero("Experience", "Where I've worked", "An internship, two engineering teams, a research group and a 200-student course, all in two years.", crumb=crumbs((None, "Experience")))
+    s1 = sec("01", "timeline", "Timeline", "Most recent first.", zigzag(C.EXPERIENCE))
+    s2 = sec("02", "education", "Education", "", education())
+    write("experience.html", head("Experience | Aryan", "Aryan's experience.") + header("experience.html") + f'<main id="main">{hero}<div class="wrap">{s1}{s2}</div></main>' + footer())
 
 
 def build_about():
     side = '<figure class="about-photo rise" style="--d:.15s"><div class="media unwrap"><img src="aryan.jpg" width="800" height="800" alt="Portrait of Aryan"></div></figure>'
-    hero = page_hero("About · Champaign, Illinois", "About me", C.ABOUT_LEAD, side=side,
-                     crumbs='<a href="index.html">Home</a><span>/</span><span>About</span>',
-                     extra=f'<div class="btns rise" style="--d:.26s;margin-top:1.4rem"><a class="btn solid" href="index.html#projects">See projects {ICON["arrow"]}</a><a class="btn" href="{LINKEDIN}">{ICON["li"]}LinkedIn</a></div>')
-    s1 = sec("01", "story", "Story", "How I got into digital design.", f'<div class="prose" data-a="up">{C.ABOUT_BODY}{C.ABOUT_MORE}</div>')
-    s2 = sec("02", "focus", "Focus", "What I'm looking for next.", f"""<div class="split"><div class="panel" data-a="up"><h3>Where I want to grow</h3><ul class="ticks">{''.join(f'<li>{t}</li>' for t in C.WORKING_TOWARD)}</ul></div>
-<dl class="facts" data-a="right">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in C.FACTS)}</dl></div>""")
-    s3 = sec("03", "interests", "Beyond FPGAs", "Other areas I've built in.", '<div class="cards">' + "".join(card(p) for p in C.PROJECTS if p["cat"] != "fpga") + "</div>")
-    s4 = sec("04", "education", "Education", "", education())
-    html = head("About | Aryan", C.META_DESC) + header("about.html") + f'<main id="main">{hero}<div class="wrap">{s1}{s2}{s3}{s4}</div></main>' + footer()
-    write("about.html", html)
+    hero = page_hero("About · Champaign, Illinois", "About me", "Electrical Engineering at UIUC, minor in CS. I like the moment a design leaves the simulator and has to work in the real world.", side=side, crumb=crumbs((None, "About")),
+                     extra=f'<div class="btns rise" style="--d:.26s;margin-top:1.4rem"><a class="btn solid" href="resume.html">{ICON["doc"]}Resume</a><a class="btn" href="mailto:{C.EMAIL}">{ICON["mail"]}Email</a></div>')
+    story = """<div class="prose" data-a="up">
+<p class="lead">I'm drawn to the boundary where hardware meets AI: the firmware that has to keep up with a sensor, the FPGA that has to turn a swing into a throw, the model that has to run on something with a battery.</p>
+<p>That boundary is why my work looks broad. On Illini EV Concept I started in autonomy, training YOLOv8 perception in ROS 2, then moved to embedded to put a Codec2 voice radio on STM32 and LoRa. At SIGRobotics I race F1TENTH cars. In ECE 385 I built Strike Urbana, a motion-controlled bowling game on an FPGA whose telemetry doubled as an ML dataset. This summer I validated medical alarm firmware at BeaconMedaes.</p>
+<p>Alongside the engineering, I co-led CS 124 Honors: 200+ students, 20+ project managers, and the Next.js platform that runs the course. Leading people taught me the same thing as debugging hardware: make the structure obvious and the problems get easy to see.</p></div>"""
+    s1 = sec("01", "story", "Story", "The thread through it all.", story)
+    s2 = sec("02", "lenses", "By role", "Pick the lens that matches the job.", role_chips())
+    s3 = sec("03", "education", "Education", "", education())
+    write("about.html", head("About | Aryan", C.META_DESC) + header("about.html") + f'<main id="main">{hero}<div class="wrap">{s1}{s2}{s3}{contact_block("04")}</div></main>' + footer())
 
 
-def build_experience():
-    hero = page_hero("Experience", "Where I've worked", "Digital systems coursework, undergraduate research, an autonomous vehicle team and a student software team.",
-                     crumbs='<a href="index.html">Home</a><span>/</span><span>Experience</span>')
-    s1 = sec("01", "timeline", "Timeline", "Most recent first.", zigzag(C.EXPERIENCE))
-    s2 = sec("02", "education", "Education", "", education())
-    html = head("Experience | Aryan", "Experience in FPGA coursework, research, robotics and software teams.") + header("experience.html") + \
-        f'<main id="main">{hero}<div class="wrap">{s1}{s2}</div></main>' + footer()
-    write("experience.html", html)
+REDIRECTS = {
+    "strike-7.html": "strike-urbana.html", "fpga-video.html": "ece385.html#soc", "slc3.html": "ece385.html#cpu",
+    "adders.html": "ece385.html#adders", "logic-processor.html": "ece385.html#logic", "ml-labs.html": "ece364.html",
+    "evconcept.html": "autonomy-stack.html", "nutriillini.html": "cs124h.html#nutriillini",
+    "exoplanets.html": "projects.html", "game-of-life.html": "projects.html",
+    "hardware.html": "for-hw.html", "ml.html": "for-ai.html", "embedded.html": "for-embedded.html", "swe.html": "for-swe.html",
+}
 
 
-def build_case(i, p):
-    meta = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in p["meta"])
-    if p.get("img"):
-        w, h = p["size"]
-        cover_img = p.get("cover", p["img"])
-        cw, ch = p.get("cover_size", p["size"])
-        side = f'<figure class="cover{" fill" if p.get("fill") else ""} rise" style="--d:.2s"><img src="{cover_img}" width="{cw}" height="{ch}" alt="{p["alt"]}" style="view-transition-name:p-{p["slug"]}"></figure>'
-    else:
-        side = f'<figure class="cover rise" style="--d:.2s"><div style="width:100%;height:100%;view-transition-name:p-{p["slug"]}">{gthumb(p["flow"])}</div></figure>'
-    crumbs = f'<a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>{p["short"]}</span>'
-    hero = page_hero(p["eyebrow"], p["title"], p["summary"], side=side, crumbs=crumbs,
-                     extra=f'<div class="rise" style="--d:.26s">{tags(p["tags"])}<dl class="meta">{meta}</dl></div>')
-    body = C.CASES[p["slug"]]
-    secs = re.findall(r'<section id="([^"]+)" data-toc="([^"]+)"', body)
-    toc = '<aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span>' + "".join(f'<a href="#{a}">{b}</a>' for a, b in secs) + "</nav></aside>"
-    prev_p = C.PROJECTS[i - 1] if i > 0 else None
-    next_p = C.PROJECTS[i + 1] if i + 1 < len(C.PROJECTS) else C.PROJECTS[0]
-    pn = '<nav class="pn" aria-label="More projects">'
-    if prev_p:
-        pn += f'<a class="prev" href="{prev_p["slug"]}.html" data-a="left"><span>← Previous</span><b>{prev_p["title"]}</b></a>'
-    pn += f'<a class="next" href="{next_p["slug"]}.html" data-a="right"><span>Next →</span><b>{next_p["title"]}</b></a></nav>'
-    html = head(f'{p["title"]} | Aryan', p["summary"], p.get("img") or "aryan.jpg") + header("projects.html") + \
-        f'<main id="main">{hero}<div class="wrap"><div class="case">{toc}<article class="content">{body}{pn}</article></div></div></main>' + footer()
-    write(p["slug"] + ".html", html)
+def build_redirects():
+    for old, new in REDIRECTS.items():
+        write(old, f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}"><meta name="robots" content="noindex"></head><body><p>This page moved to <a href="{new}">{new}</a>.</p></body></html>\n')
 
 
 def main():
     build_home()
-    build_listing("projects.html", "Projects", "All work", "FPGA and RTL case studies first, then machine learning, embedded systems and software. Filter by area.", "all")
-    build_listing("hardware.html", "FPGA &amp; digital design", "Projects · FPGA", "RTL architecture, AXI integration, video output and timing analysis on AMD FPGAs.", "fpga")
-    build_listing("ml.html", "Machine learning", "Projects · ML", "Plots and experiments from ECE 364 and an exoplanet regression model.", "ml")
-    build_listing("embedded.html", "Embedded &amp; robotics", "Projects · Embedded", "Sensors, microcontrollers and an autonomous-vehicle perception stack.", "embedded")
-    build_listing("swe.html", "Software", "Projects · Software", "Data pipelines, an Android app and systems programming in C.", "sw")
-    build_about()
+    for i, s in enumerate(C.STORIES):
+        build_story(i, s)
+    for r in C.ROLE_ORDER:
+        build_lens(r)
+        build_resume(r)
+    build_resume_index()
+    build_projects()
     build_experience()
-    for i, p in enumerate(C.PROJECTS):
-        build_case(i, p)
-    print("asset version", V)
+    build_about()
+    build_redirects()
+    print("built; asset version", V)
 
 
 if __name__ == "__main__":

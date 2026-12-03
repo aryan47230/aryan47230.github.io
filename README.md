@@ -6,7 +6,9 @@ FPGA & digital design portfolio. Design rules and page inventory live in [DESIGN
 
 All pages are generated. Don't hand-edit the root `*.html` files.
 
-- Copy and project data: `tools/content.py`
+- Profile, roles, stories metadata and resume bullets: `tools/content.py`
+- Story text: `tools/stories.py`
+- Media: `media/`
 - Layout (head, header, footer, page templates): `tools/build.py`
 - Styles: `style.css` · Motion and interaction: `site.js`
 

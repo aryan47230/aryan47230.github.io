@@ -1,461 +1,275 @@
-"""All site copy and project data. Facts only: see DESIGN.md "Content rules"."""
+"""All copy and data for the site (v3, story-first). See DESIGN.md.
+
+Rules: facts come from Aryan's LinkedIn, resume, team Discords and his answers.
+Team media is credited to the team. BeaconMedaes is NDA: resume-level only.
+"""
 import json
 
-META_DESC = ("Aryan studies Electrical Engineering at UIUC and builds FPGA systems in SystemVerilog: "
-             "a multi-cycle CPU, AXI4-Lite peripherals, HDMI video pipelines and timing-driven datapaths.")
+NAME = "Aryan"
+FULL_NAME = "Aryan Aryan"
+EMAIL = "aryan15@illinois.edu"
+LINKEDIN = "https://www.linkedin.com/in/aryan-aryan-172203233/"
+GITHUB = "https://github.com/aryan47230"
+SITE = "https://aryan47230.github.io/"
+
+META_DESC = ("Aryan is an Electrical Engineering student at UIUC who builds where hardware meets AI: "
+             "FPGA systems, STM32 firmware, autonomy stacks and the software platforms around them.")
 
 TYPED = json.dumps([
-    "FPGA & digital design engineer",
-    "SystemVerilog RTL designer",
-    "AXI4-Lite IP integrator",
-    "timing-report reader",
-    "hardware bring-up on the bench",
+    "FPGA & digital design",
+    "embedded firmware on STM32",
+    "autonomy & perception",
+    "hardware validation",
+    "ML engineering",
 ])
 
-HOME_LEDE = ("I build hardware that has to agree with software: processor datapaths, memory-mapped AXI "
-             "peripherals and HDMI video pipelines on AMD FPGAs. Electrical Engineering at UIUC, CS minor.")
-SEEKING = "Looking for FPGA / RTL / hardware-validation internships for 2027"
+HOME_LEDE = ("I build where hardware meets AI: SystemVerilog on FPGAs, firmware on STM32s, perception and "
+             "planning in ROS 2, and the software platforms that hold teams together. Electrical Engineering at UIUC.")
+SEEKING = "Open to 2027 internships in hardware, embedded and AI engineering"
 
-# label, number, unit, caption, link
+# --------------------------------------------------------------- role families
+ROLES = {
+    "hw": {"label": "Hardware & FPGA", "short": "Hardware",
+           "covers": "FPGA, RTL / ASIC design, design verification, post-silicon validation",
+           "headline": "I design digital hardware and prove it works on the bench.",
+           "pitch": "From a breadboarded TTL processor to a two-person FPGA game with an I²C controller front end, AXI4-Lite register map and HDMI renderer, then a summer validating STM32 alarm boards for a medical gas company.",
+           "order": ["strike-urbana", "ece385", "beaconmedaes", "lora-radio", "f1tenth", "inventory"],
+           "skills": ["SystemVerilog", "Vivado", "AXI4-Lite", "MicroBlaze", "I²C / SPI / UART / CAN", "HDMI timing", "Simulation & waveform debug", "Timing reports", "Python test automation", "Modbus RTU", "HIL testing"]},
+    "embedded": {"label": "Embedded & Firmware", "short": "Embedded",
+                 "covers": "Embedded software, firmware, hardware-in-the-loop test",
+                 "headline": "I write firmware that has to work on the car, not just on my desk.",
+                 "pitch": "A Codec2 voice radio on STM32 and LoRa for the race team, Modbus validation of production alarm boards, an FPGA game with a soft processor, and Arduino edge sensing for a supply-chain research project.",
+                 "order": ["lora-radio", "beaconmedaes", "strike-urbana", "inventory", "hackillinois", "f1tenth"],
+                 "skills": ["Embedded C", "STM32 F4 / G4 / WL", "STM32 HAL", "CMake cross-compiling", "LoRa (SX126x)", "Codec2", "I²C / SPI / UART / CAN", "Modbus RTU", "Python test frameworks", "Arduino", "Raspberry Pi"]},
+    "ai": {"label": "AI / ML Engineering", "short": "AI / ML",
+           "covers": "ML engineer, computer vision, AI engineer, MLOps",
+           "headline": "I train models and wire them into real systems.",
+           "pitch": "YOLOv8 perception in ROS 2 for an autonomous vehicle, a labeled motion dataset captured straight off an FPGA, analytics over 3,204 John Deere inventory records, and ECE 364 machine learning coursework.",
+           "order": ["autonomy-stack", "strike-urbana", "inventory", "ece364", "f1tenth", "cs124h"],
+           "skills": ["PyTorch", "YOLOv8", "OpenCV", "Python", "ROS 2", "Dataset capture & labeling", "Model evaluation (IoU, mAP)", "pandas", "Docker", "LLM systems workshops"]},
+    "robotics": {"label": "Robotics", "short": "Robotics",
+                 "covers": "Robotics, autonomy, computer vision",
+                 "headline": "I build robots that see, plan and stop in time.",
+                 "pitch": "F1TENTH racing in simulation and on a real track, a YOLOv8 + A* autonomous driving stack in ROS 2 and Gazebo, and a 36-hour Raspberry Pi rover with camera-based terrain analysis.",
+                 "order": ["f1tenth", "autonomy-stack", "hackillinois", "strike-urbana", "lora-radio"],
+                 "skills": ["ROS 2", "Gazebo / RViz", "AutoDRIVE sim", "PID control", "Follow-the-Gap", "iTTC emergency braking", "A* planning", "YOLOv8", "LiDAR", "Raspberry Pi / ESP32-CAM"]},
+    "swe": {"label": "Software & Platforms", "short": "Software",
+            "covers": "Software engineering, full-stack, forward-deployed, AI infrastructure",
+            "headline": "I ship platforms that hundreds of students use every week.",
+            "pitch": "Co-led a 200+ student course and its Next.js platform, built a Supabase QR check-in system, led an Android app team, and raised a production CI pipeline from 67% to 90% green builds.",
+            "order": ["cs124h", "beaconmedaes", "inventory", "autonomy-stack", "strike-urbana"],
+            "skills": ["Next.js", "React", "Supabase (PostgreSQL)", "Google OAuth / RBAC", "Python", "Java / Android", "Playwright", "Gherkin BDD", "Azure DevOps CI/CD", "Git workflows", "Docker"]},
+}
+ROLE_ORDER = ["hw", "embedded", "ai", "robotics", "swe"]
+
 STATS = [
-    ("Critical path", "4.611", "ns", "16-bit carry-lookahead adder, 35% faster than ripple carry", "adders.html"),
-    ("Pixel clock", "25", "MHz", "640×480 HDMI raster from my MicroBlaze video system", "fpga-video.html"),
-    ("Text grid", "80", "× 30", "characters rendered by my AXI4-Lite HDMI text controller", "fpga-video.html"),
-    ("FPGA builds", "5", "designs", "built in Vivado, from RTL through simulation to implementation", "hardware.html"),
+    ("Voice over LoRa", "5", "kbps", "Codec2 speech compression on an STM32F446RE for the race radio", "lora-radio.html"),
+    ("Detection mAP", "0.70", "", "YOLOv8 perception in ROS 2, IoU above 0.65", "autonomy-stack.html"),
+    ("CI pass rate", "90", "%", "up from 67% with Playwright + Gherkin BDD regression", "beaconmedaes.html"),
+    ("Students served", "200", "+", "in the CS 124 Honors course I co-led", "cs124h.html"),
 ]
 
-ABOUT_LEAD = ("I'm an Electrical Engineering student at the University of Illinois Urbana-Champaign who likes "
-              "the point where a design leaves simulation and has to work on real hardware.")
-ABOUT_BODY = """<p>Most of my recent work comes from ECE 385, the Digital Systems Laboratory. I started with a 4-bit logic processor wired from discrete TTL chips on a breadboard and rebuilt it as 8-bit SystemVerilog. From there I implemented a multi-cycle LC-3 CPU, compared three 16-bit adder architectures using Vivado timing reports, and integrated a MicroBlaze soft processor with a custom AXI4-Lite HDMI text controller.</p>
-<p>The loop I enjoy is: write the RTL, prove it in simulation, read the timing and utilization reports, flash the board, then check that the screen matches what the waveform promised.</p>"""
-ABOUT_MORE = """<p>Before FPGAs took over, I worked on the software and robotics side: perception and path planning in ROS 2 for the Illini EVConcept autonomous team, shelf-sensing telemetry on an Arduino for undergraduate research, and a data pipeline for an Android nutrition app I led as project manager. That background is why I care about how hardware is consumed by software, and why register maps and data interfaces get as much attention as the datapath.</p>"""
-
-WORKING_TOWARD = [
-    "Translating algorithm and fixed-point models into pipelined RTL",
-    "Integrating vendor IP (memory controllers, high-speed interfaces) into top-level designs",
-    "Static timing analysis and closing timing on real builds",
-    "Video and camera data paths, from pixel clock to frame buffer",
-    "Scripting build and simulation flows with Python and TCL",
+# --------------------------------------------------------------- stories
+# cat: family ids the story belongs to. feature: home placement.
+STORIES = [
+    {"slug": "strike-urbana", "title": "Strike Urbana", "short": "Strike Urbana",
+     "kicker": "ECE 385 final project · Showcase",
+     "hook": "A bowling game you play by actually swinging: a Wii Nunchuk on I²C, physics and HDMI graphics in SystemVerilog, scoring on a MicroBlaze, and a 204 Hz telemetry stream that became a training dataset.",
+     "org": "ECE 385 · Digital Systems Lab", "when": "Fall 2026", "team": "2 people", "role": "Everything: RTL, SoC, firmware, tools",
+     "img": "media/su-release.jpg", "size": (1054, 596), "alt": "Strike Urbana mid-swing: RELEASE Z NOW prompt, aim arrow and power meter",
+     "cat": ["hw", "embedded", "ai"], "tags": ["SystemVerilog", "Vivado", "I²C", "AXI4-Lite", "MicroBlaze", "HDMI", "Telemetry"],
+     "metric": "204 Hz motion telemetry · 5-phase swing FSM · 2-player"},
+    {"slug": "lora-radio", "title": "Driver radio over LoRa", "short": "LoRa voice radio",
+     "kicker": "Illini EV Concept · Embedded",
+     "hook": "Getting a driver's voice from a racecar to the pit wall on a radio link built for sensor pings: MEMS microphone, PDM-to-PCM, Codec2 under 5 kbps, and LoRa on STM32.",
+     "org": "Illini EV Concept", "when": "Jan 2026 – present", "team": "Embedded subteam", "role": "Embedded Software Engineer",
+     "img": "media/ev-breadboard.jpg", "size": (1100, 1467), "fill": True, "alt": "Bench with a multimeter, breadboard and three STM32 Nucleo boards wired together",
+     "cat": ["embedded", "hw", "robotics"], "tags": ["STM32F446RE", "STM32WL55", "Codec2", "LoRa", "CMake", "HAL", "CAN"],
+     "metric": "< 5 kbps voice · 245-byte LoRa payloads"},
+    {"slug": "autonomy-stack", "title": "Autonomous driving stack", "short": "YOLOv8 autonomy stack",
+     "kicker": "Illini EV Concept · Autonomous",
+     "hook": "Teaching a car to see and plan: YOLOv8 over camera and LiDAR in ROS 2, models trained from scratch in PyTorch, and A* paths checked for collisions in Gazebo.",
+     "org": "Illini EV Concept", "when": "Jan – Dec 2025", "team": "Autonomous subteam", "role": "Autonomous Team Member",
+     "cat": ["ai", "robotics"], "tags": ["ROS 2", "YOLOv8", "PyTorch", "OpenCV", "LiDAR", "A*", "Gazebo"],
+     "flow": ["Camera + LiDAR", "YOLOv8 node", "Obstacle map", "A* planner", "Gazebo check"],
+     "metric": "mAP ≈ 0.70 · IoU > 0.65"},
+    {"slug": "f1tenth", "title": "F1TENTH autonomous racing", "short": "F1TENTH racing",
+     "kicker": "SIGRobotics @ UIUC",
+     "hook": "1/10-scale autonomous racing: from the intro labs (wall following, Follow-the-Gap, time-to-collision braking) to mapping, localization and racelines in the AutoDRIVE simulator and on a real track.",
+     "org": "SIGRobotics @ UIUC", "when": "Jan 2026 – present", "team": "F1TENTH team", "role": "Robotics Engineer",
+     "img": "media/f1t-autodrive-poster.jpg", "size": (960, 596), "fill": True, "alt": "RoboRacer car in the AutoDRIVE simulator",
+     "cat": ["robotics", "ai", "embedded"], "tags": ["ROS 2", "AutoDRIVE", "PID", "Follow-the-Gap", "iTTC", "MCL", "Pure Pursuit"],
+     "metric": "14.22 s best lap at 5.69 m/s (team, sim)"},
+    {"slug": "beaconmedaes", "title": "Validating medical alarm firmware", "short": "BeaconMedaes",
+     "kicker": "Internship · BeaconMedaes (Atlas Copco)",
+     "hook": "A summer making sure alarm boards for medical gas systems behave exactly as specified, from Modbus registers on STM32 hardware to the CI pipeline of a production web app.",
+     "org": "BeaconMedaes · Atlas Copco Group", "when": "Jun – Aug 2026", "team": "Software quality", "role": "Software Quality Intern",
+     "cat": ["embedded", "hw", "swe"], "tags": ["Python", "Modbus RTU", "STM32", "Playwright", "Gherkin BDD", "Azure DevOps"],
+     "flow": ["Test procedure", "Python Modbus script", "STM32 alarm PCB", "Timestamped log", "Triage"],
+     "metric": "67% → 90% CI pass rate · 20.1% faster runs"},
+    {"slug": "cs124h", "title": "Running CS 124 Honors", "short": "CS 124 Honors",
+     "kicker": "Siebel School · CS 124 Honors",
+     "hook": "From managing one six-person app team to co-leading Illinois' largest student-run CS course: 200+ students, 20+ project managers, and the Next.js platform the course runs on.",
+     "org": "Siebel School of Computing", "when": "Aug 2025 – Aug 2026", "team": "Course staff", "role": "Project Manager → Web Lead → Course Lead",
+     "img": "media/cs124-home.jpg", "size": (1200, 750), "fill": True, "alt": "CS124 Honors platform home page",
+     "cat": ["swe", "ai"], "tags": ["Next.js", "React", "Supabase", "Google OAuth", "RBAC", "Java / Android", "Python"],
+     "metric": "200+ students · 150+ checked in across 20+ events"},
+    {"slug": "inventory", "title": "AI inventory automation", "short": "Inventory research",
+     "kicker": "Undergraduate research · URSA",
+     "hook": "Turning 3,204 SKUs of John Deere logistics data into alerts people act on, and building the shelf sensors that feed them.",
+     "org": "Undergraduate Research in Scientific Advancement", "when": "Aug – Dec 2025", "team": "Research group", "role": "Undergraduate Researcher",
+     "cat": ["ai", "embedded", "swe", "hw"], "tags": ["Python", "Arduino", "Load cells", "Ultrasonic", "Node-RED", "SQL"],
+     "flow": ["Load cell + ultrasonic", "Arduino edge", "Python analytics", "KPI alerts", "Node-RED reorder"],
+     "metric": "3,084 alerts · 96.3% coverage · ~40% faster decisions"},
+    {"slug": "hackillinois", "title": "Autonomous leveling rover", "short": "HackIllinois rover",
+     "kicker": "HackIllinois 2026 · John Deere track",
+     "hook": "36 hours to build a rover that looks at terrain and levels it: a Raspberry Pi brain, an ESP32-CAM eye, Arduino motor control, and a 3D-printed loader bucket.",
+     "org": "HackIllinois 2026", "when": "Feb 2026", "team": "Hackathon team", "role": "Hardware + firmware",
+     "img": "media/hack-rover.jpg", "size": (1400, 1049), "fill": True, "alt": "GalaxyRVR rover mid-build with wiring and blue underglow",
+     "cat": ["robotics", "embedded"], "tags": ["Raspberry Pi", "ESP32-CAM", "Arduino UNO", "C", "Computer vision", "3D printing"],
+     "flow": ["ESP32-CAM", "Raspberry Pi vision", "Serial / GPIO", "Arduino motors", "Loader bucket"],
+     "metric": "Built in 36 hours · manual override fallback"},
+    {"slug": "ece385", "title": "Learning digital design, gate by gate", "short": "ECE 385 labs",
+     "kicker": "Coursework · ECE 385",
+     "hook": "The semester that led to Strike Urbana: a TTL processor on a breadboard, three adders raced on timing, a multi-cycle CPU, and a custom AXI4-Lite HDMI peripheral.",
+     "org": "Digital Systems Laboratory", "when": "Fall 2026", "team": "Lab partner", "role": "Student",
+     "img": "video-pipeline.png", "size": (900, 408), "alt": "Text controller datapath: AXI, dual-port BRAM, glyph lookup and HDMI output",
+     "cat": ["hw"], "tags": ["SystemVerilog", "TTL logic", "LC-3 CPU", "Timing analysis", "AXI4-Lite", "BRAM"],
+     "metric": "7.121 → 4.611 ns critical path"},
+    {"slug": "ece364", "title": "Machine learning, from gradients to attention", "short": "ECE 364 notebook",
+     "kicker": "Coursework · ECE 364",
+     "hook": "Four experiments from Programming Methods for Machine Learning that I keep coming back to: optimizers, regression, segmentation and positional encoding.",
+     "org": "Programming Methods for ML", "when": "Fall 2026", "team": "Individual", "role": "Student",
+     "img": "vision.png", "size": (1132, 895), "alt": "Segmentation predictions on sample scenes",
+     "cat": ["ai"], "tags": ["Python", "PyTorch", "Optimization", "Segmentation", "Transformers"],
+     "metric": "4 visual studies"},
 ]
+SHOWCASE = "strike-urbana"
+FEATURED = ["lora-radio", "autonomy-stack"]
 
-FACTS = [
-    ("Degree", "B.S. Electrical Engineering<br>Computer Science minor"),
-    ("School", "University of Illinois Urbana-Champaign"),
-    ("Graduation", "Expected May 2028"),
-    ("Focus", "FPGA design, RTL, SoC integration, timing"),
-    ("Tools", "Vivado, Vivado Simulator, SystemVerilog, C, Python"),
-    ("Board", "RealDigital Urbana (AMD Spartan-7)"),
-    ("Based in", "Champaign, Illinois"),
-]
 
-ALSO = ["Python", "C", "ROS 2", "Gazebo / RViz", "Arduino", "Node-RED", "REST / JSON", "pandas / scikit-learn", "Android"]
+def story(slug):
+    return next(s for s in STORIES if s["slug"] == slug)
 
-CONTACT_TEXT = ("I'm looking for FPGA, RTL and hardware-validation internships for 2027. "
-                "LinkedIn is the fastest way to reach me, and my code lives on GitHub.")
 
-# Skills matrix: columns are FPGA projects
-MATRIX_COLS = [
-    ("HDMI text ctrl", "Labs 6–7", "fpga-video"),
-    ("Strike Urbana", "Final project", "strike-7"),
-    ("SLC-3.2 CPU", "Lab 5", "slc3"),
-    ("Adders", "Timing study", "adders"),
-    ("Logic proc.", "TTL → RTL", "logic-processor"),
-]
-MATRIX = [
-    ("RTL design", [
-        ("SystemVerilog", [1, 1, 1, 1, 1]),
-        ("Control FSMs", [0, 1, 1, 0, 1]),
-        ("Datapath design", [1, 0, 1, 1, 1]),
-        ("Block RAM / memory", [1, 0, 1, 0, 0]),
-    ]),
-    ("Integration", [
-        ("AXI4-Lite registers", [1, 1, 0, 0, 0]),
-        ("MicroBlaze + C", [1, 1, 0, 0, 0]),
-        ("Vendor IP (clocking, HDMI TX)", [1, 1, 0, 0, 0]),
-        ("HDMI / VGA timing", [1, 1, 0, 0, 0]),
-        ("I²C", [0, 1, 0, 0, 0]),
-    ]),
-    ("Verification & timing", [
-        ("Simulation testbenches", [1, 0, 1, 1, 1]),
-        ("Waveform debugging", [1, 0, 1, 1, 1]),
-        ("Critical-path analysis", [0, 0, 0, 1, 0]),
-        ("Utilization reports", [0, 0, 0, 1, 0]),
-        ("Board bring-up", [1, 1, 1, 0, 1]),
-    ]),
-]
-
+# --------------------------------------------------------------- timeline
 EXPERIENCE = [
-    {"when": "Fall 2026", "role": "Digital Systems Laboratory", "org": "ECE 385 · University of Illinois",
-     "bullets": ["Designed and simulated SystemVerilog datapaths and FSMs, then brought them up on the Urbana FPGA board",
-                 "Packaged a custom AXI4-Lite HDMI text controller for a MicroBlaze system",
-                 "Compared adder architectures using Vivado post-implementation timing"],
-     "link": ("hardware.html", "FPGA projects")},
-    {"when": "Sep – Dec 2025", "role": "Undergraduate Researcher", "org": "University of Illinois",
-     "bullets": ["Built shelf-level telemetry with load cells and ultrasonic sensors on an Arduino over I²C and UART",
-                 "Wrote Python analytics for stockout risk and connected reorder logic to Node-RED"],
-     "link": ("inventory.html", "Case study")},
-    {"when": "Autonomous team", "role": "Autonomous Team Member", "org": "Illini EVConcept",
-     "bullets": ["Integrated lane and YOLOv8 object detection with ROS 2",
-                 "Connected perception outputs to A* planning and checked behavior in Gazebo and RViz"],
-     "link": ("evconcept.html", "Case study")},
-    {"when": "CS 124 Honors", "role": "Project Manager", "org": "NutriIllini · six-person team",
-     "bullets": ["Led a six-student team building an Android nutrition app for four UIUC dining halls",
-                 "Built the Python menu pipeline that kept 100+ items current each week"],
-     "link": ("nutriillini.html", "Case study")},
+    {"when": "Jun – Aug 2026", "role": "Software Quality Intern", "org": "BeaconMedaes · Atlas Copco Group", "link": "beaconmedaes.html",
+     "bullets": ["Validated STM32 alarm PCBs with 30+ Python Modbus scripts", "Raised Azure DevOps CI from 67% to 90% green builds"]},
+    {"when": "Jan 2026 – now", "role": "Embedded Software Engineer", "org": "Illini EV Concept", "link": "lora-radio.html",
+     "bullets": ["Codec2 voice codec on STM32F446RE, under 5 kbps", "PDM-to-PCM MEMS audio and LoRa link tests on STM32WL55"]},
+    {"when": "Jan 2026 – now", "role": "Robotics Engineer", "org": "SIGRobotics @ UIUC", "link": "f1tenth.html",
+     "bullets": ["F1TENTH: PID wall following, Follow-the-Gap, iTTC braking", "Team stack: mapping, MCL localization, pure pursuit"]},
+    {"when": "Jan – Aug 2026", "role": "Course Lead", "org": "CS 124 Honors · Siebel School", "link": "cs124h.html",
+     "bullets": ["Co-led a 200+ student course, managing 20+ PMs and developers", "Led the Next.js platform and 5+ workshops on LLMs and agents"]},
+    {"when": "Aug 2025 – Aug 2026", "role": "Web Developer Team Lead", "org": "CS 124 Honors · Siebel School", "link": "cs124h.html#checkin",
+     "bullets": ["QR check-in on Next.js + Supabase for 150+ students", "Google OAuth with role-based admin dashboards"]},
+    {"when": "Aug – Dec 2025", "role": "Undergraduate Researcher", "org": "URSA · John Deere logistics data", "link": "inventory.html",
+     "bullets": ["3,084 KPI alerts across 3,204 SKUs (96.3% coverage)", "Arduino shelf sensing with 10–15% less sensor variance"]},
+    {"when": "Aug – Dec 2025", "role": "Project Manager", "org": "CS 124 Honors · NutriIllini", "link": "cs124h.html#nutriillini",
+     "bullets": ["Led six engineers on an Android dining-hall nutrition app", "Python pipeline keeping 100+ menu items current weekly"]},
+    {"when": "Jan – Dec 2025", "role": "Autonomous Team Member", "org": "Illini EV Concept", "link": "autonomy-stack.html",
+     "bullets": ["YOLOv8 perception in ROS 2: mAP ≈ 0.70, IoU > 0.65", "Validated A* paths as collision-free in simulation"]},
 ]
 
 COURSES = [
     ("ECE 385", "Digital Systems Laboratory"),
-    ("ECE 364", "Programming Methods for Machine Learning"),
-    ("", "Signal Processing"),
-    ("", "Computer Systems"),
-    ("", "Data Structures"),
+    ("ECE 364", "Programming Methods for ML"),
+    ("CS 225", "Data Structures & Algorithms"),
+    ("CS 340", "Computer Systems Programming"),
+    ("ECE 110", "Computing and Electronics"),
+    ("ECE 210", "Analog Signal Processing"),
 ]
 
-SOON = []
-
-# ------------------------------------------------------------------ projects
-PROJECTS = [
-    {"slug": "fpga-video", "short": "HDMI text controller", "cat": "fpga",
-     "title": "AXI4-Lite HDMI text controller",
-     "eyebrow": "ECE 385 · Labs 6–7 · Featured",
-     "summary": "A MicroBlaze video system extended with a custom AXI4-Lite peripheral that renders an 80×30 colour text display over HDMI, with video memory in dual-port block RAM.",
-     "img": "video-pipeline.png", "size": (900, 408), "alt": "Text controller datapath: AXI, dual-port BRAM, glyph lookup and HDMI output",
-     "tags": ["AXI4-Lite", "MicroBlaze", "Dual-port BRAM", "HDMI", "SystemVerilog", "Vivado"],
-     "metric": "640×480 @ 25 MHz · 80×30 characters · 16-colour palette",
-     "meta": [("Course", "ECE 385"), ("Term", "Fall 2026"), ("Team", "2 people"), ("Board", "Urbana · Spartan-7")]},
-    {"slug": "strike-7", "short": "Strike Urbana", "cat": "fpga",
-     "title": "Strike Urbana",
-     "eyebrow": "ECE 385 · Final project · Team",
-     "summary": "An FPGA bowling game: Wii Nunchuk motion over I²C in, HDMI graphics out, with scoring in C on MicroBlaze talking to the RTL through AXI4-Lite registers.",
-     "img": "strike-urbana-screen.jpg", "size": (1284, 824), "fill": True, "alt": "Strike Urbana game mode menu and bowling lane on a monitor",
-     "tags": ["SystemVerilog", "AXI4-Lite", "I²C", "MicroBlaze", "HDMI", "Vivado"],
-     "metric": "Demo video · bench photos · HW/SW split",
-     "meta": [("Course", "ECE 385"), ("Term", "Fall 2026"), ("My part", "AXI, I²C, Vivado"), ("Board", "Urbana · Spartan-7")]},
-    {"slug": "slc3", "short": "SLC-3.2 CPU", "cat": "fpga",
-     "title": "SLC-3.2 processor",
-     "eyebrow": "ECE 385 · Lab 5",
-     "summary": "A multi-cycle LC-3 subset in SystemVerilog: shared 16-bit datapath, register file, ALU and the fetch–decode–execute control FSM, verified by running real programs in simulation.",
-     "img": "lc3-datapath.png", "size": (1233, 1307), "alt": "SLC-3.2 CPU datapath and control unit",
-     "tags": ["SystemVerilog", "FSM control", "16-bit datapath", "Simulation"],
-     "metric": "8 registers · shared 16-bit bus · memory-mapped I/O",
-     "meta": [("Course", "ECE 385"), ("Term", "Fall 2026"), ("Type", "Lab 5"), ("Board", "Urbana · Spartan-7")]},
-    {"slug": "adders", "short": "Adder tradeoffs", "cat": "fpga",
-     "title": "16-bit adder tradeoffs",
-     "eyebrow": "ECE 385 · Timing study",
-     "summary": "Ripple-carry, carry-select and carry-lookahead adders implemented separately and compared with Vivado post-implementation timing and utilization.",
-     "img": "adder.png", "size": (866, 502), "alt": "Hierarchical carry-lookahead adder architecture",
-     "tags": ["SystemVerilog", "STA", "Critical path", "Vivado"],
-     "metric": "7.121 → 4.611 ns for +23 LUTs",
-     "meta": [("Course", "ECE 385"), ("Term", "Fall 2026"), ("Result", "−35% delay"), ("Tool", "Vivado")]},
-    {"slug": "logic-processor", "short": "Logic processor", "cat": "fpga",
-     "title": "Bit-serial logic processor",
-     "eyebrow": "ECE 385 · TTL to RTL",
-     "summary": "One reusable compute stage applied bit by bit, built first from discrete TTL logic on a breadboard and then rebuilt as an 8-bit SystemVerilog design.",
-     "img": "logic.png", "size": (1476, 1085), "alt": "Register, computation, routing and control blocks",
-     "tags": ["TTL logic", "SystemVerilog", "Shift registers", "Control FSM"],
-     "meta": [("Course", "ECE 385"), ("Term", "Fall 2026"), ("Width", "4 → 8 bits"), ("Built on", "Breadboard, FPGA")]},
-    {"slug": "ml-labs", "short": "ML lab notebook", "cat": "ml",
-     "title": "Machine learning lab notebook",
-     "eyebrow": "ECE 364 · Fall 2026",
-     "summary": "Four visual studies from Programming Methods for Machine Learning: optimization, regression, segmentation and sequence models.",
-     "img": "vision.png", "size": (1132, 895), "alt": "Segmentation predictions on sample scenes",
-     "tags": ["Python", "Optimization", "Segmentation", "Positional encoding"],
-     "meta": [("Course", "ECE 364"), ("Term", "Fall 2026"), ("Labs", "L4 – L20"), ("Lang", "Python")]},
-    {"slug": "exoplanets", "short": "Earth similarity", "cat": "ml",
-     "title": "Estimating Earth similarity",
-     "eyebrow": "Applied machine learning",
-     "summary": "A neural regression model that estimates the Earth Similarity Index of 1,000+ exoplanets from planetary and stellar features.",
-     "flow": ["PHL dataset", "Impute + scale", "Neural regression", "ESI"],
-     "tags": ["Python", "pandas", "scikit-learn", "Neural regression"],
-     "metric": "R² = 0.9506 (project records)",
-     "meta": [("Type", "Personal project"), ("Data", "1,000+ planets"), ("Model", "MLP regressor"), ("Lang", "Python")]},
-    {"slug": "evconcept", "short": "Perception & planning", "cat": "embedded",
-     "title": "Perception and path planning",
-     "eyebrow": "Robotics · Illini EVConcept",
-     "summary": "A simulated perception-to-planning pipeline for an autonomous vehicle: lane and YOLOv8 detection in ROS 2 feeding A* planning, checked in Gazebo and RViz.",
-     "flow": ["Camera + LiDAR", "Perception", "A* planning", "Gazebo / RViz"],
-     "tags": ["ROS 2", "YOLOv8", "A*", "Gazebo"],
-     "meta": [("Team", "Illini EVConcept"), ("Role", "Autonomy member"), ("Stack", "ROS 2"), ("Sim", "Gazebo, RViz")]},
-    {"slug": "inventory", "short": "Shelf sensing", "cat": "embedded",
-     "title": "Shelf sensing and inventory alerts",
-     "eyebrow": "Embedded · Undergraduate research",
-     "summary": "Load cells and ultrasonic sensors on an Arduino streamed shelf telemetry over I²C and UART into Python analytics and a Node-RED reorder workflow.",
-     "flow": ["Load + range sensors", "Arduino", "Python analytics", "Node-RED"],
-     "tags": ["Arduino", "I²C", "UART", "Python", "Node-RED"],
-     "meta": [("Role", "Undergrad researcher"), ("When", "Sep – Dec 2025"), ("MCU", "Arduino"), ("Buses", "I²C, UART")]},
-    {"slug": "nutriillini", "short": "NutriIllini", "cat": "sw",
-     "title": "NutriIllini",
-     "eyebrow": "Software · CS 124 Honors",
-     "summary": "An Android nutrition app for four UIUC dining halls. I led the six-person team and built the Python pipeline that keeps menus current.",
-     "flow": ["Dining menus", "Python extraction", "JSON / REST", "Android app"],
-     "tags": ["Python", "REST", "JSON", "Android"],
-     "metric": "100+ menu items refreshed weekly",
-     "meta": [("Course", "CS 124 Honors"), ("Role", "Project manager"), ("Team", "6 students"), ("Halls", "4")]},
-    {"slug": "game-of-life", "short": "Game of Life", "cat": "sw",
-     "title": "Conway's Game of Life",
-     "eyebrow": "Software · C",
-     "summary": "A grid simulation in C that advances every cell from the same snapshot of the previous generation, with stability detection.",
-     "flow": ["Flat C array", "Neighbour count", "Snapshot update", "Stability check"],
-     "tags": ["C", "Arrays", "Simulation"],
-     "meta": [("Language", "C"), ("Type", "Course project"), ("Tests", "All passed"), ("Focus", "Memory layout")]},
-]
-
-
-def fig(src, w, h, alt, cap, anim="up"):
-    return (f'<figure data-a="{anim}"><a class="fig" href="{src}"><img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></a>'
-            f'<figcaption>{cap}</figcaption></figure>')
-
-
-def flow(steps):
-    return '<ol class="flow" data-a="up">' + "".join(f"<li>{s}</li>" for s in steps) + "</ol>"
-
-
-def checks(items):
-    return '<ol class="checks">' + "".join(
-        f'<li data-a="up"><span class="n">{i + 1:02d}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(items)) + "</ol>"
-
-
-CASES = {}
-
-CASES["fpga-video"] = f"""
-<section id="overview" data-toc="Overview">
-<span class="sn">01 · Overview</span><h2>From a bouncing ball to a text display</h2>
-<p data-a="up">Labs 6 and 7 built one video system in two steps. First a MicroBlaze soft processor drove a ball around a 640×480 HDMI screen from keyboard input. Then my lab partner and I replaced the ball renderer with our own memory-mapped text controller, packaged as an AXI4-Lite peripheral.</p>
-{fig("video-pipeline.png", 900, 408, "Colour HDMI text pipeline showing AXI, dual-port block RAM, glyph lookup and video output", "Colour text-controller datapath from the Lab 7 team report.")}
-</section>
-<section id="lab6" data-toc="Lab 6 · Keyboard to HDMI">
-<span class="sn">02 · Lab 6.2</span><h2>Keyboard input to HDMI</h2>
-<p data-a="up">MicroBlaze software passed keyboard input to the ball logic through a GPIO-style keycode interface. The design fed pixel coordinates into the renderer and reused the course-provided clocking, VGA timing, and RealDigital VGA-to-HDMI transmitter IP.</p>
-{flow(["USB keyboard", "MicroBlaze C", "GPIO keycode", "Ball + VGA timing", "HDMI TX IP"])}
-</section>
-<section id="lab7" data-toc="Lab 7 · Custom AXI IP">
-<span class="sn">03 · Lab 7</span><h2>Package a custom AXI4-Lite peripheral</h2>
-<p data-a="up">We replaced the ball renderer with an 80-column by 30-row text controller. MicroBlaze software accessed video memory, colour settings and status registers over AXI4-Lite.</p>
-<div class="callout" data-a="up"><p><b>Design decision:</b> the second iteration moved video memory into <b>dual-port block RAM</b>. One port serves the AXI bus, the other serves the renderer, so software writes never stall the pixel pipeline. A 16-entry palette added colour.</p></div>
-{fig("video-microblaze.png", 1702, 787, "Vivado block design connecting MicroBlaze and its AXI peripherals", "MicroBlaze system integration from the Lab 7 team report.")}
-<table class="data" data-a="up"><thead><tr><th>Clock / timing</th><th>Value</th><th>Source</th></tr></thead><tbody>
-<tr><td>Raster</td><td>640 × 480</td><td>VGA timing</td></tr><tr><td>Pixel clock</td><td>25 MHz</td><td>Clocking IP</td></tr>
-<tr><td>Serializer clock</td><td>125 MHz</td><td>HDMI transmitter IP</td></tr><tr class="best"><td>Text grid</td><td>80 × 30 chars, 16 colours</td><td>Our RTL</td></tr></tbody></table>
-<p data-a="up">The custom work was the memory-mapped text controller and rendering logic; clocking and the HDMI transmitter were supplied IP integrated in Vivado.</p>
-</section>
-<section id="verify" data-toc="Verification">
-<span class="sn">04 · Verification</span><h2>Verify the bus, then the pixels</h2>
-{checks([("AXI write / read-back in simulation", "Wrote registers and video memory from a testbench and read them back over AXI4-Lite."), ("Frame bitmap", "Generated a frame bitmap from simulation to inspect the rendered characters before touching hardware."), ("On the board", "Ran the colour screensaver demo on the Urbana board over HDMI.")])}
-{fig("video-waveform.png", 2048, 1149, "Simulation waveform showing an AXI write and read-back", "Week 1 AXI write and read-back from the Lab 7 team report.")}
-</section>
-"""
-CASES["fpga-video"] = CASES["fpga-video"].replace('<ol class="flow" data-a="up">', '<ol class="flow" data-a="up" style="grid-template-columns:repeat(5,minmax(0,1fr))">')
-
-CASES["strike-7"] = f"""
-<section id="demo" data-toc="Demo">
-<span class="sn">01 · Demo</span><h2>Watch it run</h2>
-<p data-a="up">I worked on the AXI, I²C and Vivado integration for our team's FPGA bowling game. The footage shows the game interface running on the board.</p>
-<figure data-a="up"><video controls playsinline preload="none" width="1054" height="596" poster="strike-urbana-screen.jpg" aria-label="Strike Urbana gameplay capture"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Gameplay capture. <a href="strike-urbana-demo-1.mp4">Open video</a></figcaption></figure>
-<figure data-a="up"><video controls playsinline preload="none" width="1440" height="750" aria-label="Bowling visualization and telemetry recording"><source src="strike-urbana-demo-2.mp4" type="video/mp4"></video><figcaption>Bowling visualization and telemetry. <a href="strike-urbana-demo-2.mp4">Open video</a></figcaption></figure>
-</section>
-<section id="bench" data-toc="On the bench">
-<span class="sn">02 · Hardware</span><h2>On the bench</h2>
-<div class="figrow">
-{fig("strike-urbana-board.jpg", 1284, 1712, "Powered Urbana FPGA board connected to the controller adapter", "Urbana board and controller connection.")}
-{fig("strike-urbana-screen.jpg", 1284, 824, "Strike Urbana game mode menu on a monitor", "Game mode menu and lane.")}
-{fig("strike-urbana-setup.jpg", 500, 437, "Bench setup with monitor, Urbana board and handheld controller", "Full bench setup.")}
-</div>
-</section>
-<section id="architecture" data-toc="Architecture">
-<span class="sn">03 · Architecture</span><h2>From swing to pixels</h2>
-{flow(["Wii Nunchuk", "I²C input", "Game FSM", "HDMI render"])}
-<p data-a="up">The controller supplies motion and button data. Motion logic turns those samples into game commands, a state machine sequences the throw and game updates, and the display path renders the result.</p>
-{fig("bowling.png", 1124, 759, "Strike Urbana proposal diagram showing controller input, FPGA game logic, video output and embedded scoring", "Architecture from the original project proposal.")}
-<div class="callout" data-a="up"><p><b>Why split gameplay from scoring?</b> Game logic needs predictable, cycle-level updates, so it lives in RTL. Scoring only changes on game events, so it runs in C on MicroBlaze and exchanges status and control with the FPGA logic through AXI4-Lite registers.</p></div>
-</section>
-<section id="bringup" data-toc="Bring-up plan">
-<span class="sn">04 · Bring-up</span><h2>Bring-up plan</h2>
-{checks([("Controller input", "Inspect the I²C transactions and confirm decoded button and motion values before using them as game commands."), ("Game state", "Drive aim, release and reset directly in simulation. Check that a completed roll produces exactly one scoring event."), ("Register interface", "Read and write the AXI4-Lite registers from MicroBlaze and compare software observations against the RTL signals."), ("Display and integration", "Bring up HDMI with known graphics, then run the full input-to-display path on the board.")])}
-</section>
-<section id="results" data-toc="Results &amp; limits">
-<span class="sn">05 · Results</span><h2>Results and limits</h2>
-<p data-a="up">The proposal documents the architecture and interface split; the demo footage and bench photos document the working game and hardware setup. Implementation reports would be the next thing to add, to show timing closure and resource use.</p>
-</section>
-"""
-
-CASES["slc3"] = f"""
-<section id="datapath" data-toc="Datapath">
-<span class="sn">01 · Datapath</span><h2>Fetch, decode, execute</h2>
-<p data-a="up">I completed the datapath and modified the control logic to sequence instructions across multiple cycles. An eight-register file, ALU, program counter, instruction register, memory registers and condition codes exchange values over a shared 16-bit bus, with a multiplexer selecting the bus source.</p>
-{fig("lc3-datapath.png", 1233, 1307, "SLC-3.2 processor datapath and control unit", "CPU datapath and control from the Lab 5 report.")}
-</section>
-<section id="isa" data-toc="Instruction support">
-<span class="sn">02 · ISA</span><h2>What it runs</h2>
-<table class="data" data-a="up"><thead><tr><th>Class</th><th>Instructions</th></tr></thead><tbody>
-<tr><td>Arithmetic &amp; logic</td><td>ADD, AND, NOT (register and immediate)</td></tr>
-<tr><td>Control flow</td><td>BR (condition codes), JMP, JSR</td></tr>
-<tr><td>Memory</td><td>LDR, STR (base + offset)</td></tr>
-<tr class="best"><td>I/O</td><td>Memory-mapped switches and displays on the board</td></tr></tbody></table>
-<p data-a="up">The multi-cycle control FSM walks each instruction through fetch, decode and execute states, asserting the bus-select and load-enable signals for that step.</p>
-</section>
-<section id="verify" data-toc="Verification">
-<span class="sn">03 · Verification</span><h2>Test programs as verification</h2>
-<p data-a="up">Instead of only poking individual signals, I ran whole programs in simulation to follow control and data together. The sorting trace shows instruction fetch, conditional branches and memory updates combining across successive cycles.</p>
-{fig("lc3-waveform.png", 2048, 1065, "Simulation trace of the sort program entering and traversing memory", "Sort program entry and first traversal from the Lab 5 report.")}
-</section>
-<section id="next" data-toc="What came next">
-<span class="sn">04 · Next</span><h2>From CPU design to system integration</h2>
-<p data-a="up">Lab 5 implemented the course SLC-3.2 core directly in SystemVerilog. In the later video labs I swapped to AMD's MicroBlaze soft processor and focused on integration: memory-mapped peripherals and custom display logic. <a href="fpga-video.html">See the HDMI text controller →</a></p>
-</section>
-"""
-
-CASES["adders"] = f"""
-<section id="question" data-toc="The question">
-<span class="sn">01 · Question</span><h2>Same sum, three timing stories</h2>
-<p data-a="up">Three circuits compute the same 16-bit sum. The difference is how the carry travels, and that sets the critical path. I implemented each design separately in Vivado and compared the post-implementation reports.</p>
-{fig("adder.png", 866, 502, "Hierarchical carry-lookahead diagram", "Hierarchical carry-lookahead architecture from my ECE 385 report.")}
-</section>
-<section id="results" data-toc="Results">
-<span class="sn">02 · Results</span><h2>What the carry path costs</h2>
-<div class="bars" data-a="up"><h3>Critical-path delay · shorter is better</h3>
-<div class="row"><span>Ripple carry</span><div class="track"><div class="fill" style="--w:89"></div></div><span class="v">7.121 ns</span></div>
-<div class="row"><span>Carry select</span><div class="track"><div class="fill" style="--w:71.3"></div></div><span class="v">5.705 ns</span></div>
-<div class="row best"><span>Carry lookahead</span><div class="track"><div class="fill" style="--w:57.6"></div></div><span class="v">4.611 ns</span></div>
-</div>
-<div class="tablewrap" data-a="up"><table class="data"><caption>Vivado post-implementation comparison</caption><thead><tr><th>Architecture</th><th>Path delay</th><th>LUTs</th><th>Est. power</th></tr></thead><tbody>
-<tr><td>Ripple carry</td><td>7.121 ns</td><td>88</td><td>84 mW</td></tr>
-<tr><td>Carry select</td><td>5.705 ns</td><td>95</td><td>83 mW</td></tr>
-<tr class="best"><td>Carry lookahead</td><td>4.611 ns</td><td>111</td><td>83 mW</td></tr></tbody></table></div>
-<div class="callout" data-a="up"><p>Carry lookahead cut the reported path delay by about <b>35%</b> for <b>23 extra LUTs</b>. Power figures are low-confidence tool estimates and don't show a meaningful difference.</p></div>
-</section>
-<section id="paths" data-toc="Carry paths">
-<span class="sn">03 · Architectures</span><h2>How each carry moves</h2>
-<dl class="defs">
-<div data-a="up"><dt>Ripple carry</dt><dd>Scale the supplied 4-bit block to 16 bits. The carry moves serially from one stage to the next, so delay grows with width.</dd></div>
-<div data-a="up"><dt>Carry select</dt><dd>Compute candidate upper sums for both carry-in values in parallel, then select the right one when the real carry arrives.</dd></div>
-<div data-a="up"><dt>Carry lookahead</dt><dd>Combine bit-level propagate and generate signals into group signals that determine the carry between 4-bit blocks in advance.</dd></div>
-</dl>
-</section>
-<section id="evidence" data-toc="Timing evidence">
-<span class="sn">04 · Evidence</span><h2>Simulation and timing evidence</h2>
-<p data-a="up">The same additions ran through all three implementations in RTL simulation first. Then I traced the critical path through the mapped logic in the implementation view.</p>
-{fig("waveform.png", 1400, 491, "Annotated simulation waveform of the 16-bit ripple-carry adder", "Annotated RTL waveform from the lab report.")}
-{fig("critical-path.png", 540, 897, "Highlighted carry-lookahead critical path in Vivado", "Vivado view of the implemented carry-lookahead critical path.")}
-</section>
-"""
-
-CASES["logic-processor"] = f"""
-<section id="idea" data-toc="The idea">
-<span class="sn">01 · Idea</span><h2>Trade area for cycles</h2>
-<p data-a="up">Instead of one wide computation block, the processor reuses a single compute stage and shifts operands through it one bit per cycle: a smaller circuit in exchange for more cycles. I built it first as 4 bits of discrete TTL logic on a breadboard, then rebuilt it as an 8-bit SystemVerilog design.</p>
-{fig("logic.png", 1476, 1085, "Register, computation, routing and control blocks", "Block diagram from my ECE 385 logic processor report.")}
-</section>
-<section id="datapath" data-toc="Datapath">
-<span class="sn">02 · Datapath</span><h2>Registers, compute, route</h2>
-{flow(["Shift reg A / B", "Compute (8 ops)", "Routing", "Back to A / B"])}
-<p data-a="up">Two shift registers hold operands A and B. The computation block selects one of eight bitwise operations. A routing block decides whether the result goes back into A or B, or whether register contents are kept or swapped.</p>
-</section>
-<section id="control" data-toc="Control FSM">
-<span class="sn">03 · Control</span><h2>Control sequence</h2>
-<p data-a="up">The controller sequences register loading, then shifts one bit through the datapath on each active cycle until the word is done.</p>
-{fig("state.png", 1442, 719, "State diagram for the logic processor controller", "Controller state diagram from the logic processor report.")}
-</section>
-<section id="checks" data-toc="FPGA checks">
-<span class="sn">04 · Checks</span><h2>From breadboard to FPGA</h2>
-<p data-a="up">Moving from discrete TTL chips to an 8-bit RTL design, I used simulation and Vivado's debug tooling to inspect sequencing and register behaviour before running it on the board.</p>
-</section>
-"""
-
-CASES["ml-labs"] = f"""
-<section id="optimization" data-toc="Optimization">
-<span class="sn">L4 · Optimization</span><h2>Follow the gradient</h2>
-<p data-a="up">The loss surface can contain several basins. Starting position and step size change the path the optimizer takes.</p>
-{fig("optimization.png", 1470, 448, "Gradient descent on a nonconvex objective", "Saved output from the ECE 364 lab notebook.")}
-</section>
-<section id="regression" data-toc="Regression">
-<span class="sn">L7 · Regression</span><h2>Fit a model two ways</h2>
-<p data-a="up">I compared iterative updates with the closed-form least-squares solution. The closed form is a useful check on the iterative fit.</p>
-{fig("regression.png", 1489, 590, "Output from the iterative linear regression notebook cell", "Saved output from the ECE 364 lab notebook.")}
-</section>
-<section id="vision" data-toc="Computer vision">
-<span class="sn">L16 · Vision</span><h2>Inspect the predicted mask</h2>
-<p data-a="up">Segmentation predicts a label for every pixel. I compared output masks to targets to see where predictions go wrong.</p>
-{fig("vision.png", 1132, 895, "Segmentation predictions for example scenes", "Saved output from the ECE 364 lab notebook.")}
-</section>
-<section id="sequence" data-toc="Sequence models">
-<span class="sn">L20 · Sequence</span><h2>Encode token position</h2>
-<p data-a="up">Sinusoidal position features vary at different frequencies, giving attention layers position information alongside token embeddings.</p>
-{fig("sequence.png", 687, 393, "Heatmap of sinusoidal position encodings", "Saved output from the ECE 364 lab notebook.")}
-</section>
-"""
-
-CASES["exoplanets"] = f"""
-<section id="flow" data-toc="System flow">
-<span class="sn">01 · Pipeline</span><h2>System flow</h2>
-{flow(["PHL dataset", "Impute + scale", "Neural regression", "Predicted ESI"])}
-</section>
-<section id="data" data-toc="Inputs">
-<span class="sn">02 · Data</span><h2>Inputs and preprocessing</h2>
-<p data-a="up">I used a dataset of more than 1,000 exoplanets. Inputs included temperature, radius, mass and stellar characteristics. Cleaning, scaling and imputation were automated with pandas, NumPy and scikit-learn.</p>
-</section>
-<section id="training" data-toc="Training">
-<span class="sn">03 · Model</span><h2>Training and evaluation</h2>
-<p data-a="up">The network used Leaky ReLU activations, dropout and a learning-rate schedule. My project records report <b>R² = 0.9506</b>; a baseline and split details are not documented here.</p>
-</section>
-"""
-
-CASES["evconcept"] = f"""
-<section id="flow" data-toc="System flow">
-<span class="sn">01 · Pipeline</span><h2>System flow</h2>
-{flow(["Camera + LiDAR", "Perception", "A* planning", "Gazebo + RViz"])}
-</section>
-<section id="perception" data-toc="Perception to planning">
-<span class="sn">02 · Perception</span><h2>Perception to planning</h2>
-<p data-a="up">I integrated lane detection and YOLOv8 object detection with ROS 2 and connected the perception outputs to A* planning nodes.</p>
-</section>
-<section id="sim" data-toc="Simulation">
-<span class="sn">03 · Simulation</span><h2>Simulation checks</h2>
-<p data-a="up">Gazebo exercised the pipeline across simulated environments, and I inspected the planned trajectories in RViz.</p>
-</section>
-"""
-
-CASES["inventory"] = f"""
-<section id="flow" data-toc="System flow">
-<span class="sn">01 · Pipeline</span><h2>System flow</h2>
-{flow(["Load + range sensors", "Arduino telemetry", "Python analytics", "Node-RED"])}
-</section>
-<section id="sensing" data-toc="Shelf sensing">
-<span class="sn">02 · Hardware</span><h2>Shelf sensing</h2>
-<p data-a="up">Load cells and ultrasonic sensors captured shelf-level telemetry. The Arduino collected readings over I²C and UART and sent structured updates upstream.</p>
-</section>
-<section id="decisions" data-toc="Decision workflow">
-<span class="sn">03 · Software</span><h2>Decision workflow</h2>
-<p data-a="up">Python analytics flagged stockout risk and demand mismatches, and I connected demand signals and reorder-point logic to a Node-RED workflow.</p>
-</section>
-"""
-
-CASES["nutriillini"] = f"""
-<section id="flow" data-toc="System flow">
-<span class="sn">01 · Pipeline</span><h2>System flow</h2>
-{flow(["Dining menu pages", "Python extraction", "JSON + REST API", "Android app"])}
-</section>
-<section id="data" data-toc="Data pipeline">
-<span class="sn">02 · Data</span><h2>How data reaches the app</h2>
-<p data-a="up">I built a Python pipeline that extracts menus and nutrition data, converts it to JSON and syncs it through REST APIs. The app shows hall-specific menus and lets students track meals.</p>
-</section>
-<section id="scope" data-toc="Scope &amp; team">
-<span class="sn">03 · Team</span><h2>Project scope</h2>
-<p data-a="up">The pipeline kept more than 100 menu items current each week. As project manager I coordinated the six-person team across Android and backend work.</p>
-</section>
-"""
-
-CASES["game-of-life"] = f"""
-<section id="board" data-toc="Board">
-<span class="sn">01 · Data</span><h2>Board representation</h2>
-<p data-a="up">The board is a flat C array. Each cell maps to a row and column; neighbour counting checks the board edges and skips the centre cell.</p>
-</section>
-<section id="update" data-toc="Generation update">
-<span class="sn">02 · Update</span><h2>Generation update</h2>
-<p data-a="up">A copy of the board preserves the previous generation while the original array receives updates. Stability detection advances a temporary board and compares it with the original.</p>
-</section>
-<section id="verify" data-toc="Verification">
-<span class="sn">03 · Tests</span><h2>Verification</h2>
-<p data-a="up">The course tests passed for neighbour counting, board updates and stability detection.</p>
-</section>
-"""
+# --------------------------------------------------------------- resume data
+# Each bullet: (text, {role: priority}) — higher priority shows first; absent role = hidden.
+RESUME = {
+    "education": {"school": "University of Illinois Urbana-Champaign", "where": "Urbana-Champaign, IL",
+                  "degree": "B.S. Electrical Engineering, Minor in Computer Science", "when": "Aug 2024 – May 2028",
+                  "courses": {"hw": "Digital Systems Laboratory, Computer Systems Programming, Analog Signal Processing, Computing and Electronics, Data Structures & Algorithms",
+                              "embedded": "Digital Systems Laboratory, Computer Systems Programming, Analog Signal Processing, Computing and Electronics",
+                              "ai": "Programming Methods for ML, Data Structures & Algorithms, Digital Systems Laboratory, Analog Signal Processing",
+                              "robotics": "Programming Methods for ML, Digital Systems Laboratory, Analog Signal Processing, Data Structures & Algorithms",
+                              "swe": "Data Structures & Algorithms, Computer Systems Programming, Programming Methods for ML"}},
+    "experience": [
+        {"org": "BeaconMedaes (Atlas Copco Group)", "where": "Rock Hill, SC", "title": "Software Quality Intern", "when": "Jun 2026 – Aug 2026",
+         "roles": {"hw": 9, "embedded": 10, "ai": 5, "robotics": 5, "swe": 9},
+         "bullets": [
+             ("Validated <b>STM32 microcontroller alarm PCBs</b> with <b>30+ Python Modbus scripts</b>, expanding embedded test coverage for critical I/O, sensor, relay and secure-register flows", {"hw": 10, "embedded": 10, "robotics": 6, "ai": 5, "swe": 6}),
+             ("Authored <b>20+ hardware test procedures</b> for PCB/microcontroller qualification, improving repeatability and cutting execution overhead by about <b>30%</b>", {"hw": 9, "embedded": 8}),
+             ("Built <b>timestamped test logging</b> producing traceable run artifacts per cycle, enabling <b>25% faster defect triage</b>", {"hw": 7, "embedded": 7, "swe": 7, "ai": 4}),
+             ("Automated regression with <b>Python, Playwright and Gherkin BDD</b>; raised <b>Azure DevOps CI/CD</b> from <b>67% to 90%</b> green builds and cut runtime <b>20.1%</b>", {"swe": 10, "ai": 6, "hw": 5, "embedded": 5}),
+         ]},
+        {"org": "Illini EV Concept", "where": "Champaign, IL", "title": "Embedded Software Engineer", "when": "Jan 2026 – Present",
+         "roles": {"hw": 8, "embedded": 10, "ai": 4, "robotics": 7, "swe": 3},
+         "bullets": [
+             ("Cross-compiled the <b>Codec2</b> speech codec into <b>STM32F446RE</b> firmware with <b>CMake</b>, compressing MEMS microphone audio to <b>under 5 kbps</b> for driver-to-pit LoRa radio", {"embedded": 10, "hw": 9, "robotics": 7, "ai": 3}),
+             ("Built a <b>PDM-to-PCM audio pipeline</b> with STM32 HAL and an <b>MP34DT06J</b> MEMS mic; validated capture, Codec2 encode/decode and playback on hardware", {"embedded": 9, "hw": 8}),
+             ("Brought up <b>LoRa firmware on STM32WL55</b> with ping-pong payload tests (up to 245-byte packets), tuning <b>spreading factor</b> for range vs. throughput", {"embedded": 8, "hw": 7, "robotics": 6}),
+         ]},
+        {"org": "SIGRobotics @ UIUC", "where": "Champaign, IL", "title": "Robotics Engineer (F1TENTH)", "when": "Jan 2026 – Present",
+         "roles": {"robotics": 10, "ai": 6, "embedded": 5, "hw": 3},
+         "bullets": [
+             ("Built an autonomous navigation and safety stack in <b>ROS 2</b>: <b>PID wall following</b>, reactive <b>Follow-the-Gap</b> avoidance and LaserScan-driven <b>iTTC emergency braking</b>", {"robotics": 10, "embedded": 6, "ai": 5, "hw": 3}),
+             ("Set up the <b>AutoDRIVE</b> simulator and team racing stack; compared <b>Cartographer vs. MCL</b> localization and <b>pure pursuit</b> control toward a <b>14.22 s</b> lap at 5.69 m/s", {"robotics": 9, "ai": 6}),
+         ]},
+        {"org": "CS 124 Honors, Siebel School of Computing", "where": "Champaign, IL", "title": "Course Lead · Web Developer Team Lead · Project Manager", "when": "Aug 2025 – Aug 2026",
+         "roles": {"swe": 10, "ai": 6, "robotics": 2, "embedded": 2, "hw": 2},
+         "bullets": [
+             ("Co-led Illinois' largest undergraduate-run CS course (<b>200+ students</b>), managing <b>20+ project managers and developers</b> with sprint planning and Git workflows", {"swe": 10, "ai": 6, "hw": 4, "embedded": 4, "robotics": 4}),
+             ("Led a production <b>Next.js / React</b> course platform and a <b>Supabase (PostgreSQL)</b> QR check-in system with <b>Google OAuth</b> and role-based admin dashboards", {"swe": 9, "ai": 4}),
+             ("Automated attendance-to-points for <b>150+ students across 20+ events</b>; ran <b>5+ workshops</b> on LLM systems, AI agents and full-stack architecture", {"swe": 8, "ai": 8}),
+             ("Led a 6-person team shipping an <b>Android (Java)</b> nutrition app; built the <b>Python</b> scraper and REST sync keeping <b>100+ menu items</b> current weekly", {"swe": 7, "ai": 3}),
+         ]},
+        {"org": "Illini EV Concept", "where": "Champaign, IL", "title": "Autonomous Team Member", "when": "Jan 2025 – Dec 2025",
+         "roles": {"ai": 10, "robotics": 9, "swe": 4, "embedded": 3, "hw": 2},
+         "bullets": [
+             ("Built a <b>YOLOv8</b> perception pipeline in <b>ROS 2</b> over camera and LiDAR; trained and evaluated models in <b>PyTorch / OpenCV</b> to <b>IoU > 0.65</b> and <b>mAP ≈ 0.70</b>", {"ai": 10, "robotics": 10, "swe": 4, "embedded": 3, "hw": 2}),
+             ("Wrote <b>Python validation scripts</b> verifying <b>A*</b> path planning across simulated environments, documenting collision-free trajectories", {"robotics": 8, "ai": 7, "swe": 5}),
+         ]},
+    ],
+    "projects": [
+        {"name": "Strike Urbana: FPGA Motion-Controlled Bowling", "stack": "SystemVerilog, Vivado, MicroBlaze, AXI4-Lite, I²C", "when": "Fall 2026",
+         "roles": {"hw": 10, "embedded": 8, "ai": 7, "robotics": 5, "swe": 3},
+         "bullets": [
+             ("Designed a two-person FPGA game on an <b>AMD Spartan-7</b>: <b>I²C</b> Wii Nunchuk master and decoder, 5-phase <b>swing FSM</b>, ball/pin physics and an <b>HDMI</b> sprite renderer", {"hw": 10, "embedded": 8, "robotics": 5}),
+             ("Integrated a <b>MicroBlaze</b> soft processor over <b>AXI4-Lite</b> control/status registers for C scoring and menus", {"hw": 9, "embedded": 9}),
+             ("Streamed motion telemetry at <b>204 Hz</b> over UART to a companion app for calibration and <b>labeled swing capture (CSV/JSON)</b> to train a swing classifier", {"ai": 10, "embedded": 7, "hw": 6, "swe": 5, "robotics": 4}),
+         ]},
+        {"name": "John Deere Track, HackIllinois 2026", "stack": "Raspberry Pi, ESP32-CAM, Arduino, C", "when": "Feb 2026",
+         "roles": {"robotics": 9, "embedded": 8, "ai": 5, "hw": 5},
+         "bullets": [
+             ("Used a <b>Raspberry Pi</b> as onboard compute with an <b>ESP32-CAM</b> over serial/GPIO for real-time terrain analysis", {"robotics": 9, "embedded": 8, "ai": 6, "hw": 5}),
+             ("Wrote <b>Arduino UNO</b> firmware in C for motor control and sensing; built a rover with a 3D-printed loader bucket and autonomous leveling in <b>36 hours</b>", {"robotics": 8, "embedded": 9, "hw": 5}),
+         ]},
+        {"name": "AI Inventory Automation (Undergraduate Research)", "stack": "Python, Arduino, Node-RED, SQL", "when": "Aug – Dec 2025",
+         "roles": {"ai": 8, "embedded": 7, "swe": 7, "hw": 5, "robotics": 3},
+         "bullets": [
+             ("Processed <b>3,204</b> John Deere inventory records into <b>3,084 KPI alerts</b> (96.3% coverage) flagging stockout risk, demand mismatch and zone imbalance", {"ai": 9, "swe": 8, "embedded": 4}),
+             ("Built Arduino shelf sensing with load cells and ultrasonic sensors; calibration and signal conditioning cut sensor variance <b>10–15%</b>", {"embedded": 9, "hw": 8, "ai": 5}),
+             ("Connected forecasts and reorder points to a <b>Node-RED</b> workflow, cutting replenishment decision time about <b>40%</b>", {"swe": 7, "ai": 6, "embedded": 5}),
+         ]},
+    ],
+    "skills": {
+        "hw": [("Hardware", "SystemVerilog, Verilog, Vivado, MicroBlaze, AXI4-Lite, HDMI/VGA timing, BRAM, timing analysis"),
+               ("Validation", "Python, Modbus RTU, HIL testing, test procedures, defect triage"),
+               ("Embedded", "Embedded C, STM32 (F4/G4/WL), Arduino, I²C, SPI, UART, CAN"),
+               ("Tools", "Git, Azure DevOps, Docker, ROS 2")],
+        "embedded": [("Embedded", "Embedded C, STM32 (F4/G4/WL), STM32 HAL, CMake, Nucleo, Arduino, Raspberry Pi, ESP32"),
+                     ("Interfaces", "I²C, SPI, UART, CAN, LoRa (SX126x), Modbus RTU, PDM audio"),
+                     ("Validation", "Python test frameworks, HIL testing, test procedures, defect triage"),
+                     ("Also", "SystemVerilog, Vivado, ROS 2, Git, Azure DevOps")],
+        "ai": [("ML / CV", "PyTorch, YOLOv8, OpenCV, model evaluation (IoU, mAP), dataset capture and labeling"),
+               ("Data", "Python, pandas, SQL, Node-RED"),
+               ("Systems", "ROS 2, Docker, Git, Azure DevOps CI/CD, Next.js"),
+               ("Hardware", "STM32, FPGA (SystemVerilog), sensors and telemetry")],
+        "robotics": [("Robotics", "ROS 2, Gazebo, RViz, AutoDRIVE, PID control, Follow-the-Gap, iTTC, A*, pure pursuit, MCL"),
+                     ("Perception", "YOLOv8, PyTorch, OpenCV, LiDAR, ESP32-CAM"),
+                     ("Embedded", "Embedded C, STM32, Arduino, Raspberry Pi, I²C, SPI, UART, CAN"),
+                     ("Tools", "Python, Docker, Git")],
+        "swe": [("Web", "Next.js, React, JavaScript, Supabase (PostgreSQL), Google OAuth, RBAC"),
+                ("Languages", "Python, Java, C, SQL, JavaScript"),
+                ("Quality", "Playwright, Gherkin BDD, Allure, Qase, Azure DevOps CI/CD"),
+                ("Also", "Docker, Git, ROS 2, PyTorch")],
+    },
+}
