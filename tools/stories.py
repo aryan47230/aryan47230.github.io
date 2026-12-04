@@ -120,15 +120,18 @@ S["strike-urbana"] = f"""
 <div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:17.5"></div></div><span class="v">4 → 21</span></div></div>
 {beats([("Golden model first", "Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against."),
         ("Regression tests", "Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score."),
-        ("Telemetry on a switch", "Flip SW0 and the board streams Nunchuk data over UART into a capture tool that labels each swing. We used it to tune thresholds, and it doubles as a dataset for a future swing classifier."),
+        ("Telemetry on a switch", "Flip SW0 and the board streams raw Nunchuk data over UART at 200 Hz, with no change to the game build."),
         ("Timing closed", "Revision 8 meets timing with +1.25 ns of worst-case slack at 86% LUT utilization.")])}
+<h3 data-a="up">Swing Lab: seeing the acceleration</h3>
+<p data-a="up">Three axes of raw accelerometer counts are hard to reason about, and the swing detector had to turn them into a speed, a spin and a release moment. So I built Swing Lab, my own real-time 3-axis acceleration simulator. It reads the board's 200 Hz UART stream and drives a 3D bowler live: g-force, arm angle and wrist roll, with the swing phase tracked from aim through backswing, forward swing, follow-through and release. Two poses calibrate it (arm down, arm forward), and every throw is scored for speed, spin and release angle.</p>
+<p data-a="up">The other half of the tool is data. Each swing can be recorded, labeled by throw type and exported as CSV, and those recordings are what I fit the Python golden model's swing detection to. The RTL was then checked against that model, so the thresholds on the board trace back to real throws rather than guesses.</p>
+<figure class="hero-video" data-a="zoom"><video controls playsinline muted preload="none" width="1440" height="750" poster="media/su-telemetry.jpg" aria-label="Swing Lab visualizing a live swing from the FPGA's UART stream"><source src="strike-urbana-demo-2.mp4" type="video/mp4"></video><figcaption>Swing Lab connected to the board at 200 Hz: the bowler follows the real arm while the panel tracks g-force, arm and wrist angle and records the labeled throw.</figcaption></figure>
 <p class="note" data-a="up">Some modules and tools were AI-assisted and are cited in the code, per course policy.</p>
 </section>
 
 <section id="bench" data-toc="On the bench">
 <span class="sn">08 · Hardware</span><h2>On the bench</h2>
-{gallery([fig("strike-urbana-board.jpg", 1284, 1712, "Urbana FPGA board wired to the Nunchuk breakout", "The Urbana board with the Nunchuk breakout on its I²C header."),
-          fig("media/su-telemetry.jpg", 1440, 750, "Swing telemetry tool with a live sensor panel", "The telemetry tool replaying a swing next to live sensor data.")])}
+{fig("strike-urbana-board.jpg", 1284, 1712, "Urbana FPGA board wired to the Nunchuk breakout", "The Urbana board with the Nunchuk breakout on its I²C header.")}
 </section>
 
 <section id="lessons" data-toc="What I learned">

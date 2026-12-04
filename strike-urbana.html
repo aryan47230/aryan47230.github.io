@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=9f194d22">
-<script src="site.js?v=9f194d22" defer></script>
+<link rel="stylesheet" href="style.css?v=973d0c9a">
+<script src="site.js?v=973d0c9a" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
@@ -94,13 +94,17 @@
 <div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:86.3"></div></div><span class="v">42 → 86%</span></div>
 <div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:65.3"></div></div><span class="v">21 → 65%</span></div>
 <div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:17.5"></div></div><span class="v">4 → 21</span></div></div>
-<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Golden model first</b><p>Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Regression tests</b><p>Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score.</p></div></li><li data-a="up"><span class="n">03</span><div><b>Telemetry on a switch</b><p>Flip SW0 and the board streams Nunchuk data over UART into a capture tool that labels each swing. We used it to tune thresholds, and it doubles as a dataset for a future swing classifier.</p></div></li><li data-a="up"><span class="n">04</span><div><b>Timing closed</b><p>Revision 8 meets timing with +1.25 ns of worst-case slack at 86% LUT utilization.</p></div></li></ol>
+<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Golden model first</b><p>Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Regression tests</b><p>Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score.</p></div></li><li data-a="up"><span class="n">03</span><div><b>Telemetry on a switch</b><p>Flip SW0 and the board streams raw Nunchuk data over UART at 200 Hz, with no change to the game build.</p></div></li><li data-a="up"><span class="n">04</span><div><b>Timing closed</b><p>Revision 8 meets timing with +1.25 ns of worst-case slack at 86% LUT utilization.</p></div></li></ol>
+<h3 data-a="up">Swing Lab: seeing the acceleration</h3>
+<p data-a="up">Three axes of raw accelerometer counts are hard to reason about, and the swing detector had to turn them into a speed, a spin and a release moment. So I built Swing Lab, my own real-time 3-axis acceleration simulator. It reads the board's 200 Hz UART stream and drives a 3D bowler live: g-force, arm angle and wrist roll, with the swing phase tracked from aim through backswing, forward swing, follow-through and release. Two poses calibrate it (arm down, arm forward), and every throw is scored for speed, spin and release angle.</p>
+<p data-a="up">The other half of the tool is data. Each swing can be recorded, labeled by throw type and exported as CSV, and those recordings are what I fit the Python golden model's swing detection to. The RTL was then checked against that model, so the thresholds on the board trace back to real throws rather than guesses.</p>
+<figure class="hero-video" data-a="zoom"><video controls playsinline muted preload="none" width="1440" height="750" poster="media/su-telemetry.jpg" aria-label="Swing Lab visualizing a live swing from the FPGA's UART stream"><source src="strike-urbana-demo-2.mp4" type="video/mp4"></video><figcaption>Swing Lab connected to the board at 200 Hz: the bowler follows the real arm while the panel tracks g-force, arm and wrist angle and records the labeled throw.</figcaption></figure>
 <p class="note" data-a="up">Some modules and tools were AI-assisted and are cited in the code, per course policy.</p>
 </section>
 
 <section id="bench" data-toc="On the bench">
 <span class="sn">08 · Hardware</span><h2>On the bench</h2>
-<div class="gallery"><figure class="" data-a="up"><a class="fig" href="strike-urbana-board.jpg"><img src="strike-urbana-board.jpg" width="1284" height="1712" alt="Urbana FPGA board wired to the Nunchuk breakout" loading="lazy" decoding="async"></a><figcaption>The Urbana board with the Nunchuk breakout on its I²C header.</figcaption></figure><figure class="" data-a="up"><a class="fig" href="media/su-telemetry.jpg"><img src="media/su-telemetry.jpg" width="1440" height="750" alt="Swing telemetry tool with a live sensor panel" loading="lazy" decoding="async"></a><figcaption>The telemetry tool replaying a swing next to live sensor data.</figcaption></figure></div>
+<figure class="" data-a="up"><a class="fig" href="strike-urbana-board.jpg"><img src="strike-urbana-board.jpg" width="1284" height="1712" alt="Urbana FPGA board wired to the Nunchuk breakout" loading="lazy" decoding="async"></a><figcaption>The Urbana board with the Nunchuk breakout on its I²C header.</figcaption></figure>
 </section>
 
 <section id="lessons" data-toc="What I learned">
