@@ -415,16 +415,16 @@ p { margin: 0 0 1rem; }
 .zz .more { display: inline-block; margin-top: 10px; font: 600 .8rem var(--f-mono); }
 
 /* ============================ Education / contact ============================ */
-.edu { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; }
-.edu .timeline-logo { width: 64px; height: 64px; flex-basis: 64px; padding: 5px; }
+.edu { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.edu .timeline-logo { width: 52px; height: 52px; padding: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.edu .timeline-logo img { display: block; width: auto; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
 .edu .logo { width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center; background: #13294b; color: #ff5f05; font: 800 1.6rem var(--f-display); font-stretch: 125%; }
 .edu h3 { font-size: 1.25rem; }
 .edu p { margin: 2px 0 0; color: var(--ink-2); }
 .edu .when { font: 500 .8rem var(--f-mono); color: var(--ink-2); text-align: right; }
-.course-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 16px 0 0; }
-.course-list li { font-size: .88rem; padding: 6px 12px; border-radius: 6px; background: var(--paper); border: 1px solid var(--rule); transition: border-color .2s, transform .3s var(--ease); }
-.course-list li:hover { border-color: var(--accent); transform: translateY(-2px); }
-.course-list li b { font: 600 .76rem var(--f-mono); color: var(--accent); margin-right: 6px; }
+.course-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; list-style: none; padding: 0; margin: 22px 0 0; }
+.course-list li { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: .9rem; padding: 8px 0; border-top: 1px solid var(--rule); }
+.course-list li b { font: 600 .76rem var(--f-mono); color: var(--accent); white-space: nowrap; }
 
 .contact {
   position: relative; overflow: hidden; isolation: isolate;
@@ -626,6 +626,7 @@ html.theme-swap::view-transition-old(root), html.theme-swap::view-transition-new
   .links { grid-template-columns: 1fr; }
   .edu { grid-template-columns: auto 1fr; }
   .edu .when { grid-column: 1 / -1; text-align: left; }
+  .course-list { grid-template-columns: 1fr; }
   .flow { grid-template-columns: 1fr 1fr; row-gap: 14px; }
   .flow li:nth-child(2n) { margin-right: 0; }
   .flow li:nth-child(2n)::after { display: none; }
