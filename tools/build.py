@@ -152,6 +152,10 @@ def role_chips(active=None, cls="rolechips"):
 TIMELINE_LOGOS = {
     "beaconmedaes.html": "beaconmedaes-logo.png",
     "f1tenth.html": "sigrobotics-logo.webp",
+    "lora-radio.html": "illini-ev-concept-logo.png",
+    "autonomy-stack.html": "illini-ev-concept-logo.png",
+    "cs124h.html": "cs124h-logo.png",
+    "inventory.html": "illinois-block-i.svg",
 }
 
 
@@ -160,7 +164,7 @@ def zigzag(items):
     for i, e in enumerate(items):
         side = "left" if i % 2 == 0 else "right"
         b = "".join(f"<li>{x}</li>" for x in e["bullets"])
-        filename = TIMELINE_LOGOS.get(e["link"])
+        filename = TIMELINE_LOGOS.get(e["link"].partition("#")[0])
         logo = (
             f'<span class="timeline-logo"><img src="media/{filename}" alt="" loading="lazy" decoding="async"></span>'
             if filename else ""
@@ -171,7 +175,7 @@ def zigzag(items):
 
 def education():
     courses = "".join(f"<li><b>{c}</b>{n}</li>" for c, n in C.COURSES)
-    return f"""<div class="panel" data-a="up"><div class="edu"><div class="logo" aria-hidden="true">I</div>
+    return f"""<div class="panel" data-a="up"><div class="edu"><span class="timeline-logo"><img src="media/illinois-block-i.svg" alt="" width="36" height="44" decoding="async"></span>
 <div><h3>University of Illinois Urbana-Champaign</h3><p>B.S. Electrical Engineering · Computer Science minor</p></div>
 <div class="when">Aug 2024 – May 2028<br>Urbana-Champaign, IL</div></div><ul class="course-list">{courses}</ul></div>"""
 

@@ -176,7 +176,9 @@ COURSES = [
     ("ECE 385", "Digital Systems Laboratory"),
     ("ECE 364", "Programming Methods for ML"),
     ("CS 225", "Data Structures & Algorithms"),
-    ("CS 340", "Computer Systems Programming"),
+    ("ECE 220", "Computer Systems &amp; Programming"),
+    ("ECE 120", "Introduction to Computing"),
+    ("CS 124", "Introduction to Computer Science I"),
     ("ECE 110", "Computing and Electronics"),
     ("ECE 210", "Analog Signal Processing"),
 ]
