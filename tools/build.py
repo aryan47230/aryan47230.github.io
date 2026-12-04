@@ -152,10 +152,10 @@ def role_chips(active=None, cls="rolechips"):
 TIMELINE_LOGOS = {
     "beaconmedaes.html": "beaconmedaes-logo.png",
     "f1tenth.html": "sigrobotics-logo.webp",
-    "lora-radio.html": "illini-ev-concept-logo.png",
-    "autonomy-stack.html": "illini-ev-concept-logo.png",
+    "lora-radio.html": "illini-ev-logo.png",
+    "autonomy-stack.html": "illini-ev-logo.png",
     "cs124h.html": "cs124h-logo.png",
-    "inventory.html": "illinois-block-i.svg",
+    "inventory.html": "ursa-uiuc-logo.jpeg",
 }
 
 
@@ -165,8 +165,9 @@ def zigzag(items):
         side = "left" if i % 2 == 0 else "right"
         b = "".join(f"<li>{x}</li>" for x in e["bullets"])
         filename = TIMELINE_LOGOS.get(e["link"].partition("#")[0])
+        logo_class = "timeline-logo timeline-logo--ursa" if filename == "ursa-uiuc-logo.jpeg" else "timeline-logo"
         logo = (
-            f'<span class="timeline-logo"><img src="media/{filename}" alt="" loading="lazy" decoding="async"></span>'
+            f'<span class="{logo_class}"><img src="media/{filename}" alt="" loading="lazy" decoding="async"></span>'
             if filename else ""
         )
         out += f'<li data-a="{side}"><span class="when">{e["when"]}</span><div class="box"><div class="timeline-heading">{logo}<div><h3>{e["role"]}</h3><p class="org">{e["org"]}</p></div></div><ul>{b}</ul><a class="more" href="{e["link"]}">Read the story →</a></div></li>'
