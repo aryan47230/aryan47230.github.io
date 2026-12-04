@@ -48,7 +48,7 @@
 <section id="codec" data-toc="Codec2 on STM32">
 <span class="sn">03 · Firmware</span><h2>Getting Codec2 onto an STM32</h2>
 <p data-a="up">Codec2 is an open-source speech codec built for HF and VHF digital radio, running between 700 and 3200 bits per second. It's written for desktop builds, not an STM32 project. I cross-compiled it into the existing <b>STM32F446RE</b> firmware by bringing the library into the project's <b>CMake</b> build, so it compiles and links with the rest of the firmware instead of living as a side experiment.</p>
-<div class="callout warn" data-a="up"><b>What broke</b><p>The first encode/decode round trip kept the <em>shape</em> of our test signals (superimposed sine waves) but shrank their amplitude by roughly 100×. Synthetic tones aren't speech, so the next step was testing with real voice before deciding whether the codec, the scaling, or the test itself was at fault.</p></div>
+<div class="callout warn" data-a="up"><b>What broke, and why it wasn't the codec</b><p>The first encode/decode round trip kept the <em>shape</em> of our test signals (superimposed sine waves) but shrank their amplitude by roughly 100×. Codec2 is a speech model, not a general audio codec: it reconstructs voices, not tones. Once we fed it real speech, voice came through intelligibly. The lesson: test a model with the kind of data it was built for before debugging it.</p></div>
 </section>
 
 <section id="audio" data-toc="Audio capture">
@@ -66,7 +66,7 @@
 <section id="now" data-toc="Where it is now">
 <span class="sn">06 · Status</span><h2>Where it is now</h2>
 <p data-a="up">In late August the team paused voice to get regular telemetry running first. That turned out to reuse almost everything: the same WL55 radios, the same packet budget, the same link tests. Telemetry now carries CAN frames over LoRa, and the audio state machine above is how voice gets folded back in on the same link.</p>
-<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Codec2 is in the firmware build</b><p>Cross-compiled with CMake into the F446RE project, not a separate experiment.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Audio capture works end to end</b><p>PDM microphone → PCM → encode/decode → playback on hardware.</p></div></li><li data-a="up"><span class="n">03</span><div><b>The link is characterised</b><p>Payload size and spreading-factor trade-offs measured with ping-pong tests.</p></div></li></ol>
+<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Codec2 is in the firmware build</b><p>Cross-compiled with CMake into the F446RE project, and intelligible on real speech.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Audio capture works end to end</b><p>PDM microphone → PCM → encode/decode → playback on hardware.</p></div></li><li data-a="up"><span class="n">03</span><div><b>The link is characterised</b><p>Payload size and spreading-factor trade-offs measured with ping-pong tests.</p></div></li></ol>
 </section>
 <nav class="pn" aria-label="More stories"><a class="prev" href="strike-urbana.html" data-a="left"><span>← Previous</span><b>Strike Urbana</b></a><a class="next" href="autonomy-stack.html" data-a="right"><span>Next →</span><b>Autonomous driving stack</b></a></nav></article></div></div></main><footer class="foot"><div class="wrap row">
 <a class="mark" href="index.html"><i>A</i>Aryan · hardware meets AI</a>

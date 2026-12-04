@@ -42,67 +42,99 @@ S = {}
 # =================================================================== STRIKE URBANA
 S["strike-urbana"] = f"""
 <section id="idea" data-toc="The idea">
-<span class="sn">01 · The idea</span><h2>Make the controller the hard part</h2>
-<p class="lead" data-a="up">Most ECE 385 final projects take keyboard input and put something on a screen. My partner and I wanted the input itself to be the engineering problem: you should bowl by <em>swinging your arm</em>, and the FPGA should work out how hard, which way, and with what spin.</p>
-<p data-a="up">That one decision shaped everything after it. A swing is a burst of noisy accelerometer samples, not a keypress. Turning it into a believable throw meant an I²C front end, calibration, a swing state machine, a physics model and a renderer, all running in hardware on an AMD Spartan-7, with a soft processor handling the game rules on the side.</p>
-{numbers([("2", "people, every layer split between us"), ("5", "swing phases in the FSM"), ("204 Hz", "motion telemetry over UART"), ("2", "player modes")])}
+<span class="sn">01 · The idea</span><h2>Make the swing the hard part</h2>
+<p class="lead" data-a="up">Most ECE 385 final projects take keyboard input and draw sprites. My partner and I wanted Wii Bowling: you hold a Nunchuk, swing your arm, let go, and the FPGA works out how fast, which way and with how much spin, then the pins react the way real pins do.</p>
+<p data-a="up">Everything that has a deadline lives in hardware on an AMD Spartan-7: reading the controller over I²C, a true-scale physics engine, and a renderer that draws a 3D lane in real time. It took eight hardware revisions to get there.</p>
+{numbers([("8", "bitstream revisions"), ("240 Hz", "physics substeps"), ("97%", "strikes on a good pocket hit"), ("86%", "of the FPGA's LUTs")])}
+<figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="594" poster="media/su3-impact.jpg" aria-label="Strike Urbana gameplay recorded from the board's HDMI output"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Recorded straight off the board's HDMI output: menu, aim, swing, pin action and scoring.</figcaption></figure>
 </section>
 
-<section id="demo" data-toc="Watch it">
-<span class="sn">02 · Demo</span><h2>Watch a frame</h2>
-<figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="594" poster="media/su-demo-poster.jpg" aria-label="Strike Urbana gameplay capture"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Gameplay straight off the board's HDMI output: move, aim, hold Z, swing, release.</figcaption></figure>
-{gallery([fig("media/su-release.jpg", 1054, 596, "Mid-swing with RELEASE Z NOW prompt and power meter", "The swing: the power meter fills while you hold Z; letting go releases the ball."),
-          fig("media/su-strike.jpg", 1054, 596, "Pins scattered after a throw, scoreboard updated", "After the roll: pin deck, frame and both players' scores update.")])}
+<section id="v1" data-toc="Version 1">
+<span class="sn">02 · Evolution</span><h2>Version 1 worked. It just wasn't bowling.</h2>
+<p data-a="up">Our first playable build had a flat lane, fixed-size sprites, a power meter and five on-screen phases. It ran, but playing it exposed the real problems, and we wrote them down before touching any code:</p>
+{gallery([fig("media/su-release.jpg", 1054, 596, "Version 1: flat lane, power meter and prompts", "Version 1: flat 2D lane, power meter, button-driven phases."),
+          fig("media/su-strike.jpg", 1054, 596, "Version 1 after a throw", "Version 1 after a throw: almost every hit cleared the rack.")])}
+{beats([("Flat graphics", "Fixed-size sprites and no camera: nothing looked like a lane receding into the distance."),
+        ("A strike on every hit", "The pins were packed too close and had no pin-to-pin physics, so touching any pin cleared the rack."),
+        ("Spin did nothing", "There was no spin state and no lane friction, so there was no hook."),
+        ("Unreliable swings", "A raw acceleration threshold with no filtering, and the Nunchuk clips near 2 g, so releases fired late or not at all.")])}
+<p data-a="up">Those four problems became the spec for version 2: a real camera, real geometry, a friction model, and a swing detector built on physics instead of thresholds.</p>
 </section>
 
-<section id="architecture" data-toc="Architecture">
-<span class="sn">03 · Architecture</span><h2>From a wrist flick to pixels</h2>
-<p data-a="up">The pipeline runs left to right. Everything with a deadline (sampling the controller, advancing the ball, drawing each pixel) lives in SystemVerilog. Everything that only changes on events (whose turn it is, the score, the menus) lives in C on a MicroBlaze, talking to the hardware through AXI4-Lite registers.</p>
-{chain([("Wii Nunchuk", "accel · joystick · C/Z"), ("I²C master", "SystemVerilog decoder"), ("Motion", "calibration · swing FSM"), ("Physics", "ball, gutters, pin hits"), ("Game FSM", "turns · pin reset"), ("HDMI", "lane, sprites, scoreboard")],
-        "MicroBlaze sits beside the game FSM: scoring and menus in C, exchanged through AXI4-Lite control/status registers.")}
-{fig("bowling.png", 1124, 759, "Strike Urbana block diagram: Nunchuk, I2C master, motion processing, physics, game FSM, graphics, PWM audio and MicroBlaze", "The plan we committed to: solid blocks were the MVP, dashed hexagons were stretch goals.")}
-{callout("Why split hardware and software here?", "Physics and rendering need a result every clock or every pixel; a processor would add jitter. Scoring and menus change a few times per frame at most, and they're far easier to write and change in C. The AXI4-Lite register map is the contract between the two halves.")}
+<section id="swing" data-toc="Swing detection">
+<span class="sn">03 · Input</span><h2>Reading a swing without a gyroscope</h2>
+<p data-a="up">The Nunchuk only has an accelerometer, so the detector reasons about the physics of a pendulum. Hold Z, swing back, swing forward, let go:</p>
+{chain([("I²C read", "~200 Hz, validated"), ("|a| − g", "excess acceleration"), ("Forward surge", "bottom of the arc"), ("Speed", "√excess → 12–22 mph"), ("Spin", "wrist roll, atan2"), ("Release", "let go of Z")])}
+{beats([("Speed from physics", "At the bottom of a swing the acceleration along your arm is g + v²/r, so the peak excess over 1 g measures hand speed squared. A bit-serial square root maps it onto 12 to 22 mph, with a bonus for samples that hit the sensor's 2 g rail."),
+        ("Spin from a twist", "Spin is the wrist roll angle, atan2 of two axes, computed by a CORDIC unit and averaged over the last eight samples while the arm is loaded. Turning your wrist like a doorknob hooks the ball."),
+        ("Mistakes count", "Letting go without swinging does nothing; letting go mid-backswing shows YOU DROPPED THE BALL; letting go late pulls the ball off line and flags LATE RELEASE."),
+        ("Robust link", "Every I²C report is validated; three bad reports reinitialise the controller, and buttons are debounced across three consistent samples.")])}
+{gallery([fig("media/su3-swing.jpg", 1054, 594, "Mid-swing: the blue bar under the ball shows live wrist twist", "Mid-swing: the bar under the ball shows the live twist."),
+          fig("media/su3-dropped.jpg", 1054, 594, "YOU DROPPED THE BALL message after an early release", "Let go mid-backswing and you drop the ball.")])}
 </section>
 
-<section id="swing" data-toc="The swing FSM">
-<span class="sn">04 · Input</span><h2>Five phases of a throw</h2>
-<p data-a="up">The hardest part was making a swing feel intentional. Raw samples are noisy, people hold the controller differently, and a throw has to be recognised once, not three times. The answer was a state machine that only advances on deliberate actions, prompting the player at each step. Click through the phases:</p>
-<div class="rail" data-rail data-a="up">
-<div class="rail-tabs" role="tablist">
-<button role="tab" aria-selected="true">Position</button><button role="tab">Angle</button><button role="tab">Ready</button><button role="tab">Swing</button><button role="tab">Roll</button>
-</div>
-<div class="rail-panels">
-<div role="tabpanel"><b>Position</b><p>The joystick's X axis slides the ball along the foul line. On screen: <code>MOVE STICK X C</code>. C confirms.</p></div>
-<div role="tabpanel" hidden><b>Angle</b><p>The aim arrow sweeps; the same stick sets the launch direction the physics engine will use.</p></div>
-<div role="tabpanel" hidden><b>Ready</b><p><code>HOLD STILL Z UP</code>: the FSM waits for a steady controller so the swing starts from a known baseline, not mid-motion.</p></div>
-<div role="tabpanel" hidden><b>Swing</b><p><code>HOLD Z AND SWING</code>: acceleration fills the power meter. Hook mode (no hook, hold Z, swing release, left or right hook) changes how the throw is interpreted. <code>RELEASE Z NOW</code> lets go.</p></div>
-<div role="tabpanel" hidden><b>Roll</b><p>Speed and direction hand off to the physics block: ball travel, gutters, ball–pin collisions. Then <code>C FOR NEXT BALL</code>, and scoring updates through MicroBlaze.</p></div>
-</div></div>
+<section id="physics" data-toc="Physics engine">
+<span class="sn">04 · Physics</span><h2>A 60-foot lane in fixed point</h2>
+<p data-a="up">The physics engine runs at true scale: a 60 ft lane, an 8.5 in ball and ten pins on real 12 in spacing, in fixed-point inches. It steps at <b>240 Hz</b> (four substeps per video frame), all finishing inside the vertical blanking interval so the renderer never sees a half-updated world.</p>
+{beats([("Skid, hook, roll", "Each oil pattern ends at a different distance: House at 40 ft, Long Hook at 38 ft, Sport at 44 ft, with a 5 ft transition. On the oil the ball skids; past it, friction turns spin into hook."),
+        ("Pins that behave like pins", "Every pin moves through standing, wobbling, toppling, down and off the deck. A falling pin becomes a capsule along its fall direction, so lying pins sweep their neighbours: messenger pins."),
+        ("Collisions with mass", "Ball–pin and pin–pin impulses use the real mass ratio and restitution, with kickback walls and a little random jitter, so the same throw doesn't always leave the same pins."),
+        ("One multiplier", "The whole engine shares a single DSP multiplier, with bit-serial square root and divide, trading clock cycles for area.")])}
+<p data-a="up">To know the numbers were right, I wrote the engine twice: once in Python as a golden model and once in SystemVerilog with the same operations, order, widths and rounding. The RTL is cross-checked <b>bit-exact</b> against the model in simulation. The model also told us whether the game felt real:</p>
+<div class="tablewrap" data-a="up"><table class="data"><thead><tr><th>Throw (40 runs each)</th><th>Strikes</th><th>Most common leave</th></tr></thead><tbody>
+<tr class="best"><td>Pocket hit, medium spin, 17 mph</td><td>97%</td><td>strike</td></tr>
+<tr><td>Pocket hit, heavy spin, 20 mph</td><td>52%</td><td>10 pin</td></tr>
+<tr><td>Brooklyn (1–2 side)</td><td>32%</td><td>6 pin</td></tr>
+<tr><td>Straight ball, head on, 17 mph</td><td>0%</td><td>4-6-7 split</td></tr>
+<tr><td>Light pocket hit</td><td>0%</td><td>7 pin</td></tr>
+<tr><td>Gutter</td><td>0%</td><td>all ten</td></tr></tbody></table></div>
+{callout("Why this matters", "Version 1 struck on every hit. Version 2 rewards the same things real bowling does: hit the pocket with hook and you strike almost every time; go straight at the head pin and you leave splits.")}
+{gallery([fig("media/su3-impact.jpg", 1054, 594, "Pin camera: the ball reaching the pins", "The pin camera at impact."),
+          fig("media/su3-split.jpg", 1054, 594, "A split left standing after a throw", "Not every hit is a strike anymore.")])}
 </section>
 
-<section id="telemetry" data-toc="Telemetry → dataset">
-<span class="sn">05 · Tooling</span><h2>Seeing what the controller sees</h2>
-<p data-a="up">Tuning thresholds by squinting at a bowling animation doesn't work. So I streamed the FPGA's motion data out over UART at 115200 baud, about <b>204 samples a second</b>, into a companion telemetry app. It shows acceleration magnitude, arm and wrist angles and Z-button state live, has a two-step calibration (arm down, then arm forward), and summarises each throw's speed, spin and release angle.</p>
-<div class="split-media">
-{fig("media/su-telemetry.jpg", 1440, 750, "Telemetry app: 3D bowler animation and live sensor panel", "Demo 2: a throw replayed next to the live sensor panel.", cls="wide")}
-{fig("media/su-panel.jpg", 320, 750, "Telemetry panel: connected at 115200 baud, 204 Hz, calibration, live angles, last throw 16.8 mph, record swings", "The panel: 16.8 mph, straight, released at −10.4°.", cls="tall")}
-</div>
-{quote("The same tool that let me tune the swing FSM also turned every practice throw into a labeled training example.")}
-<p data-a="up">The record panel labels each swing (for example <code>soft_straight</code>) and exports CSV or JSON. The point was a dataset: real, labeled arm motion captured straight off the hardware, to train a swing classifier, the "optional classifier" block on our original diagram. It's the bridge between this FPGA project and the ML work I want to do next.</p>
-<figure class="hero-video" data-a="up"><video controls playsinline preload="none" width="1440" height="750" poster="media/su-telemetry.jpg" aria-label="Telemetry and 3D visualization recording"><source src="strike-urbana-demo-2.mp4" type="video/mp4"></video><figcaption>Full telemetry recording.</figcaption></figure>
+<section id="renderer" data-toc="3D renderer">
+<span class="sn">05 · Graphics</span><h2>3D with no frame buffer</h2>
+<p data-a="up">There's no frame buffer and no pre-drawn lane. The renderer <b>races the beam</b>: it computes each pixel's color just before the HDMI output needs it. A pinhole camera looks down the lane, and because every row of the floor sits at a single depth, the hardware only needs one divide and one multiply per row, done during the previous line.</p>
+{chain([("Per frame", "project ball + 10 pins"), ("Per row", "depth, world Y, board step"), ("Per pixel", "board, gutter, lane, wall"), ("Objects", "sphere ball, lathe-profile pins"), ("Depth rank", "nearest first"), ("HDMI", "5-clock latency")])}
+<p data-a="up">The ball is a shaded sphere with a highlight and three rolling finger holes; pins are drawn from a lathe profile, so they can tilt and lie down; every object casts an ellipse shadow. The camera follows the ball down the lane, and strikes replay in slow motion from a low pin camera. Because the physics is deterministic, the replay reproduces exactly the same pin action.</p>
+{gallery([fig("media/su3-rtlsim-setup.png", 640, 480, "Frame rendered by the RTL simulation: aim view with scoreboard", "Before it ever ran on the board: a frame rendered by the RTL in simulation."),
+          fig("media/su3-rtlsim-pins.png", 640, 480, "Simulated pin-deck frame with the ball among falling pins", "The same simulation at the pin deck: 17.2 mph, ball among falling pins.")])}
+</section>
+
+<section id="cpu" data-toc="CPU opponent">
+<span class="sn">06 · Opponent</span><h2>A CPU that plans with physics</h2>
+<p data-a="up">The menu offers practice, versus-CPU and a CPU demo that doubles as the attract mode after a minute idle. The CPU works like a person: pick an aim, then execute it with human-like error.</p>
+{beats([("Easy", "Aims straight at the head pin, with a lot of error."),
+        ("Medium", "Plays the pocket with a hook and has a spare plan that targets the front-most standing pin."),
+        ("Hard", "Evaluates nine candidate throws by running the physics engine headless as dry runs, picks the best, and then adapts its starting line toward the pocket after every ball. Under pressure, after a strike streak, its error grows.")])}
+{fig("media/su3-menu.jpg", 1054, 594, "Menu: mode CPU demo, CPU hard, oil long hook", "The menu: mode, CPU level and oil pattern.")}
+</section>
+
+<section id="process" data-toc="How we built it">
+<span class="sn">07 · Process</span><h2>Eight revisions, measured every time</h2>
+<p data-a="up">Every revision was a numbered bitstream with its own timing and utilization report, so we always knew what a change cost. Version 2 roughly doubled the hardware and still closed timing:</p>
+<div class="bars" data-a="up"><h3>FPGA usage, rev 1 → rev 8</h3>
+<div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:86.3"></div></div><span class="v">42 → 86%</span></div>
+<div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:65.3"></div></div><span class="v">21 → 65%</span></div>
+<div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:17.5"></div></div><span class="v">4 → 21</span></div></div>
+{beats([("Golden model first", "Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against."),
+        ("Regression tests", "Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score."),
+        ("Telemetry on a switch", "Flip SW0 and the board streams Nunchuk data over UART into a capture tool that labels each swing. We used it to tune thresholds, and it doubles as a dataset for a future swing classifier."),
+        ("Timing closed", "Revision 8 meets timing with +1.25 ns of worst-case slack at 86% LUT utilization.")])}
 </section>
 
 <section id="bench" data-toc="On the bench">
-<span class="sn">06 · Hardware</span><h2>On the bench</h2>
+<span class="sn">08 · Hardware</span><h2>On the bench</h2>
 {gallery([fig("strike-urbana-board.jpg", 1284, 1712, "Urbana FPGA board wired to the Nunchuk breakout", "The Urbana board with the Nunchuk breakout on its I²C header."),
-          fig("strike-urbana-setup.jpg", 500, 437, "Bench setup with monitor, board and controller", "The full setup during testing.")])}
+          fig("media/su-telemetry.jpg", 1440, 750, "Swing telemetry tool with a live sensor panel", "The telemetry tool replaying a swing next to live sensor data.")])}
 </section>
 
 <section id="lessons" data-toc="What I learned">
-<span class="sn">07 · Reflection</span><h2>What I'd do next</h2>
-{beats([("Put the contract first", "The AXI4-Lite register map was the most valuable document we wrote. Once it was fixed, hardware and software could move in parallel without stepping on each other."),
-        ("Build the instrument before the feature", "The telemetry app took time away from gameplay, and it paid that back many times over: every threshold we tuned was tuned against data, not guesses."),
-        ("Close the loop with ML", "Next step: train the swing classifier on the recorded dataset and run inference in fixed point on the FPGA, replacing hand-tuned thresholds with a learned model.")])}
+<span class="sn">09 · Reflection</span><h2>What I'd tell myself at version 1</h2>
+{beats([("Write down what's wrong before fixing it", "The four problems from version 1 became the spec for version 2, and every module traces back to one of them."),
+        ("Model it in software, then prove the hardware matches", "A bit-exact golden model made a 500-line physics engine debuggable. Without it, 'the pins look wrong' has no answer."),
+        ("Next: learn the swing", "Train a classifier on the recorded swings and run it in fixed point on the FPGA, replacing hand-tuned thresholds.")])}
 </section>
 """
 
@@ -126,7 +158,7 @@ S["lora-radio"] = f"""
 <section id="codec" data-toc="Codec2 on STM32">
 <span class="sn">03 · Firmware</span><h2>Getting Codec2 onto an STM32</h2>
 <p data-a="up">Codec2 is an open-source speech codec built for HF and VHF digital radio, running between 700 and 3200 bits per second. It's written for desktop builds, not an STM32 project. I cross-compiled it into the existing <b>STM32F446RE</b> firmware by bringing the library into the project's <b>CMake</b> build, so it compiles and links with the rest of the firmware instead of living as a side experiment.</p>
-{callout("What broke", "The first encode/decode round trip kept the <em>shape</em> of our test signals (superimposed sine waves) but shrank their amplitude by roughly 100×. Synthetic tones aren't speech, so the next step was testing with real voice before deciding whether the codec, the scaling, or the test itself was at fault.", "warn")}
+{callout("What broke, and why it wasn't the codec", "The first encode/decode round trip kept the <em>shape</em> of our test signals (superimposed sine waves) but shrank their amplitude by roughly 100×. Codec2 is a speech model, not a general audio codec: it reconstructs voices, not tones. Once we fed it real speech, voice came through intelligibly. The lesson: test a model with the kind of data it was built for before debugging it.", "warn")}
 </section>
 
 <section id="audio" data-toc="Audio capture">
@@ -145,7 +177,7 @@ S["lora-radio"] = f"""
 <section id="now" data-toc="Where it is now">
 <span class="sn">06 · Status</span><h2>Where it is now</h2>
 <p data-a="up">In late August the team paused voice to get regular telemetry running first. That turned out to reuse almost everything: the same WL55 radios, the same packet budget, the same link tests. Telemetry now carries CAN frames over LoRa, and the audio state machine above is how voice gets folded back in on the same link.</p>
-{beats([("Codec2 is in the firmware build", "Cross-compiled with CMake into the F446RE project, not a separate experiment."),
+{beats([("Codec2 is in the firmware build", "Cross-compiled with CMake into the F446RE project, and intelligible on real speech."),
         ("Audio capture works end to end", "PDM microphone → PCM → encode/decode → playback on hardware."),
         ("The link is characterised", "Payload size and spreading-factor trade-offs measured with ping-pong tests.")])}
 </section>
@@ -183,6 +215,7 @@ S["autonomy-stack"] = f"""
 
 <section id="next" data-toc="What came next">
 <span class="sn">05 · Next</span><h2>From the car to the radio</h2>
+{fig("media/f1t-slam-mapping.jpg", 1240, 700, "Laptop running a ROS 2 mapping session with a live track map and car camera feed", "The same perception-to-map thinking, a year later: a ROS 2 mapping run at SIGRobotics F1TENTH.", credit="SIGRobotics F1TENTH team")}
 <p data-a="up">After a year in autonomy I moved to the embedded subteam to work on hardware that ships on the car: the <a href="lora-radio.html">driver radio over LoRa</a>. The robotics thread continued at SIGRobotics with <a href="f1tenth.html">F1TENTH racing</a>.</p>
 </section>
 """
@@ -231,6 +264,7 @@ S["beaconmedaes"] = f"""
 <section id="context" data-toc="Context">
 <span class="sn">01 · Context</span><h2>When the alarm has to go off</h2>
 <p class="lead" data-a="up">BeaconMedaes, part of Atlas Copco, builds medical gas systems for hospitals. Their alarm panels watch those systems, and an alarm that misses a fault is not an option. I spent the summer on the quality team making sure the firmware behaved exactly as specified, and keeping a production web app's pipeline honest.</p>
+{fig("media/bm-intern-team.jpg", 1600, 900, "Summer 2026 intern class in front of the Atlas Copco and BeaconMedaes building", "The summer 2026 intern class outside the Rock Hill office.")}
 {callout("Under NDA", "Product internals, test data and screenshots stay private. Everything here is at the level of my resume.", "muted")}
 {numbers([("30+", "Python Modbus test scripts"), ("20+", "hardware test procedures"), ("25%", "faster defect triage"), ("67 → 90%", "green CI builds")])}
 </section>
@@ -284,22 +318,34 @@ S["cs124h"] = f"""
 # =================================================================== INVENTORY
 S["inventory"] = f"""
 <section id="problem" data-toc="The problem">
-<span class="sn">01 · The problem</span><h2>Too much data, not enough decisions</h2>
-<p class="lead" data-a="up">Warehouses don't lack data; they lack decisions made from it. Working with John Deere logistics data through URSA, I built the analytics that turn inventory records into alerts, and the sensors that watch the shelves themselves.</p>
-{numbers([("3,204", "SKUs analysed"), ("3,084", "KPI alerts"), ("96.3%", "coverage"), ("~40%", "faster reorder decisions")])}
+<span class="sn">01 · The problem</span><h2>Warehouses have data, not decisions</h2>
+<p class="lead" data-a="up">Through URSA (Undergraduate Research in Scientific Advancement), four of us, mentored by Reva Baglane in Industrial Engineering, asked a simple question: can a low-cost Arduino and Python system monitor a warehouse in real time, without RFID tags or cloud platforms?</p>
+{numbers([("3,204", "inventory items analysed"), ("3,084", "alerts generated (96.3%)"), ("870", "items at stockout risk"), ("10–15%", "sensor variation found")])}
+{fig("media/ursa-poster.jpg", 1600, 1037, "Supply Chain Monitoring System research poster", "Our URSA poster: Supply Chain Monitoring System.")}
 </section>
-
-<section id="analytics" data-toc="Analytics">
-<span class="sn">02 · Software</span><h2>From records to alerts</h2>
-<p data-a="up">A Python analytics pipeline, with AI-assisted analysis, scores every SKU against KPIs and flags three kinds of trouble: <b>stockout risk</b>, <b>demand mismatch</b> and <b>zone imbalance</b>. That produced <b>3,084 alerts across 3,204 SKUs</b>, 96.3% coverage. Then I connected forecasted demand and reorder-point logic to a <b>Node-RED</b> workflow, so an alert leads straight to a replenishment decision. Decision time dropped by about <b>40%</b>.</p>
-{chain([("Inventory records", "3,204 SKUs"), ("Python analytics", "KPIs + forecasts"), ("Alerts", "stockout · mismatch · zone"), ("Node-RED", "reorder workflow")])}
+<section id="award" data-toc="Best Presentation">
+<span class="sn">02 · Recognition</span><h2>Best Presentation</h2>
+<p data-a="up">Only 28 of 506 applicants (about 5.5%) were selected for URSA's Fall 2025 cohort. After 16 weeks of work, our project won <b>Best Presentation</b> at the URSA Research Symposium on December 8, 2025.</p>
+{gallery([fig("media/ursa-award.jpg", 800, 1200, "The team receiving the Best Presentation award on stage", "Receiving the award with our mentor and the URSA organisers."),
+          fig("media/ursa-team.jpg", 800, 600, "The team beside the poster", "Presenting the poster: Jacob Blakely, Reyna Alam, Chetan Tripathi and me."),
+          fig("media/ursa-certificate.jpg", 800, 619, "Best Presentation certificate dated December 8, 2025", "The certificate.")])}
+{fig("media/ursa-symposium.jpg", 800, 533, "The URSA symposium floor with posters and attendees", "The symposium floor.")}
 </section>
-
-<section id="edge" data-toc="Edge sensing">
-<span class="sn">03 · Hardware</span><h2>Watching the shelf</h2>
-<p data-a="up">Records lag reality, so I built an <b>Arduino</b> edge monitor on custom-wired boards: <b>load cells</b> weigh what's on a shelf and <b>ultrasonic sensors</b> measure fill level. Raw readings drift, so I applied calibration, signal conditioning and impedance matching, cutting sensor variance by <b>10–15%</b>. The device classifies stock level in real time and shows it on on-device LEDs, so anyone walking past can read it.</p>
-{chain([("Load cell", "weight"), ("Ultrasonic", "fill level"), ("Conditioning", "calibrate · filter · match"), ("Arduino", "classify stock"), ("LEDs", "status at the shelf")])}
-<div class="placeholder" data-a="up">Photos of the shelf rig coming soon.</div>
+<section id="analytics" data-toc="Phase 1 · Analytics">
+<span class="sn">03 · Phase 1</span><h2>Simulating the warehouse in Python</h2>
+<p data-a="up">We started with warehouse inventory data (stock levels, reorder points, reorder frequency, lead times and daily demand) and wrote rule-based checks that tag each item with an alert and a reason. Five alert types came out: <b>stockout risk</b>, <b>chronic understock</b>, <b>excess carrying cost</b>, <b>layout / picking issues</b> and <b>reorder now</b>.</p>
+{chain([("Inventory data", "stock · demand · lead time"), ("Python rules", "pandas masks"), ("Alerts", "5 types, with reasons"), ("Node-RED", "reorder workflow")])}
+<p data-a="up">The rules flagged <b>3,084 of 3,204 items (96.3%)</b>. Stockout risk was the most common problem (870 items, where the 7-day forecast exceeded current stock), driven by unstable demand and inconsistent reorder behaviour. Zone usage was uneven too: Zone D held 833 items against 775 in Zone C. Feeding forecasts and reorder points into a Node-RED workflow cut replenishment decision time by about 40%.</p>
+</section>
+<section id="edge" data-toc="Phase 2–3 · Sensors">
+<span class="sn">04 · Phase 2–3</span><h2>Sensing the shelf itself</h2>
+<p data-a="up">Records lag reality, so we built a physical prototype: an <b>HX711 load cell</b> and an <b>HC-SR04 ultrasonic sensor</b> on an Arduino detect item presence from weight and distance, with a green/red LED and a push button for local feedback. A cardboard warehouse bin stood in for a real shelf so we could test placement and environmental constraints.</p>
+{chain([("HX711 load cell", "weight"), ("HC-SR04", "distance"), ("Arduino", "classify stock"), ("LEDs + button", "status at the bin"), ("MQTT", "to the dashboard")])}
+{callout("What the prototype taught us", "Sensor placement and threshold calibration decided everything: readings varied 10–15% until calibrated. Once tuned, the load cell reliably distinguished full, partial and empty, and two LEDs turned out to be all the interface a shelf needs.")}
+</section>
+<section id="next" data-toc="What's next">
+<span class="sn">05 · Next</span><h2>Adding eyes</h2>
+<p data-a="up">The planned next step is visual verification: an Arducam SPI camera streaming JPEG frames over serial alongside sensor data, with OpenCV object detection cross-checking the visual count against weight. All on-device, so the system stays cheap and keeps data off the cloud.</p>
 </section>
 """
 
@@ -332,6 +378,9 @@ S["ece385"] = f"""
 <section id="logic" data-toc="Breadboard to RTL">
 <span class="sn">02 · Logic processor</span><h2>From wires to code</h2>
 <p data-a="up">A bit-serial logic processor: two shift registers, one shared compute stage, and a control FSM that pushes one bit through per cycle. A smaller circuit traded for more cycles. Built first as 4-bit TTL on a breadboard, then rebuilt as 8-bit SystemVerilog.</p>
+{gallery([fig("media/ece385-ttl-fritzing.jpg", 400, 268, "Fritzing breadboard layout of the logic processor", "The plan: the full wiring laid out in Fritzing before touching a wire."),
+          fig("media/ece385-ttl-board.jpg", 320, 330, "The physical breadboard with labelled TTL chips", "The reality: the same circuit on a Digilent breadboard, every chip hand-labelled.")])}
+<p data-a="up">Wiring it by hand is the best argument for RTL I know: every bug was a loose wire or a swapped pin, and finding one meant probing the board chip by chip.</p>
 </section>
 
 <section id="adders" data-toc="Timing study">
@@ -360,26 +409,25 @@ S["ece385"] = f"""
 S["ece364"] = f"""
 <section id="why" data-toc="Why it matters">
 <span class="sn">01 · Context</span><h2>The math under the models</h2>
-<p class="lead" data-a="up">ECE 364 is where the models I'd been using in robotics stopped being black boxes. Four experiments I keep coming back to:</p>
+<p class="lead" data-a="up">ECE 364 is where the vision models I'd been using in robotics stopped being black boxes. The image-classification labs in PyTorch asked one question over and over: <em>what does the network actually learn, and when does it break?</em></p>
+{fig("media/ece364-resnet-filters.png", 1306, 350, "64 first-layer filters of a pretrained ResNet-18", "The 64 first-layer filters of a pretrained ResNet-18: edge detectors at every angle and colour blobs, learned, not designed.")}
 </section>
-<section id="optimization" data-toc="Optimization">
-<span class="sn">L4</span><h2>Follow the gradient</h2>
-<p data-a="up">A non-convex loss has several basins. Where you start, and how big your steps are, decides which one you end up in.</p>
-{fig("optimization.png", 1470, 448, "Gradient descent on a nonconvex objective", "Gradient descent paths on a non-convex objective.")}
+<section id="shift" data-toc="Why CNNs win">
+<span class="sn">02 · Architecture</span><h2>Move the picture, break the MLP</h2>
+<p data-a="up">Train on clothing images at one position, then test them shifted. A multilayer perceptron starts near 87% and collapses toward chance (~15%) after a four-pixel shift, because every pixel has its own weight. A CNN flattened into a fully connected layer fails the same way. Add global average pooling and the CNN holds around 80% at every shift: convolution plus pooling makes it care <em>what</em> is in the image, not <em>where</em>.</p>
+{fig("media/ece364-shift.png", 978, 525, "Test accuracy versus diagonal shift for MLP and CNN variants", "Trained at one position, tested shifted: only the CNNs with global average pooling survive.")}
+{fig("media/ece364-augment.png", 1198, 515, "Grid of augmented clothing images", "Augmentation is the other fix: show the model the variations you expect it to see.")}
 </section>
-<section id="regression" data-toc="Regression">
-<span class="sn">L7</span><h2>Two ways to fit a line</h2>
-<p data-a="up">Iterative updates vs the closed-form least-squares solution. The closed form is a free correctness check for the iterative one.</p>
-{fig("regression.png", 1489, 590, "Iterative linear regression output", "Iterative fit checked against least squares.")}
+<section id="adversarial" data-toc="Fooling the model">
+<span class="sn">03 · Robustness</span><h2>A 5% nudge in the wrong direction</h2>
+<p data-a="up">The most unsettling result: a model that calls an image a <b>pullover with 92% confidence</b> calls it a <b>shirt with 94% confidence</b> after a change of at most 0.05 per pixel, invisible to a person. The trick (FGSM) pushes every pixel slightly in the direction that increases the loss.</p>
+{fig("media/ece364-adversarial.png", 1045, 373, "Original pullover image, the amplified adversarial change, and the adversarial image classified as a shirt", "Original, the change (amplified), and the fooled prediction.")}
+<p data-a="up">Random noise of the same size barely matters: accuracy only falls from about 88% to 85% at ε = 0.10. In the adversarial direction it falls to 18%, and to near zero at 0.20. Direction matters far more than size, which is exactly why I evaluate perception models on more than one clean test set.</p>
+{fig("media/ece364-fgsm.png", 978, 503, "Accuracy versus perturbation size for FGSM and random directions", "Accuracy under a tiny, targeted change vs. random noise of the same size.")}
 </section>
-<section id="vision" data-toc="Segmentation">
-<span class="sn">L16</span><h2>Read the mask, not the score</h2>
-<p data-a="up">Segmentation labels every pixel. Looking at where predicted masks differ from the target taught me more than the aggregate metric did. That habit carried straight into evaluating YOLOv8.</p>
-{fig("vision.png", 1132, 895, "Segmentation predictions for example scenes", "Predicted masks vs targets.")}
-</section>
-<section id="sequence" data-toc="Positional encoding">
-<span class="sn">L20</span><h2>Where am I in the sequence?</h2>
-<p data-a="up">Sinusoidal position features at different frequencies give attention layers a sense of order alongside token embeddings.</p>
-{fig("sequence.png", 687, 393, "Heatmap of sinusoidal position encodings", "Sinusoidal positional encodings.")}
+<section id="carry" data-toc="Where it carries">
+<span class="sn">04 · Takeaway</span><h2>Where this shows up in my work</h2>
+{beats([("Perception on the car", "Checking YOLOv8 by IoU and mAP, then looking at where boxes fail, comes straight from these labs."),
+        ("Swing classification", "The labeled swings recorded off the Strike Urbana FPGA are the dataset for the next model I want to build.")])}
 </section>
 """

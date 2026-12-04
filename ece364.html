@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Machine learning, from gradients to attention | Aryan</title>
-<meta name="description" content="Four experiments from Programming Methods for Machine Learning that I keep coming back to: optimizers, regression, segmentation and positional encoding.">
-<meta property="og:title" content="Machine learning, from gradients to attention | Aryan">
-<meta property="og:description" content="Four experiments from Programming Methods for Machine Learning that I keep coming back to: optimizers, regression, segmentation and positional encoding.">
-<meta property="og:image" content="https://aryan47230.github.io/vision.png">
+<title>Teaching machines to see | Aryan</title>
+<meta name="description" content="Image classification in PyTorch from the inside: why CNNs survive a shifted image when MLPs collapse, what a ResNet's first layer learns, and how a 5% pixel change fools a 92%-confident model.">
+<meta property="og:title" content="Teaching machines to see | Aryan">
+<meta property="og:description" content="Image classification in PyTorch from the inside: why CNNs survive a shifted image when MLPs collapse, what a ResNet's first layer learns, and how a 5% pixel change fools a 92%-confident model.">
+<meta property="og:image" content="https://aryan47230.github.io/media/ece364-filters-card.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#e84a27">
 <script>(function(){var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('aryan-theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})();</script>
@@ -31,30 +31,28 @@
 <path d="M1460 520H1250l-60-60H1040l-30 30H900"/><circle cx="900" cy="490" r="4"/>
 <path d="M1100 -20V60l40 40v120l-30 30v90"/><circle cx="1110" cy="340" r="4"/>
 <path d="M260 660V560l-40-40V380"/><circle cx="220" cy="380" r="4"/>
-</svg><div class="wrap"><div class="pagehero"><div><div class="crumbs rise"><a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>ECE 364 notebook</span></div><p class="kicker rise" style="--d:.05s">Coursework · ECE 364</p><h1 class="rise" style="--d:.1s">Machine learning, from gradients to attention</h1><p class="lede rise" style="--d:.18s">Four experiments from Programming Methods for Machine Learning that I keep coming back to: optimizers, regression, segmentation and positional encoding.</p><div class="rise" style="--d:.26s"><ul class="tags"><li>Python</li><li>PyTorch</li><li>Optimization</li><li>Segmentation</li><li>Transformers</li></ul><dl class="meta"><div><dt>Org</dt><dd>Programming Methods for ML</dd></div><div><dt>When</dt><dd>Fall 2026</dd></div><div><dt>Role</dt><dd>Student</dd></div><div><dt>Team</dt><dd>Individual</dd></div></dl></div></div><figure class="cover rise" style="--d:.2s"><img src="vision.png" width="1132" height="895" alt="Segmentation predictions on sample scenes" style="view-transition-name:p-ece364"></figure></div></div></section><div class="wrap"><div class="case"><aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span><a href="#why">Why it matters</a><a href="#optimization">Optimization</a><a href="#regression">Regression</a><a href="#vision">Segmentation</a><a href="#sequence">Positional encoding</a><span class="t" style="margin-top:18px">Relevant for</span><p class="fams"><a href="for-ai.html">AI / ML</a></p></nav></aside><article class="content story">
+</svg><div class="wrap"><div class="pagehero"><div><div class="crumbs rise"><a href="index.html">Home</a><span>/</span><a href="projects.html">Projects</a><span>/</span><span>ECE 364 vision</span></div><p class="kicker rise" style="--d:.05s">Coursework · ECE 364</p><h1 class="rise" style="--d:.1s">Teaching machines to see</h1><p class="lede rise" style="--d:.18s">Image classification in PyTorch from the inside: why CNNs survive a shifted image when MLPs collapse, what a ResNet's first layer learns, and how a 5% pixel change fools a 92%-confident model.</p><div class="rise" style="--d:.26s"><ul class="tags"><li>Python</li><li>PyTorch</li><li>Optimization</li><li>Segmentation</li><li>Transformers</li></ul><dl class="meta"><div><dt>Org</dt><dd>Programming Methods for ML</dd></div><div><dt>When</dt><dd>Fall 2026</dd></div><div><dt>Role</dt><dd>Student</dd></div><div><dt>Team</dt><dd>Individual</dd></div></dl></div></div><figure class="cover fill rise" style="--d:.2s"><img src="media/ece364-filters-card.png" width="660" height="300" alt="First-layer convolution filters of a pretrained ResNet-18" style="view-transition-name:p-ece364"></figure></div></div></section><div class="wrap"><div class="case"><aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span><a href="#why">Why it matters</a><a href="#shift">Why CNNs win</a><a href="#adversarial">Fooling the model</a><a href="#carry">Where it carries</a><span class="t" style="margin-top:18px">Relevant for</span><p class="fams"><a href="for-ai.html">AI / ML</a></p></nav></aside><article class="content story">
 <section id="why" data-toc="Why it matters">
 <span class="sn">01 · Context</span><h2>The math under the models</h2>
-<p class="lead" data-a="up">ECE 364 is where the models I'd been using in robotics stopped being black boxes. Four experiments I keep coming back to:</p>
+<p class="lead" data-a="up">ECE 364 is where the vision models I'd been using in robotics stopped being black boxes. The image-classification labs in PyTorch asked one question over and over: <em>what does the network actually learn, and when does it break?</em></p>
+<figure class="" data-a="up"><a class="fig" href="media/ece364-resnet-filters.png"><img src="media/ece364-resnet-filters.png" width="1306" height="350" alt="64 first-layer filters of a pretrained ResNet-18" loading="lazy" decoding="async"></a><figcaption>The 64 first-layer filters of a pretrained ResNet-18: edge detectors at every angle and colour blobs, learned, not designed.</figcaption></figure>
 </section>
-<section id="optimization" data-toc="Optimization">
-<span class="sn">L4</span><h2>Follow the gradient</h2>
-<p data-a="up">A non-convex loss has several basins. Where you start, and how big your steps are, decides which one you end up in.</p>
-<figure class="" data-a="up"><a class="fig" href="optimization.png"><img src="optimization.png" width="1470" height="448" alt="Gradient descent on a nonconvex objective" loading="lazy" decoding="async"></a><figcaption>Gradient descent paths on a non-convex objective.</figcaption></figure>
+<section id="shift" data-toc="Why CNNs win">
+<span class="sn">02 · Architecture</span><h2>Move the picture, break the MLP</h2>
+<p data-a="up">Train on clothing images at one position, then test them shifted. A multilayer perceptron starts near 87% and collapses toward chance (~15%) after a four-pixel shift, because every pixel has its own weight. A CNN flattened into a fully connected layer fails the same way. Add global average pooling and the CNN holds around 80% at every shift: convolution plus pooling makes it care <em>what</em> is in the image, not <em>where</em>.</p>
+<figure class="" data-a="up"><a class="fig" href="media/ece364-shift.png"><img src="media/ece364-shift.png" width="978" height="525" alt="Test accuracy versus diagonal shift for MLP and CNN variants" loading="lazy" decoding="async"></a><figcaption>Trained at one position, tested shifted: only the CNNs with global average pooling survive.</figcaption></figure>
+<figure class="" data-a="up"><a class="fig" href="media/ece364-augment.png"><img src="media/ece364-augment.png" width="1198" height="515" alt="Grid of augmented clothing images" loading="lazy" decoding="async"></a><figcaption>Augmentation is the other fix: show the model the variations you expect it to see.</figcaption></figure>
 </section>
-<section id="regression" data-toc="Regression">
-<span class="sn">L7</span><h2>Two ways to fit a line</h2>
-<p data-a="up">Iterative updates vs the closed-form least-squares solution. The closed form is a free correctness check for the iterative one.</p>
-<figure class="" data-a="up"><a class="fig" href="regression.png"><img src="regression.png" width="1489" height="590" alt="Iterative linear regression output" loading="lazy" decoding="async"></a><figcaption>Iterative fit checked against least squares.</figcaption></figure>
+<section id="adversarial" data-toc="Fooling the model">
+<span class="sn">03 · Robustness</span><h2>A 5% nudge in the wrong direction</h2>
+<p data-a="up">The most unsettling result: a model that calls an image a <b>pullover with 92% confidence</b> calls it a <b>shirt with 94% confidence</b> after a change of at most 0.05 per pixel, invisible to a person. The trick (FGSM) pushes every pixel slightly in the direction that increases the loss.</p>
+<figure class="" data-a="up"><a class="fig" href="media/ece364-adversarial.png"><img src="media/ece364-adversarial.png" width="1045" height="373" alt="Original pullover image, the amplified adversarial change, and the adversarial image classified as a shirt" loading="lazy" decoding="async"></a><figcaption>Original, the change (amplified), and the fooled prediction.</figcaption></figure>
+<p data-a="up">Random noise of the same size barely matters: accuracy only falls from about 88% to 85% at ε = 0.10. In the adversarial direction it falls to 18%, and to near zero at 0.20. Direction matters far more than size, which is exactly why I evaluate perception models on more than one clean test set.</p>
+<figure class="" data-a="up"><a class="fig" href="media/ece364-fgsm.png"><img src="media/ece364-fgsm.png" width="978" height="503" alt="Accuracy versus perturbation size for FGSM and random directions" loading="lazy" decoding="async"></a><figcaption>Accuracy under a tiny, targeted change vs. random noise of the same size.</figcaption></figure>
 </section>
-<section id="vision" data-toc="Segmentation">
-<span class="sn">L16</span><h2>Read the mask, not the score</h2>
-<p data-a="up">Segmentation labels every pixel. Looking at where predicted masks differ from the target taught me more than the aggregate metric did. That habit carried straight into evaluating YOLOv8.</p>
-<figure class="" data-a="up"><a class="fig" href="vision.png"><img src="vision.png" width="1132" height="895" alt="Segmentation predictions for example scenes" loading="lazy" decoding="async"></a><figcaption>Predicted masks vs targets.</figcaption></figure>
-</section>
-<section id="sequence" data-toc="Positional encoding">
-<span class="sn">L20</span><h2>Where am I in the sequence?</h2>
-<p data-a="up">Sinusoidal position features at different frequencies give attention layers a sense of order alongside token embeddings.</p>
-<figure class="" data-a="up"><a class="fig" href="sequence.png"><img src="sequence.png" width="687" height="393" alt="Heatmap of sinusoidal position encodings" loading="lazy" decoding="async"></a><figcaption>Sinusoidal positional encodings.</figcaption></figure>
+<section id="carry" data-toc="Where it carries">
+<span class="sn">04 · Takeaway</span><h2>Where this shows up in my work</h2>
+<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Perception on the car</b><p>Checking YOLOv8 by IoU and mAP, then looking at where boxes fail, comes straight from these labs.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Swing classification</b><p>The labeled swings recorded off the Strike Urbana FPGA are the dataset for the next model I want to build.</p></div></li></ol>
 </section>
 <nav class="pn" aria-label="More stories"><a class="prev" href="ece385.html" data-a="left"><span>← Previous</span><b>Learning digital design, gate by gate</b></a><a class="next" href="strike-urbana.html" data-a="right"><span>Next →</span><b>Strike Urbana</b></a></nav></article></div></div></main><footer class="foot"><div class="wrap row">
 <a class="mark" href="index.html"><i>A</i>Aryan · hardware meets AI</a>

@@ -218,11 +218,11 @@ def build_home():
     showcase = f"""<section class="showcase" id="showcase">
 <div class="sc-head" data-a="up"><span class="sec-num">01 · Showcase</span><h2>{sh['title']}</h2><p class="lead">{sh['hook']}</p></div>
 <div class="sc-grid">
-<a class="sc-media" href="{sh['slug']}.html" data-a="zoom"><img src="media/su-release.jpg" width="1054" height="596" alt="{sh['alt']}" style="view-transition-name:p-{sh['slug']}"><span class="play">{ICON['play']} Read the full story</span></a>
+<a class="sc-media" href="{sh['slug']}.html" data-a="zoom"><img src="media/su3-impact.jpg" width="1054" height="594" alt="{sh['alt']}" style="view-transition-name:p-{sh['slug']}"><span class="play">{ICON['play']} Read the full story</span></a>
 <div class="sc-side">
-<a class="sc-tile" href="{sh['slug']}.html#telemetry" data-a="right"><img src="media/su-panel.jpg" width="320" height="750" alt="Telemetry panel" loading="lazy"><div><b>204 Hz telemetry</b><span>Live arm and wrist angles, calibration and labeled swing capture for a classifier dataset.</span></div></a>
-<a class="sc-tile" href="{sh['slug']}.html#swing" data-a="right"><img src="media/su-strike.jpg" width="1054" height="596" alt="Pins scattered after a strike" loading="lazy"><div><b>5-phase swing FSM</b><span>Position, angle, ready, swing, roll, with five hook modes.</span></div></a>
-<a class="sc-tile" href="{sh['slug']}.html#architecture" data-a="right"><img src="strike-urbana-board.jpg" width="1284" height="1712" alt="Urbana FPGA board wired to the Nunchuk" loading="lazy"><div><b>Hardware / software split</b><span>Physics and HDMI in SystemVerilog, scoring in C over AXI4-Lite.</span></div></a>
+<a class="sc-tile" href="{sh['slug']}.html#physics" data-a="right"><img src="media/su3-scatter.jpg" width="1054" height="594" alt="Pins scattering after impact" loading="lazy"><div><b>True-scale physics</b><span>60 ft lane, 240 Hz, pin-to-pin collisions; bit-exact with a Python model.</span></div></a>
+<a class="sc-tile" href="{sh['slug']}.html#renderer" data-a="right"><img src="media/su3-aim.jpg" width="1054" height="594" alt="Pseudo-3D lane with aim line" loading="lazy"><div><b>3D with no frame buffer</b><span>Every pixel computed as the beam scans: one divider per row.</span></div></a>
+<a class="sc-tile" href="{sh['slug']}.html#swing" data-a="right"><img src="media/su3-swing.jpg" width="1054" height="594" alt="Mid-swing with the live spin bar" loading="lazy"><div><b>Swing like Wii Bowling</b><span>Speed from peak acceleration, spin from a wrist twist, no gyro.</span></div></a>
 </div></div>
 <div class="sc-foot" data-a="up">{tags(sh['tags'])}<a class="btn solid" href="{sh['slug']}.html">Read the Strike Urbana story {ICON['arrow']}</a></div>
 </section>"""
