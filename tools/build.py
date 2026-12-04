@@ -42,6 +42,11 @@ TRACES = """<svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMid
 </svg>"""
 
 NAV = [("index.html", "Home"), ("projects.html", "Projects"), ("experience.html", "Experience"), ("about.html", "About"), ("resume.html", "Resume")]
+PDF_NAMES = {"hw": "Hardware", "embedded": "Embedded", "ai": "AI-ML", "robotics": "Robotics", "swe": "Software"}
+
+
+def resume_pdf(role):
+    return f"resumes/Aryan-Aryan-{PDF_NAMES[role]}-Resume.pdf"
 
 
 def head(title, desc, image="aryan.jpg", extra=""):
@@ -269,7 +274,7 @@ def build_lens(r):
     ordered = [C.story(x) for x in R["order"]]
     lead, rest = ordered[0], ordered[1:]
     hero = page_hero(f"For {R['label']} roles", R["headline"], R["pitch"], crumb=crumbs((None, f"For {R['short']}")),
-                     extra=f'<div class="btns rise" style="--d:.28s;margin-top:1.4rem"><a class="btn solid" href="resume-{r}.html">{ICON["doc"]}Resume for this role</a><a class="btn" href="mailto:{C.EMAIL}">{ICON["mail"]}Email me</a></div>')
+                     extra=f'<div class="btns rise" style="--d:.28s;margin-top:1.4rem"><a class="btn solid" href="{resume_pdf(r)}" target="_blank" rel="noopener">{ICON["doc"]}Resume PDF for this role</a><a class="btn" href="mailto:{C.EMAIL}">{ICON["mail"]}Email me</a></div>')
     s1 = sec("01", "lead", "Start here", f"The single best example of my {R['short'].lower()} work.", card(lead, cls="card feature", anim="zoom"))
     s2 = sec("02", "more", "Also relevant", "Ordered by how closely they match this role.", '<div class="cards">' + "".join(card(s) for s in rest) + "</div>")
     s3 = sec("03", "skills", "Toolkit", R["covers"], f'<div class="panel" data-a="up">{tags(R["skills"], "tags big")}</div>')
@@ -314,7 +319,7 @@ def build_resume(r):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
 <link rel="stylesheet" href="style.css?v={V}"></head>
 <body class="resume-body">
-<div class="r-bar"><a href="index.html">← Portfolio</a><nav aria-label="Resume role">{switch}</nav><button type="button" onclick="window.print()">Download PDF</button></div>
+<div class="r-bar"><a href="index.html">← Portfolio</a><nav aria-label="Resume role">{switch}</nav><a class="pdf-link" href="{resume_pdf(r)}" target="_blank" rel="noopener">Open PDF</a></div>
 <main class="resume" id="main">
 <header><h1>{C.FULL_NAME}</h1><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a> | <a href="{C.LINKEDIN}">linkedin.com/in/aryan-aryan-172203233</a> | <a href="{C.GITHUB}">github.com/aryan47230</a> | <a href="{C.SITE}for-{r}.html">aryan47230.github.io</a></p></header>
 <h2>Education</h2>
@@ -328,8 +333,8 @@ def build_resume(r):
 
 
 def build_resume_index():
-    cards = "".join(f'<a class="rcard" href="resume-{r}.html" data-a="up"><b>{C.ROLES[r]["label"]}</b><span>{C.ROLES[r]["covers"]}</span><em>Open resume →</em></a>' for r in C.ROLE_ORDER)
-    hero = page_hero("Resume", "One resume per role", "Every resume here is generated from the same stories, choosing and ordering bullets for the role. Pick yours, then use Download PDF.", crumb=crumbs((None, "Resume")))
+    cards = "".join(f'<article class="rcard" data-a="up"><b>{C.ROLES[r]["label"]}</b><span>{C.ROLES[r]["covers"]}</span><div class="resume-actions"><a href="{resume_pdf(r)}" target="_blank" rel="noopener">Open PDF</a><a href="resume-{r}.html">Web version</a></div></article>' for r in C.ROLE_ORDER)
+    hero = page_hero("Resume", "One resume per role", "Choose a role to open its one-page PDF or read the web version. Each uses the same verified project and experience stories.", crumb=crumbs((None, "Resume")))
     html = head("Resume | Aryan", "Role-specific resumes generated from Aryan's portfolio.") + header("resume.html") + \
         f'<main id="main">{hero}<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="rgrid">{cards}</div></section></div></main>' + footer()
     write("resume.html", html)
