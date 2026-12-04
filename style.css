@@ -898,3 +898,6 @@ figure.hero-video img { width: 100%; height: auto; border-radius: 10px; display:
   .resume { padding: 18px; font-size: 9.5pt; }
   .r-row { flex-wrap: wrap; }
 }
+
+/* small factual footnote inside a story */
+.story p.note { font-size: .88rem; color: var(--ink-2); border-left: 2px solid var(--rule); padding-left: 12px; margin-top: 1.4rem; }

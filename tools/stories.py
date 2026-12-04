@@ -122,6 +122,7 @@ S["strike-urbana"] = f"""
         ("Regression tests", "Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score."),
         ("Telemetry on a switch", "Flip SW0 and the board streams Nunchuk data over UART into a capture tool that labels each swing. We used it to tune thresholds, and it doubles as a dataset for a future swing classifier."),
         ("Timing closed", "Revision 8 meets timing with +1.25 ns of worst-case slack at 86% LUT utilization.")])}
+<p class="note" data-a="up">Some modules and tools were AI-assisted and are cited in the code, per course policy.</p>
 </section>
 
 <section id="bench" data-toc="On the bench">
