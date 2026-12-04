@@ -587,6 +587,51 @@ table.data tr.best > * { color: var(--signal); font-weight: 600; }
 @keyframes vt-in { from { opacity: 0; transform: translateY(20px); } }
 html.theme-swap::view-transition-old(root), html.theme-swap::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
+
+/* ============================ Role views ============================
+   A recruiter who arrives from a role resume (for-*.html) gets that role for the session:
+   pitch, story order, filter and resume link switch to it. Nothing is removed; "All" and the
+   header pill bring everything back. Pure CSS over pre-rendered variants, so no flash. */
+.rv[data-r]:not([data-r=""]) { display: none; }
+html[data-role] .rv[data-r=""] { display: none; }
+html[data-role="hw"] .rv[data-r="hw"] { display: revert; }
+html[data-role="embedded"] .rv[data-r="embedded"] { display: revert; }
+html[data-role="ai"] .rv[data-r="ai"] { display: revert; }
+html[data-role="robotics"] .rv[data-r="robotics"] { display: revert; }
+html[data-role="swe"] .rv[data-r="swe"] { display: revert; }
+
+html[data-role] #featured, html[data-role] .lensbar { display: none; }
+html:not([data-role]) #grid-more > .card.is-feat { display: none; }
+html[data-role="hw"] .cards.scoped > .card { order: var(--o-hw, 50); }
+html[data-role="hw"] .cards.scoped:not(.ready) > .card:not([data-cat~="hw"]) { display: none; }
+html[data-role="embedded"] .cards.scoped > .card { order: var(--o-embedded, 50); }
+html[data-role="embedded"] .cards.scoped:not(.ready) > .card:not([data-cat~="embedded"]) { display: none; }
+html[data-role="ai"] .cards.scoped > .card { order: var(--o-ai, 50); }
+html[data-role="ai"] .cards.scoped:not(.ready) > .card:not([data-cat~="ai"]) { display: none; }
+html[data-role="robotics"] .cards.scoped > .card { order: var(--o-robotics, 50); }
+html[data-role="robotics"] .cards.scoped:not(.ready) > .card:not([data-cat~="robotics"]) { display: none; }
+html[data-role="swe"] .cards.scoped > .card { order: var(--o-swe, 50); }
+html[data-role="swe"] .cards.scoped:not(.ready) > .card:not([data-cat~="swe"]) { display: none; }
+
+.rolepill { display: none; align-items: center; gap: 8px; padding: 5px 6px 5px 12px; border-radius: 999px; font-size: .8rem; line-height: 1; border: 1px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .14); }
+html[data-role] .rolepill { display: inline-flex; }
+.rolepill .lbl { opacity: .8; }
+.rolepill b { font-weight: 650; }
+.rolepill a { color: inherit; text-decoration: none; padding: 5px 9px; border-radius: 999px; background: rgb(255 255 255 / .16); font-weight: 500; }
+.rolepill a:hover { background: rgb(255 255 255 / .28); text-decoration: none; }
+.top.solid .rolepill, .top.open .rolepill { border-color: var(--rule); background: var(--sheet); }
+.top.solid .rolepill a, .top.open .rolepill a { background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 720px) { .rolepill .lbl { display: none; } .rolepill a { font-size: 0; padding: 5px 8px; } .rolepill a::after { content: "\2715"; font-size: .8rem; } }
+
+.lensbar.slim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 20px; border-radius: 12px; }
+.lensbar.slim p { margin: 0; color: var(--ink-2); font-size: .95rem; }
+.lensbar.slim p b { color: var(--ink); }
+.rolelinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.rolelinks a { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 500; transition: border-color .2s, color .2s, transform .3s var(--ease); }
+.rolelinks a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); text-decoration: none; }
+.rolelinks a[aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.allwork { margin: 14px 0 0; font-size: .92rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js [data-a], .js .rise { opacity: 1; transform: none; filter: none; }

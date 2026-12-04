@@ -62,7 +62,7 @@ def head(title, desc, image="aryan.jpg", extra=""):
 <meta property="og:image" content="{C.SITE}{image}">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#e84a27">
-<script>(function(){{var d=document.documentElement;d.classList.add('js');var t=null;try{{t=localStorage.getItem('aryan-theme')}}catch(e){{}}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}})();</script>
+<script>(function(){{var d=document.documentElement;d.classList.add('js');var t=null;try{{t=localStorage.getItem('aryan-theme')}}catch(e){{}}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var R=['hw','embedded','ai','robotics','swe'],k='aryan-role',r=null;try{{var q=new URLSearchParams(location.search).get('for'),m=location.pathname.match(/for-([a-z]+)\\.html$/);if(q==='all')sessionStorage.removeItem(k);else{{r=(m&&m[1])||q||sessionStorage.getItem(k);if(R.indexOf(r)<0)r=null;if(r)sessionStorage.setItem(k,r)}}}}catch(e){{}}if(r)d.dataset.role=r}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
@@ -71,14 +71,25 @@ def head(title, desc, image="aryan.jpg", extra=""):
 </head>"""
 
 
+def rv(default, per_role, tag="span"):
+    """Role variants: the default shows with no role chosen; each role's text replaces it in that role's view (CSS only)."""
+    out = f'<{tag} class="rv" data-r="">{default}</{tag}>' if default is not None else ""
+    return out + "".join(f'<{tag} class="rv" data-r="{r}">{per_role[r]}</{tag}>' for r in C.ROLE_ORDER if r in per_role)
+
+
+def role_pill():
+    names = rv(None, {r: C.ROLES[r]["short"] for r in C.ROLE_ORDER}, "b")
+    return f'<div class="rolepill"><span class="lbl">Viewing as</span>{names}<a href="?for=all" aria-label="Show work for all roles">All roles ✕</a></div>'
+
+
 def header(current):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV)
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}{" data-resume-link" if h == "resume.html" else ""}>{t}</a>' for h, t in NAV)
     return f"""<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="mark" href="index.html" aria-label="Aryan, home"><i>A</i>aryan</a>
 <nav class="nav" aria-label="Main">{links}</nav>
-<div class="tools">
+<div class="tools">{role_pill()}
 <button class="iconbtn theme" type="button" aria-label="Toggle dark mode" aria-pressed="false">{ICON['moon']}{ICON['sun']}</button>
 <button class="iconbtn menu" type="button" aria-label="Menu" aria-expanded="false">{ICON['menu']}</button>
 </div></div><div class="progress"></div></header>"""
@@ -113,9 +124,13 @@ def thumb(s, cls="thumb"):
     return f'<div class="{cls}"{vt}>{gthumb(s["flow"])}</div>'
 
 
+def role_order_style(slug):
+    return ";".join(f"--o-{r}:{C.ROLES[r]['order'].index(slug) if slug in C.ROLES[r]['order'] else 50}" for r in C.ROLE_ORDER)
+
+
 def card(s, cls="card", anim="up"):
     m = f'<p class="metric">{s["metric"]}</p>' if s.get("metric") else ""
-    return f"""<a class="{cls}" href="{s['slug']}.html" data-cat="{' '.join(s['cat'])}" data-a="{anim}">
+    return f"""<a class="{cls}" href="{s['slug']}.html" data-cat="{' '.join(s['cat'])}" data-a="{anim}" style="{role_order_style(s['slug'])}">
 {thumb(s)}
 <div class="body"><span class="eyebrow">{s['kicker']}</span><h3>{s['title']}</h3><p>{s['hook']}</p>{m}{tags(s['tags'][:4])}</div></a>"""
 
@@ -154,6 +169,15 @@ def role_chips(active=None, cls="rolechips"):
     return out + "</nav>"
 
 
+def role_links(active=None):
+    """Small inline role switcher: present everywhere, never the loudest thing on the page."""
+    out = '<nav class="rolelinks" aria-label="View by role">'
+    for r in C.ROLE_ORDER:
+        a = ' aria-current="page"' if r == active else ""
+        out += f'<a href="for-{r}.html"{a} title="{C.ROLES[r]["covers"]}">{C.ROLES[r]["short"]}</a>'
+    return out + "</nav>"
+
+
 TIMELINE_LOGOS = {
     "beaconmedaes.html": "beaconmedaes-logo.png",
     "f1tenth.html": "sigrobotics-logo.webp",
@@ -189,8 +213,8 @@ def education():
 def contact_block(num="06"):
     return f"""<section class="sec" id="contact" style="grid-template-columns:1fr"><div class="contact" data-a="zoom">
 <p class="kicker">{num} · Contact</p><h2>Let's build something real.</h2>
-<p>I'm looking for 2027 internships in hardware, embedded and AI engineering. Email is fastest; every resume on this site is generated for the role you're hiring for.</p>
-<div class="links"><a class="linkrow" href="mailto:{C.EMAIL}"><span>Email</span><b>{C.EMAIL} →</b></a><a class="linkrow" href="resume.html"><span>Resume</span><b>Pick a role →</b></a><a class="linkrow" href="{C.LINKEDIN}"><span>{ICON['li']}LinkedIn</span><b>Connect →</b></a><a class="linkrow" href="{C.GITHUB}"><span>{ICON['gh']}GitHub</span><b>@aryan47230 →</b></a></div>
+<p>{rv("I'm looking for 2027 internships in hardware, embedded and AI engineering.", {r: f"I'm looking for 2027 {C.ROLES[r]['label']} internships." for r in C.ROLE_ORDER})} Email is fastest; every resume on this site is generated for the role you're hiring for.</p>
+<div class="links"><a class="linkrow" href="mailto:{C.EMAIL}"><span>Email</span><b>{C.EMAIL} →</b></a><a class="linkrow" href="resume.html" data-resume-link><span>Resume</span><b>{rv("Pick a role →", {r: f"{C.ROLES[r]['short']} PDF →" for r in C.ROLE_ORDER})}</b></a><a class="linkrow" href="{C.LINKEDIN}"><span>{ICON['li']}LinkedIn</span><b>Connect →</b></a><a class="linkrow" href="{C.GITHUB}"><span>{ICON['gh']}GitHub</span><b>@aryan47230 →</b></a></div>
 </div></section>"""
 
 
@@ -201,10 +225,10 @@ def build_home():
 <div>
 <p class="im rise">Hello, I'm</p>
 <h1 class="rise" style="--d:.08s">Aryan<span style="color:#ffd7c4">.</span></h1>
-<p class="typed-line rise" style="--d:.16s">I build <span data-typed='{C.TYPED}'>FPGA &amp; digital design</span><span class="caret" aria-hidden="true"></span></p>
-<p class="lede rise" style="--d:.24s">{C.HOME_LEDE}</p>
-<p class="seeking rise" style="--d:.32s">{C.SEEKING}</p>
-<div class="btns rise" style="--d:.4s"><a class="btn solid" href="#showcase">See the showcase {ICON['arrow']}</a><a class="btn" href="resume.html">{ICON['doc']}Resume</a><a class="btn" href="mailto:{C.EMAIL}">{ICON['mail']}Email</a></div>
+<p class="typed-line rise" style="--d:.16s">{rv(C.HOME_LINE, {r: C.ROLES[r]['headline'] for r in C.ROLE_ORDER})}</p>
+<p class="lede rise" style="--d:.24s">{rv(C.HOME_LEDE, {r: C.ROLES[r]['pitch'] for r in C.ROLE_ORDER})}</p>
+<p class="seeking rise" style="--d:.32s">{rv(C.SEEKING, {r: f"Open to 2027 {C.ROLES[r]['label']} internships" for r in C.ROLE_ORDER})}</p>
+<div class="btns rise" style="--d:.4s"><a class="btn solid" href="#showcase">See the showcase {ICON['arrow']}</a><a class="btn" href="resume.html" data-resume-link>{ICON['doc']}{rv("Resume", {r: f"{C.ROLES[r]['short']} resume" for r in C.ROLE_ORDER})}</a><a class="btn" href="mailto:{C.EMAIL}">{ICON['mail']}Email</a></div>
 </div>
 <figure class="portrait rise" style="--d:.15s">
 <div class="media unwrap"><img src="aryan.jpg" width="800" height="800" alt="Portrait of Aryan" fetchpriority="high"></div>
@@ -212,8 +236,7 @@ def build_home():
 <span class="chip-float f1">SystemVerilog</span><span class="chip-float f2">STM32</span><span class="chip-float f3">ROS 2 · YOLOv8</span>
 <figcaption><span>Champaign, Illinois</span><span>UIUC · ECE</span></figcaption>
 </figure></div>""")
-    lenses = f"""<section class="lensbar" data-a="up"><div><p class="kicker">Hiring for a specific role?</p><h2>See my work through your lens</h2>
-<p>Each view reorders the stories and generates a one-page resume for that role.</p></div>{role_chips()}</section>"""
+    lenses = f"""<section class="lensbar slim" data-a="up"><p><b>Hiring for a specific role?</b> Pick it and the site puts that work and that resume first.</p>{role_links()}</section>"""
 
     showcase = f"""<section class="showcase" id="showcase">
 <div class="sc-head" data-a="up"><span class="sec-num">01 · Showcase</span><h2>{sh['title']}</h2><p class="lead">{sh['hook']}</p></div>
@@ -230,11 +253,15 @@ def build_home():
     feats = "".join(card(C.story(s), cls="card big", anim="up") for s in C.FEATURED)
     featured = sec("02", "featured", "Featured", "Two more stories I'd point a hiring manager to first: one deep in firmware, one deep in AI.", f'<div class="cards">{feats}</div>')
 
-    rest = [s for s in C.STORIES if s["slug"] not in [C.SHOWCASE] + C.FEATURED]
+    # Default view: featured pair + the rest. Role view: featured hides and this grid holds every
+    # non-showcase story in that role's order, filtered to the role (one click on "All" shows the rest).
+    rest = [s for s in C.STORIES if s["slug"] != C.SHOWCASE]
     cats = [("all", "All")] + [(r, C.ROLES[r]["short"]) for r in C.ROLE_ORDER]
     btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in cats)
-    more = sec("03", "stories", "More stories", "Filter by the kind of role you're hiring for.",
-               f'<div class="filters" data-for="grid-more" role="group" aria-label="Filter stories">{btns}</div><div class="cards three" id="grid-more">' + "".join(card(s) for s in rest) + "</div>")
+    more_cards = "".join(card(s).replace('class="card"', 'class="card is-feat"', 1) if s["slug"] in C.FEATURED else card(s) for s in rest)
+    more = sec("03", "stories", rv("More stories", {r: f"My {C.ROLES[r]['short']} work" for r in C.ROLE_ORDER}),
+               rv("Filter by the kind of role you're hiring for.", {r: "Most relevant first. Press All to see everything else." for r in C.ROLE_ORDER}),
+               f'<div class="filters" data-for="grid-more" role="group" aria-label="Filter stories">{btns}</div><div class="cards three scoped" id="grid-more">' + more_cards + "</div>")
     exp = sec("04", "experience", "Experience", "Most recent first. Every entry links to its story.", zigzag(C.EXPERIENCE))
     edu = sec("05", "education", "Education", "", education())
     html = head("Aryan | Hardware meets AI", C.META_DESC) + header("index.html") + \
@@ -244,7 +271,10 @@ def build_home():
 
 # ----------------------------------------------------------------- stories
 def build_story(i, s):
-    meta = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in (("Org", s["org"]), ("When", s["when"]), ("Role", s["role"]), ("Team", s["team"])))
+    rows = [("Org", s["org"]), ("When", s["when"]), ("Role", s["role"]), ("Team", s["team"])]
+    if s.get("code"):
+        rows.append(("Code", s["code"]))
+    meta = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
     if s.get("img"):
         w, h = s["size"]
         side = f'<figure class="cover{" fill" if s.get("fill") else ""} rise" style="--d:.2s"><img src="{s["img"]}" width="{w}" height="{h}" alt="{s["alt"]}" style="view-transition-name:p-{s["slug"]}"></figure>'
@@ -257,11 +287,14 @@ def build_story(i, s):
     secs = re.findall(r'<section id="([^"]+)" data-toc="([^"]+)"', body)
     toc = ('<aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span>' + "".join(f'<a href="#{a}">{b}</a>' for a, b in secs) +
            f'<span class="t" style="margin-top:18px">Relevant for</span><p class="fams">{fams}</p></nav></aside>')
-    order = C.STORIES
-    prev_s = order[i - 1] if i > 0 else order[-1]
-    next_s = order[(i + 1) % len(order)]
-    pn = (f'<nav class="pn" aria-label="More stories"><a class="prev" href="{prev_s["slug"]}.html" data-a="left"><span>← Previous</span><b>{prev_s["title"]}</b></a>'
-          f'<a class="next" href="{next_s["slug"]}.html" data-a="right"><span>Next →</span><b>{next_s["title"]}</b></a></nav>')
+    def pn_for(order):
+        k = order.index(s["slug"])
+        p, n = C.story(order[k - 1]), C.story(order[(k + 1) % len(order)])
+        return (f'<nav class="pn" aria-label="More stories"><a class="prev" href="{p["slug"]}.html" data-a="left"><span>← Previous</span><b>{p["title"]}</b></a>'
+                f'<a class="next" href="{n["slug"]}.html" data-a="right"><span>Next →</span><b>{n["title"]}</b></a></nav>')
+    default_order = [x["slug"] for x in C.STORIES]
+    # in a role view, Previous/Next walk that role's stories; stories outside it fall back to the default order
+    pn = rv(pn_for(default_order), {r: pn_for(C.ROLES[r]["order"] if s["slug"] in C.ROLES[r]["order"] else default_order) for r in C.ROLE_ORDER}, "div")
     img = s.get("img") or "aryan.jpg"
     html = head(f'{s["title"]} | Aryan', s["hook"], img) + header("projects.html") + \
         f'<main id="main">{hero}<div class="wrap"><div class="case">{toc}<article class="content story">{body}{pn}</article></div></div></main>' + footer()
@@ -278,7 +311,7 @@ def build_lens(r):
     s1 = sec("01", "lead", "Start here", f"The single best example of my {R['short'].lower()} work.", card(lead, cls="card feature", anim="zoom"))
     s2 = sec("02", "more", "Also relevant", "Ordered by how closely they match this role.", '<div class="cards">' + "".join(card(s) for s in rest) + "</div>")
     s3 = sec("03", "skills", "Toolkit", R["covers"], f'<div class="panel" data-a="up">{tags(R["skills"], "tags big")}</div>')
-    s4 = sec("04", "other", "Other lenses", "Same work, different emphasis.", role_chips(r))
+    s4 = sec("04", "other", "Other roles", "Same work, different emphasis. Or see everything.", role_links(r) + '<p class="allwork"><a href="index.html?for=all">See all work, unfiltered →</a></p>')
     html = head(f"Aryan | {R['label']}", R["pitch"]) + header("projects.html") + \
         f'<main id="main">{hero}<div class="wrap">{s1}{s2}{s3}{s4}{contact_block("05")}</div></main>' + footer()
     write(f"for-{r}.html", html)
@@ -346,7 +379,7 @@ def build_projects():
     btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in cats)
     cards = "".join(card(s) for s in C.STORIES)
     hero = page_hero("Projects", "Every story", "Experiences, projects and coursework, each written as the story of a problem. Filter by the kind of role you're hiring for.", crumb=crumbs((None, "Projects")))
-    body = f'<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="sec-body"><div class="filters" data-for="grid" role="group" aria-label="Filter">{btns}</div><div class="cards three" id="grid">{cards}</div></div></section></div>'
+    body = f'<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="sec-body"><div class="filters" data-for="grid" role="group" aria-label="Filter">{btns}</div><div class="cards three scoped" id="grid">{cards}</div></div></section></div>'
     write("projects.html", head("Projects | Aryan", "All of Aryan's project stories.") + header("projects.html") + f'<main id="main">{hero}{body}</main>' + footer())
 
 
@@ -366,7 +399,7 @@ def build_about():
 <p>That boundary is why my work looks broad. On Illini EV Concept I started in autonomy, training YOLOv8 perception in ROS 2, then moved to embedded to put a Codec2 voice radio on STM32 and LoRa. At SIGRobotics I race F1TENTH cars. In ECE 385 I built Strike Urbana, a motion-controlled bowling game on an FPGA whose telemetry doubled as an ML dataset. This summer I validated medical alarm firmware at BeaconMedaes.</p>
 <p>Alongside the engineering, I co-led CS 124 Honors: 200+ students, 20+ project managers, and the Next.js platform that runs the course. Leading people taught me the same thing as debugging hardware: make the structure obvious and the problems get easy to see.</p></div>"""
     s1 = sec("01", "story", "Story", "The thread through it all.", story)
-    s2 = sec("02", "lenses", "By role", "Pick the lens that matches the job.", role_chips())
+    s2 = sec("02", "lenses", "By role", "Pick the role you're hiring for; the site puts that work and that resume first.", role_links())
     s3 = sec("03", "education", "Education", "", education())
     write("about.html", head("About | Aryan", C.META_DESC) + header("about.html") + f'<main id="main">{hero}<div class="wrap">{s1}{s2}{s3}{contact_block("04")}</div></main>' + footer())
 

@@ -102,22 +102,11 @@
     });
   });
 
-  /* ---------- Typed role line ---------- */
-  var typed = $('[data-typed]');
-  if (typed) {
-    var words = JSON.parse(typed.dataset.typed);
-    if (!reduce) {
-      var w = 0, i = words[0].length, del = true;
-      var tick = function () {
-        var word = words[w];
-        typed.textContent = word.slice(0, i);
-        if (!del && i === word.length) { del = true; return setTimeout(tick, 2000); }
-        if (del && i === 0) { del = false; w = (w + 1) % words.length; return setTimeout(tick, 300); }
-        i += del ? -1 : 1;
-        setTimeout(tick, del ? 30 : 65);
-      };
-      setTimeout(tick, 2600);
-    }
+  /* ---------- Role view (set in <head> from for-*.html / ?for=) ---------- */
+  var role = root.dataset.role;
+  var PDF = { hw: 'Hardware', embedded: 'Embedded', ai: 'AI-ML', robotics: 'Robotics', swe: 'Software' };
+  if (role && PDF[role]) {
+    $$('[data-resume-link]').forEach(function (el) { el.href = 'resumes/Aryan-Aryan-' + PDF[role] + '-Resume.pdf'; el.target = '_blank'; el.rel = 'noopener'; });
   }
 
   /* ---------- Skills matrix, bars, timeline line ---------- */
@@ -154,7 +143,10 @@
       });
     }
     btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
-    apply(bar.dataset.preset || 'all', true);
+    var preset = bar.dataset.preset || 'all';
+    if (role && grid.classList.contains('scoped') && btns.some(function (x) { return x.dataset.f === role; })) preset = role;
+    apply(preset, true);
+    grid.classList.add('ready');
   });
 
   /* ---------- Case-study table of contents ---------- */

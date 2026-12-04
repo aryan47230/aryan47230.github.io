@@ -15,14 +15,8 @@ SITE = "https://aryan47230.github.io/"
 META_DESC = ("Aryan is an Electrical Engineering student at UIUC who builds where hardware meets AI: "
              "FPGA systems, STM32 firmware, autonomy stacks and the software platforms around them.")
 
-TYPED = json.dumps([
-    "FPGA & digital design",
-    "embedded firmware on STM32",
-    "autonomy & perception",
-    "hardware validation",
-    "ML engineering",
-])
-
+# static hero line (the old typed rotator cycled five roles and read as "generalist")
+HOME_LINE = "I design digital hardware, and the firmware and autonomy that run on it."
 HOME_LEDE = ("I build where hardware meets AI: SystemVerilog on FPGAs, firmware on STM32s, perception and "
              "planning in ROS 2, and the software platforms that hold teams together. Electrical Engineering at UIUC.")
 SEEKING = "Open to 2027 internships in hardware, embedded and AI engineering"
@@ -30,23 +24,23 @@ SEEKING = "Open to 2027 internships in hardware, embedded and AI engineering"
 # --------------------------------------------------------------- role families
 ROLES = {
     "hw": {"label": "Hardware & FPGA", "short": "Hardware",
-           "covers": "FPGA, RTL / ASIC design, design verification, post-silicon validation",
+           "covers": "FPGA, RTL design, design verification, hardware validation",
            "headline": "I design digital hardware and prove it works on the bench.",
            "pitch": "From a breadboarded TTL processor to a two-person FPGA game with an I²C controller front end, AXI4-Lite register map and HDMI renderer, then a summer validating STM32 alarm boards for a medical gas company.",
            "order": ["strike-urbana", "ece385", "beaconmedaes", "lora-radio", "f1tenth", "inventory"],
-           "skills": ["SystemVerilog", "Vivado", "AXI4-Lite", "MicroBlaze", "I²C / SPI / UART / CAN", "HDMI timing", "Simulation & waveform debug", "Timing reports", "Python test automation", "Modbus RTU", "HIL testing"]},
+           "skills": ["SystemVerilog", "Vivado", "AXI4-Lite", "MicroBlaze", "I²C / UART", "HDMI timing", "Simulation & waveform debug", "Timing reports", "Python test automation", "Modbus RTU", "HIL testing"]},
     "embedded": {"label": "Embedded & Firmware", "short": "Embedded",
                  "covers": "Embedded software, firmware, hardware-in-the-loop test",
                  "headline": "I write firmware that has to work on the car, not just on my desk.",
                  "pitch": "A Codec2 voice radio on STM32 and LoRa for the race team, Modbus validation of production alarm boards, an FPGA game with a soft processor, and Arduino edge sensing for a supply-chain research project.",
                  "order": ["lora-radio", "beaconmedaes", "strike-urbana", "inventory", "hackillinois", "f1tenth"],
-                 "skills": ["Embedded C", "STM32 F4 / G4 / WL", "STM32 HAL", "CMake cross-compiling", "LoRa (SX126x)", "Codec2", "I²C / SPI / UART / CAN", "Modbus RTU", "Python test frameworks", "Arduino", "Raspberry Pi"]},
+                 "skills": ["Embedded C", "STM32 F4 / G4 / WL", "STM32 HAL", "CMake cross-compiling", "LoRa (SX126x)", "Codec2", "I²C / UART", "Modbus RTU", "Python test frameworks", "Arduino", "Raspberry Pi"]},
     "ai": {"label": "AI / ML Engineering", "short": "AI / ML",
-           "covers": "ML engineer, computer vision, AI engineer, MLOps",
+           "covers": "ML engineer, computer vision, AI engineer",
            "headline": "I train models and wire them into real systems.",
            "pitch": "YOLOv8 perception in ROS 2 for an autonomous vehicle, a labeled motion dataset captured straight off an FPGA, analytics over 3,204 John Deere inventory records, and ECE 364 machine learning coursework.",
            "order": ["autonomy-stack", "strike-urbana", "inventory", "ece364", "f1tenth", "cs124h"],
-           "skills": ["PyTorch", "YOLOv8", "OpenCV", "Python", "ROS 2", "Dataset capture & labeling", "Model evaluation (IoU, mAP)", "pandas", "Docker", "LLM systems workshops"]},
+           "skills": ["PyTorch", "YOLOv8", "OpenCV", "Python", "ROS 2", "Dataset capture & labeling", "Model evaluation (IoU, mAP)", "pandas", "LLM systems workshops"]},
     "robotics": {"label": "Robotics", "short": "Robotics",
                  "covers": "Robotics, autonomy, computer vision",
                  "headline": "I build robots that see, plan and stop in time.",
@@ -58,7 +52,7 @@ ROLES = {
             "headline": "I ship platforms that hundreds of students use every week.",
             "pitch": "Co-led a 200+ student course and its Next.js platform, built a Supabase QR check-in system, led an Android app team, and raised a production CI pipeline from 67% to 90% green builds.",
             "order": ["cs124h", "beaconmedaes", "inventory", "autonomy-stack", "strike-urbana"],
-            "skills": ["Next.js", "React", "Supabase (PostgreSQL)", "Google OAuth / RBAC", "Python", "Java / Android", "Playwright", "Gherkin BDD", "Azure DevOps CI/CD", "Git workflows", "Docker"]},
+            "skills": ["Next.js", "React", "Supabase (PostgreSQL)", "Google OAuth / RBAC", "Python", "Java / Android", "Playwright", "Gherkin BDD", "Azure DevOps CI/CD", "Git workflows"]},
 }
 ROLE_ORDER = ["hw", "embedded", "ai", "robotics", "swe"]
 
@@ -69,24 +63,27 @@ STATS = [
     ("Students served", "200", "+", "in the CS 124 Honors course I co-led", "cs124h.html"),
 ]
 
+# flip to True once github.com/aryan47230/Strike-Urbana is public
+STRIKE_URBANA_PUBLIC = False
+
 # --------------------------------------------------------------- stories
 # cat: family ids the story belongs to. feature: home placement.
 STORIES = [
-    {"slug": "strike-urbana", "title": "Strike Urbana", "short": "Strike Urbana",
+    {"slug": "strike-urbana", "code": ('<a href="https://github.com/aryan47230/Strike-Urbana">github.com/aryan47230/Strike-Urbana</a>' if STRIKE_URBANA_PUBLIC else None), "title": "Strike Urbana", "short": "Strike Urbana",
      "kicker": "ECE 385 final project · Showcase",
      "hook": "Wii-style bowling built entirely in FPGA hardware: swing a Nunchuk, and a true-scale physics engine, a pseudo-3D renderer with no frame buffer, and a CPU opponent that plans its throws with physics dry runs take it from there.",
      "org": "ECE 385 · Digital Systems Lab", "when": "Fall 2026", "team": "2 people", "role": "Architecture, RTL, verification, tools",
      "img": "media/su3-impact.jpg", "size": (1054, 594), "alt": "Strike Urbana pin camera: the ball reaching the pin deck",
      "cat": ["hw", "embedded", "ai"], "tags": ["SystemVerilog", "Vivado", "Fixed-point physics", "Pseudo-3D rendering", "I²C", "Python golden model", "MicroBlaze"],
      "metric": "8 hardware revisions · 240 Hz physics · 86% of the FPGA"},
-    {"slug": "lora-radio", "title": "Driver radio over LoRa", "short": "LoRa voice radio",
+    {"slug": "lora-radio", "code": "Private team repository (team NDA)", "title": "Driver radio over LoRa", "short": "LoRa voice radio",
      "kicker": "Illini EV Concept · Embedded",
      "hook": "Getting a driver's voice from a racecar to the pit wall on a radio link built for sensor pings: MEMS microphone, PDM-to-PCM, Codec2 under 5 kbps, and LoRa on STM32.",
      "org": "Illini EV Concept", "when": "Jan 2026 – present", "team": "Embedded subteam", "role": "Embedded Software Engineer",
      "img": "media/ev-breadboard.jpg", "size": (1100, 1467), "fill": True, "alt": "Bench with a multimeter, breadboard and three STM32 Nucleo boards wired together",
-     "cat": ["embedded", "hw", "robotics"], "tags": ["STM32F446RE", "STM32WL55", "Codec2", "LoRa", "CMake", "HAL", "CAN"],
+     "cat": ["embedded", "hw", "robotics"], "tags": ["STM32F446RE", "STM32WL55", "Codec2", "LoRa", "CMake", "HAL"],
      "metric": "< 5 kbps voice · 245-byte LoRa payloads"},
-    {"slug": "autonomy-stack", "title": "Autonomous driving stack", "short": "YOLOv8 autonomy stack",
+    {"slug": "autonomy-stack", "code": "Private team repository (team NDA)", "title": "Autonomous driving stack", "short": "YOLOv8 autonomy stack",
      "kicker": "Illini EV Concept · Autonomous",
      "hook": "Teaching a car to see and plan: YOLOv8 over camera and LiDAR in ROS 2, models trained from scratch in PyTorch, and A* paths checked for collisions in Gazebo.",
      "org": "Illini EV Concept", "when": "Jan – Dec 2025", "team": "Autonomous subteam", "role": "Autonomous Team Member",
@@ -94,7 +91,7 @@ STORIES = [
      "cat": ["ai", "robotics"], "tags": ["ROS 2", "YOLOv8", "PyTorch", "OpenCV", "LiDAR", "A*", "Gazebo"],
      "flow": ["Camera + LiDAR", "YOLOv8 node", "Obstacle map", "A* planner", "Gazebo check"],
      "metric": "mAP ≈ 0.70 · IoU > 0.65"},
-    {"slug": "f1tenth", "title": "F1TENTH autonomous racing", "short": "F1TENTH racing",
+    {"slug": "f1tenth", "code": "Private team repository (team NDA)", "title": "F1TENTH autonomous racing", "short": "F1TENTH racing",
      "kicker": "SIGRobotics @ UIUC",
      "hook": "1/10-scale autonomous racing: from the intro labs (wall following, Follow-the-Gap, time-to-collision braking) to mapping, localization and racelines in the AutoDRIVE simulator and on a real track.",
      "org": "SIGRobotics @ UIUC", "when": "Jan 2026 – present", "team": "F1TENTH team", "role": "Robotics Engineer",
@@ -259,23 +256,23 @@ RESUME = {
     "skills": {
         "hw": [("Hardware", "SystemVerilog, Verilog, Vivado, MicroBlaze, AXI4-Lite, HDMI/VGA timing, BRAM, timing analysis"),
                ("Validation", "Python, Modbus RTU, HIL testing, test procedures, defect triage"),
-               ("Embedded", "Embedded C, STM32 (F4/G4/WL), Arduino, I²C, SPI, UART, CAN"),
-               ("Tools", "Git, Azure DevOps, Docker, ROS 2")],
+               ("Embedded", "Embedded C, STM32 (F4/G4/WL), Arduino, I²C, UART"),
+               ("Tools", "Git, Azure DevOps, ROS 2")],
         "embedded": [("Embedded", "Embedded C, STM32 (F4/G4/WL), STM32 HAL, CMake, Nucleo, Arduino, Raspberry Pi, ESP32"),
-                     ("Interfaces", "I²C, SPI, UART, CAN, LoRa (SX126x), Modbus RTU, PDM audio"),
+                     ("Interfaces", "I²C, UART, LoRa (SX126x), Modbus RTU, PDM audio"),
                      ("Validation", "Python test frameworks, HIL testing, test procedures, defect triage"),
                      ("Also", "SystemVerilog, Vivado, ROS 2, Git, Azure DevOps")],
         "ai": [("ML / CV", "PyTorch, YOLOv8, OpenCV, model evaluation (IoU, mAP), dataset capture and labeling"),
                ("Data", "Python, pandas, SQL, Node-RED"),
-               ("Systems", "ROS 2, Docker, Git, Azure DevOps CI/CD, Next.js"),
+               ("Systems", "ROS 2, Git, Azure DevOps CI/CD, Next.js"),
                ("Hardware", "STM32, FPGA (SystemVerilog), sensors and telemetry")],
         "robotics": [("Robotics", "ROS 2, Gazebo, RViz, AutoDRIVE, PID control, Follow-the-Gap, iTTC, A*, pure pursuit, MCL"),
                      ("Perception", "YOLOv8, PyTorch, OpenCV, LiDAR, ESP32-CAM"),
-                     ("Embedded", "Embedded C, STM32, Arduino, Raspberry Pi, I²C, SPI, UART, CAN"),
-                     ("Tools", "Python, Docker, Git")],
+                     ("Embedded", "Embedded C, STM32, Arduino, Raspberry Pi, I²C, UART"),
+                     ("Tools", "Python, Git")],
         "swe": [("Web", "Next.js, React, JavaScript, Supabase (PostgreSQL), Google OAuth, RBAC"),
                 ("Languages", "Python, Java, C, SQL, JavaScript"),
                 ("Quality", "Playwright, Gherkin BDD, Allure, Qase, Azure DevOps CI/CD"),
-                ("Also", "Docker, Git, ROS 2, PyTorch")],
+                ("Also", "Git, ROS 2, PyTorch")],
     },
 }
