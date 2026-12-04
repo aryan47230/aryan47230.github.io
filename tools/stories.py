@@ -50,7 +50,7 @@ S["strike-urbana"] = f"""
 
 <section id="demo" data-toc="Watch it">
 <span class="sn">02 · Demo</span><h2>Watch a frame</h2>
-<figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="596" poster="media/su-release.jpg" aria-label="Strike Urbana gameplay capture"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Gameplay straight off the board's HDMI output: move, aim, hold Z, swing, release.</figcaption></figure>
+<figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="594" poster="media/su-demo-poster.jpg" aria-label="Strike Urbana gameplay capture"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Gameplay straight off the board's HDMI output: move, aim, hold Z, swing, release.</figcaption></figure>
 {gallery([fig("media/su-release.jpg", 1054, 596, "Mid-swing with RELEASE Z NOW prompt and power meter", "The swing: the power meter fills while you hold Z; letting go releases the ball."),
           fig("media/su-strike.jpg", 1054, 596, "Pins scattered after a throw, scoreboard updated", "After the roll: pin deck, frame and both players' scores update.")])}
 </section>
