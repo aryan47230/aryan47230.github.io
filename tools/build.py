@@ -334,7 +334,7 @@ def build_resume(r):
 
 def build_resume_index():
     cards = "".join(f'<article class="rcard" data-a="up"><b>{C.ROLES[r]["label"]}</b><span>{C.ROLES[r]["covers"]}</span><div class="resume-actions"><a href="{resume_pdf(r)}" target="_blank" rel="noopener">Open PDF</a><a href="resume-{r}.html">Web version</a></div></article>' for r in C.ROLE_ORDER)
-    hero = page_hero("Resume", "One resume per role", "Choose a role to open its one-page PDF or read the web version. Each uses the same verified project and experience stories.", crumb=crumbs((None, "Resume")))
+    hero = page_hero("Resume", "One resume per role", "Choose a role to open its one-page PDF or read the web version. Each uses the same project and experience stories.", crumb=crumbs((None, "Resume")))
     html = head("Resume | Aryan", "Role-specific resumes generated from Aryan's portfolio.") + header("resume.html") + \
         f'<main id="main">{hero}<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="rgrid">{cards}</div></section></div></main>' + footer()
     write("resume.html", html)
