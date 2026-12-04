@@ -149,12 +149,23 @@ def role_chips(active=None, cls="rolechips"):
     return out + "</nav>"
 
 
+TIMELINE_LOGOS = {
+    "beaconmedaes.html": "beaconmedaes-logo.png",
+    "f1tenth.html": "sigrobotics-logo.webp",
+}
+
+
 def zigzag(items):
     out = '<ol class="zz">'
     for i, e in enumerate(items):
         side = "left" if i % 2 == 0 else "right"
         b = "".join(f"<li>{x}</li>" for x in e["bullets"])
-        out += f'<li data-a="{side}"><span class="when">{e["when"]}</span><div class="box"><h3>{e["role"]}</h3><p class="org">{e["org"]}</p><ul>{b}</ul><a class="more" href="{e["link"]}">Read the story →</a></div></li>'
+        filename = TIMELINE_LOGOS.get(e["link"])
+        logo = (
+            f'<span class="timeline-logo"><img src="media/{filename}" alt="" loading="lazy" decoding="async"></span>'
+            if filename else ""
+        )
+        out += f'<li data-a="{side}"><span class="when">{e["when"]}</span><div class="box"><div class="timeline-heading">{logo}<div><h3>{e["role"]}</h3><p class="org">{e["org"]}</p></div></div><ul>{b}</ul><a class="more" href="{e["link"]}">Read the story →</a></div></li>'
     return out + "</ol>"
 
 
@@ -169,7 +180,7 @@ def contact_block(num="06"):
     return f"""<section class="sec" id="contact" style="grid-template-columns:1fr"><div class="contact" data-a="zoom">
 <p class="kicker">{num} · Contact</p><h2>Let's build something real.</h2>
 <p>I'm looking for 2027 internships in hardware, embedded and AI engineering. Email is fastest; every resume on this site is generated for the role you're hiring for.</p>
-<div class="links"><a class="linkrow" href="mailto:{C.EMAIL}"><span>Email</span><b>{C.EMAIL} →</b></a><a class="linkrow" href="resume.html"><span>Resume</span><b>Pick a role →</b></a><a class="linkrow" href="{C.LINKEDIN}"><span>LinkedIn</span><b>Connect →</b></a><a class="linkrow" href="{C.GITHUB}"><span>GitHub</span><b>@aryan47230 →</b></a></div>
+<div class="links"><a class="linkrow" href="mailto:{C.EMAIL}"><span>Email</span><b>{C.EMAIL} →</b></a><a class="linkrow" href="resume.html"><span>Resume</span><b>Pick a role →</b></a><a class="linkrow" href="{C.LINKEDIN}"><span>{ICON['li']}LinkedIn</span><b>Connect →</b></a><a class="linkrow" href="{C.GITHUB}"><span>{ICON['gh']}GitHub</span><b>@aryan47230 →</b></a></div>
 </div></section>"""
 
 
@@ -191,9 +202,6 @@ def build_home():
 <span class="chip-float f1">SystemVerilog</span><span class="chip-float f2">STM32</span><span class="chip-float f3">ROS 2 · YOLOv8</span>
 <figcaption><span>Champaign, Illinois</span><span>UIUC · ECE</span></figcaption>
 </figure></div>""")
-    stats = '<div class="wrap"><div class="stats" data-a="up">' + "".join(
-        f'<a class="stat" href="{s[4]}"><span class="k">{s[0]}</span><b><span data-count="{s[1]}">{s[1]}</span><small>{s[2]}</small></b><span>{s[3]}</span></a>' for s in C.STATS) + "</div></div>"
-
     lenses = f"""<section class="lensbar" data-a="up"><div><p class="kicker">Hiring for a specific role?</p><h2>See my work through your lens</h2>
 <p>Each view reorders the stories and generates a one-page resume for that role.</p></div>{role_chips()}</section>"""
 
@@ -220,7 +228,7 @@ def build_home():
     exp = sec("04", "experience", "Experience", "Most recent first. Every entry links to its story.", zigzag(C.EXPERIENCE))
     edu = sec("05", "education", "Education", "", education())
     html = head("Aryan | Hardware meets AI", C.META_DESC) + header("index.html") + \
-        f'<main id="main">{hero}{stats}<div class="wrap">{lenses}{showcase}{featured}{more}{exp}{edu}{contact_block()}</div></main>' + footer()
+        f'<main id="main">{hero}<div class="wrap">{lenses}{showcase}{featured}{more}{exp}{edu}{contact_block()}</div></main>' + footer()
     write("index.html", html)
 
 
