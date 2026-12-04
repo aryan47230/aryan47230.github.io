@@ -796,6 +796,8 @@ figure.hero-video img { width: 100%; height: auto; border-radius: 10px; display:
 .rcard b { font: 700 1.2rem var(--f-display); font-stretch: 108%; }
 .rcard span { color: var(--ink-2); font-size: .9rem; }
 .rcard em { font: 600 .8rem var(--f-mono); color: var(--accent); font-style: normal; margin-top: 6px; }
+.resume-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+.resume-actions a { font: 600 .8rem var(--f-mono); color: var(--accent); text-decoration: underline; }
 
 /* Printable resume */
 .resume-body { background: #e9e6df; color: #111; }
@@ -806,6 +808,7 @@ figure.hero-video img { width: 100%; height: auto; border-radius: 10px; display:
 .r-bar nav a { padding: 6px 10px; border-radius: 999px; opacity: .8; }
 .r-bar nav a[aria-current] { background: #e84a27; opacity: 1; }
 .r-bar button { font: 600 .85rem var(--f-body); padding: 8px 14px; border-radius: 8px; border: 0; background: #fff; color: #17140e; cursor: pointer; }
+.r-bar .pdf-link { font: 600 .85rem var(--f-body); padding: 8px 14px; border-radius: 8px; background: #fff; color: #17140e; }
 .resume { width: min(8.5in, calc(100% - 24px)); margin: 24px auto 48px; background: #fff; padding: .5in .55in; box-shadow: 0 20px 50px -20px rgb(0 0 0 / .35); font: 400 10.2pt/1.32 "IBM Plex Sans", Arial, sans-serif; color: #111; }
 .resume h1 { font: 700 22pt "IBM Plex Sans", Arial, sans-serif; text-align: center; letter-spacing: 0; color: #111; margin: 0; }
 .resume header p { text-align: center; margin: 4px 0 6px; font-size: 9.4pt; }
