@@ -12,8 +12,14 @@
     "name": "Aryan Aryan",
     "email": "aryan15@illinois.edu",
     "links": [
-      {"url": "https://www.linkedin.com/in/aryan-aryan-172203233/", "label": "linkedin.com/in/aryan"},
-      {"url": "https://github.com/aryan47230", "label": "github.com/aryan"}
+      {
+        "url": "https://www.linkedin.com/in/aryan-aryan-172203233/",
+        "label": "linkedin.com/in/aryan"
+      },
+      {
+        "url": "https://github.com/aryan47230",
+        "label": "github.com/aryan"
+      }
     ]
   },
   "education": {
@@ -22,167 +28,1077 @@
     "degree": "B.S. Electrical Engineering Science, Minor in Computer Science",
     "when": "Aug. 2024 – May 2028",
     "coursework": [
-      {"name": "Digital Systems Laboratory", "roles": {"hw": 10, "embedded": 8, "ai": 5, "robotics": 6, "swe": 4}, "aliases": ["fpga", "digital design", "systemverilog", "rtl", "computer architecture"]},
-      {"name": "Programming Methods for ML", "roles": {"hw": 4, "embedded": 4, "ai": 10, "robotics": 8, "swe": 7}, "aliases": ["machine learning", "pytorch", "deep learning"]},
-      {"name": "Data Structures & Algorithms", "roles": {"hw": 5, "embedded": 6, "ai": 8, "robotics": 7, "swe": 10}, "aliases": ["algorithms", "data structures", "c++"]},
-      {"name": "Computer Systems Programming", "roles": {"hw": 7, "embedded": 9, "ai": 5, "robotics": 6, "swe": 8}, "aliases": ["c programming", "embedded c", "assembly", "operating systems"]},
-      {"name": "Computing and Electronics", "roles": {"hw": 8, "embedded": 8, "ai": 3, "robotics": 6, "swe": 3}, "aliases": ["circuits", "electronics"]},
-      {"name": "Analog Signal Processing", "roles": {"hw": 8, "embedded": 8, "ai": 5, "robotics": 6, "swe": 3}, "aliases": ["signal processing", "dsp", "signals"]}
+      {
+        "name": "Digital Systems Laboratory",
+        "roles": {
+          "hw": 10,
+          "embedded": 8,
+          "ai": 5,
+          "robotics": 6,
+          "swe": 4
+        },
+        "aliases": [
+          "fpga",
+          "digital design",
+          "systemverilog",
+          "rtl",
+          "computer architecture"
+        ]
+      },
+      {
+        "name": "Programming Methods for ML",
+        "roles": {
+          "hw": 4,
+          "embedded": 4,
+          "ai": 10,
+          "robotics": 8,
+          "swe": 7
+        },
+        "aliases": [
+          "machine learning",
+          "pytorch",
+          "deep learning"
+        ]
+      },
+      {
+        "name": "Data Structures & Algorithms",
+        "roles": {
+          "hw": 5,
+          "embedded": 6,
+          "ai": 8,
+          "robotics": 7,
+          "swe": 10
+        },
+        "aliases": [
+          "algorithms",
+          "data structures",
+          "c++"
+        ]
+      },
+      {
+        "name": "Computer Systems Programming",
+        "roles": {
+          "hw": 7,
+          "embedded": 9,
+          "ai": 5,
+          "robotics": 6,
+          "swe": 8
+        },
+        "aliases": [
+          "c programming",
+          "embedded c",
+          "assembly",
+          "operating systems"
+        ]
+      },
+      {
+        "name": "Computing and Electronics",
+        "roles": {
+          "hw": 8,
+          "embedded": 8,
+          "ai": 3,
+          "robotics": 6,
+          "swe": 3
+        },
+        "aliases": [
+          "circuits",
+          "electronics"
+        ]
+      },
+      {
+        "name": "Analog Signal Processing",
+        "roles": {
+          "hw": 8,
+          "embedded": 8,
+          "ai": 5,
+          "robotics": 6,
+          "swe": 3
+        },
+        "aliases": [
+          "signal processing",
+          "dsp",
+          "signals"
+        ]
+      },
+      {
+        "name": "Intro. to Computer Science",
+        "roles": {
+          "hw": 2,
+          "embedded": 3,
+          "ai": 5,
+          "robotics": 3,
+          "swe": 8
+        },
+        "aliases": [
+          "java",
+          "object-oriented",
+          "cs 124"
+        ]
+      }
     ]
   },
   "roles": {
-    "hw": {"label": "Hardware & FPGA", "short": "Hardware", "covers": "FPGA, RTL design, design verification, hardware validation", "pdf": "Hardware"},
-    "embedded": {"label": "Embedded & Firmware", "short": "Embedded", "covers": "Embedded software, firmware, hardware-in-the-loop test", "pdf": "Embedded"},
-    "ai": {"label": "AI / ML Engineering", "short": "AI / ML", "covers": "ML engineer, computer vision, AI engineer", "pdf": "AI-ML"},
-    "robotics": {"label": "Robotics", "short": "Robotics", "covers": "Robotics, autonomy, computer vision", "pdf": "Robotics"},
-    "swe": {"label": "Software & Platforms", "short": "Software", "covers": "Software engineering, full-stack, forward-deployed, AI infrastructure", "pdf": "Software"}
+    "hw": {
+      "label": "Hardware & FPGA",
+      "short": "Hardware",
+      "covers": "FPGA, RTL design, design verification, hardware validation",
+      "pdf": "Hardware"
+    },
+    "embedded": {
+      "label": "Embedded & Firmware",
+      "short": "Embedded",
+      "covers": "Embedded software, firmware, hardware-in-the-loop test",
+      "pdf": "Embedded"
+    },
+    "ai": {
+      "label": "AI / ML Engineering",
+      "short": "AI / ML",
+      "covers": "ML engineer, computer vision, AI engineer",
+      "pdf": "AI-ML"
+    },
+    "robotics": {
+      "label": "Robotics",
+      "short": "Robotics",
+      "covers": "Robotics, autonomy, computer vision",
+      "pdf": "Robotics"
+    },
+    "swe": {
+      "label": "Software & Platforms",
+      "short": "Software",
+      "covers": "Software engineering, full-stack, forward-deployed, AI infrastructure",
+      "pdf": "Software"
+    }
   },
-  "role_order": ["hw", "embedded", "ai", "robotics", "swe"],
-
+  "role_order": [
+    "hw",
+    "embedded",
+    "ai",
+    "robotics",
+    "swe"
+  ],
   "experience": [
     {
-      "org": "BeaconMedaes (Atlas Copco Group): Medical Gas Solutions", "where": "Rock Hill, SC",
+      "org": "BeaconMedaes (Atlas Copco Group): Medical Gas Solutions",
+      "where": "Rock Hill, SC",
       "positions": [
-        {"id": "bm", "title": "Software Quality Intern", "when": "June 2026 – Aug 2026",
-         "lines": [
-           {"id": "bm-modbus", "roles": {"hw": 10, "embedded": 10, "ai": 5, "robotics": 6, "swe": 6}, "variants": [
-             {"text": "Developed <b>30+ Python-based Modbus validation scripts</b> for STM32-based alarm PCBs, increasing <b>embedded test coverage</b> for critical I/O, sensor, relay, and secure-register flows", "prefer": ["embedded", "swe", "ai", "robotics"]},
-             {"text": "Validated <b>STM32 microcontroller alarm PCBs</b> with <b>30+ Python Modbus scripts</b>, expanding <b>embedded test coverage</b> for critical I/O, sensor, relay, and secure-register flows", "prefer": ["hw"]}]},
-           {"id": "bm-logging", "roles": {"hw": 7, "embedded": 8, "ai": 4, "robotics": 4, "swe": 7}, "variants": [
-             {"text": "Built <b>timestamped test logging workflows</b> generating traceable run artifacts per test cycle, enabling <b>25% faster defect triage</b> and root-cause investigation across hardware validation cycles", "prefer": ["embedded", "hw"]},
-             {"text": "Built <b>timestamped test logging workflows</b> generating traceable run artifacts per test cycle, enabling <b>25% faster defect triage</b> and root-cause investigation", "prefer": ["swe", "ai", "robotics"]}]},
-           {"id": "bm-procedures", "roles": {"hw": 9, "embedded": 8, "ai": 2, "robotics": 4, "swe": 4}, "variants": [
-             {"text": "Authored <b>20+ structured hardware test procedures</b> and reporting templates, improving repeatability and reducing execution overhead by approx. <b>30%</b> during board qualification", "prefer": ["embedded"]},
-             {"text": "Authored <b>20+ hardware test procedures</b> for <b>PCB/microcontroller qualification</b>, improving repeatability and reducing execution overhead by approx. <b>30%</b>", "prefer": ["hw"]}]},
-           {"id": "bm-ci", "roles": {"hw": 5, "embedded": 6, "ai": 6, "robotics": 4, "swe": 10}, "variants": [
-             {"text": "Automated regression tests using <b>Python, Playwright, and Gherkin BDD</b> framework; boosted <b>Azure DevOps CI/CD</b> pipeline from <b>67%</b> to <b>90%</b> successful builds and reducing runtime by <b>20.1%</b>"}]}
-         ]}
+        {
+          "id": "bm",
+          "title": "Software Quality Intern",
+          "when": "June 2026 – Aug 2026",
+          "lines": [
+            {
+              "id": "bm-modbus",
+              "roles": {
+                "hw": 10,
+                "embedded": 10,
+                "ai": 5,
+                "robotics": 6,
+                "swe": 6
+              },
+              "variants": [
+                {
+                  "text": "Developed <b>30+ Python-based Modbus validation scripts</b> for STM32-based alarm PCBs, increasing <b>embedded test coverage</b> for critical I/O, sensor, relay, and secure-register flows",
+                  "prefer": [
+                    "embedded",
+                    "swe",
+                    "ai",
+                    "robotics"
+                  ]
+                },
+                {
+                  "text": "Validated <b>STM32 microcontroller alarm PCBs</b> with <b>30+ Python Modbus scripts</b>, expanding <b>embedded test coverage</b> for critical I/O, sensor, relay, and secure-register flows",
+                  "prefer": [
+                    "hw"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bm-logging",
+              "roles": {
+                "hw": 7,
+                "embedded": 8,
+                "ai": 4,
+                "robotics": 4,
+                "swe": 7
+              },
+              "variants": [
+                {
+                  "text": "Built <b>timestamped test logging workflows</b> generating traceable run artifacts per test cycle, enabling <b>25% faster defect triage</b> and root-cause investigation across hardware validation cycles",
+                  "prefer": [
+                    "embedded",
+                    "hw"
+                  ]
+                },
+                {
+                  "text": "Built <b>timestamped test logging workflows</b> generating traceable run artifacts per test cycle, enabling <b>25% faster defect triage</b> and root-cause investigation",
+                  "prefer": [
+                    "swe",
+                    "ai",
+                    "robotics"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bm-procedures",
+              "roles": {
+                "hw": 9,
+                "embedded": 8,
+                "ai": 2,
+                "robotics": 4,
+                "swe": 4
+              },
+              "variants": [
+                {
+                  "text": "Authored <b>20+ structured hardware test procedures</b> and reporting templates, improving repeatability and reducing execution overhead by approx. <b>30%</b> during board qualification",
+                  "prefer": [
+                    "embedded"
+                  ]
+                },
+                {
+                  "text": "Authored <b>20+ hardware test procedures</b> for <b>PCB/microcontroller qualification</b>, improving repeatability and reducing execution overhead by approx. <b>30%</b>",
+                  "prefer": [
+                    "hw"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "bm-ci",
+              "roles": {
+                "hw": 5,
+                "embedded": 6,
+                "ai": 6,
+                "robotics": 4,
+                "swe": 10
+              },
+              "variants": [
+                {
+                  "text": "Automated regression tests using <b>Python, Playwright, and Gherkin BDD</b> framework; boosted <b>Azure DevOps CI/CD</b> pipeline from <b>67%</b> to <b>90%</b> successful builds and reducing runtime by <b>20.1%</b>"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
-      "org": "Illini EV Concept: Embedded Software Systems", "where": "Champaign, IL",
+      "org": "Illini EV Concept: Embedded Software Systems",
+      "where": "Champaign, IL",
       "positions": [
-        {"id": "ev-emb", "title": "Embedded Software Engineer", "when": "Jan. 2026 – Present",
-         "lines": [
-           {"id": "ev-codec2", "roles": {"hw": 8, "embedded": 10, "ai": 4, "robotics": 6, "swe": 4}, "variants": [
-             {"text": "Cross-compiled and integrated <b>Codec2 speech codec</b> into STM32F446RE firmware using <b>CMake</b>, compressing MEMS microphone audio to <b>under 5 kbps</b> payloads for real-time LoRa-based driver-team radio communication", "prefer": ["embedded", "robotics", "ai", "swe"]},
-             {"text": "Cross-compiled <b>Codec2 speech codec</b> into STM32F446RE <b>microcontroller</b> firmware using <b>CMake</b>, compressing MEMS microphone audio to <b>under 5 kbps</b> for real-time LoRa driver-team radio communication", "prefer": ["hw"]}]},
-           {"id": "ev-pdm", "roles": {"hw": 8, "embedded": 9, "ai": 3, "robotics": 4, "swe": 2}, "variants": [
-             {"text": "Developed <b>PDM-to-PCM audio pipeline</b> on STM32F446RE using HAL libraries and <b>MP34DT06J MEMS microphone</b>, validating end-to-end audio capture, Codec2 encode/decode, and speaker playback", "prefer": ["embedded"]},
-             {"text": "Developed <b>PDM-to-PCM audio pipeline</b> on STM32F446RE with HAL libraries and <b>MP34DT06J MEMS microphone</b>, validating end-to-end audio capture, Codec2 encode/decode, and playback on custom hardware", "prefer": ["hw"]}]},
-           {"id": "ev-lora", "roles": {"hw": 7, "embedded": 9, "ai": 2, "robotics": 6, "swe": 2}, "variants": [
-             {"text": "Built and validated <b>LoRa transceiver firmware</b> on STM32WLJ55 via ping-pong payload testing, optimizing spread factors for range vs. throughput tradeoffs across 245-byte voice payloads", "prefer": ["embedded", "robotics"]},
-             {"text": "Built and validated <b>LoRa transceiver firmware</b> on STM32WLJ55 <b>microcontroller</b> via ping-pong payload testing, optimizing spread factors for range vs. throughput tradeoffs", "prefer": ["hw"]}]}
-         ]},
-        {"id": "ev-auto", "title": "Autonomous Team Member", "when": "Jan. 2025 – Dec. 2025",
-         "lines": [
-           {"id": "ev-yolo", "roles": {"hw": 2, "embedded": 3, "ai": 10, "robotics": 10, "swe": 4}, "variants": [
-             {"text": "Built <b>YOLOv8 perception pipeline</b> in ROS 2 over camera and LiDAR streams; trained and evaluated models in <b>PyTorch/OpenCV</b>, achieving <b>IoU greater than 0.65</b> and <b>mAP approx. 0.70</b>"}]},
-           {"id": "ev-astar", "roles": {"hw": 2, "embedded": 3, "ai": 7, "robotics": 9, "swe": 5}, "variants": [
-             {"text": "Developed <b>Python-based validation scripts</b> to verify A*-based path planning across simulated environments, documenting trajectory correctness and collision-free results"}]}
-         ]}
+        {
+          "id": "ev-emb",
+          "title": "Embedded Software Engineer",
+          "when": "Jan. 2026 – Present",
+          "lines": [
+            {
+              "id": "ev-codec2",
+              "roles": {
+                "hw": 8,
+                "embedded": 10,
+                "ai": 4,
+                "robotics": 6,
+                "swe": 4
+              },
+              "variants": [
+                {
+                  "text": "Cross-compiled and integrated <b>Codec2 speech codec</b> into STM32F446RE firmware using <b>CMake</b>, compressing MEMS microphone audio to <b>under 5 kbps</b> payloads for real-time LoRa-based driver-team radio communication",
+                  "prefer": [
+                    "embedded",
+                    "robotics",
+                    "ai",
+                    "swe"
+                  ]
+                },
+                {
+                  "text": "Cross-compiled <b>Codec2 speech codec</b> into STM32F446RE <b>microcontroller</b> firmware using <b>CMake</b>, compressing MEMS microphone audio to <b>under 5 kbps</b> for real-time LoRa driver-team radio communication",
+                  "prefer": [
+                    "hw"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ev-pdm",
+              "roles": {
+                "hw": 8,
+                "embedded": 9,
+                "ai": 3,
+                "robotics": 4,
+                "swe": 2
+              },
+              "variants": [
+                {
+                  "text": "Developed <b>PDM-to-PCM audio pipeline</b> on STM32F446RE using HAL libraries and <b>MP34DT06J MEMS microphone</b>, validating end-to-end audio capture, Codec2 encode/decode, and speaker playback",
+                  "prefer": [
+                    "embedded"
+                  ]
+                },
+                {
+                  "text": "Developed <b>PDM-to-PCM audio pipeline</b> on STM32F446RE with HAL libraries and <b>MP34DT06J MEMS microphone</b>, validating end-to-end audio capture, Codec2 encode/decode, and playback on custom hardware",
+                  "prefer": [
+                    "hw"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "ev-lora",
+              "roles": {
+                "hw": 7,
+                "embedded": 9,
+                "ai": 2,
+                "robotics": 6,
+                "swe": 2
+              },
+              "variants": [
+                {
+                  "text": "Built and validated <b>LoRa transceiver firmware</b> on STM32WLJ55 via ping-pong payload testing, optimizing spread factors for range vs. throughput tradeoffs across 245-byte voice payloads",
+                  "prefer": [
+                    "embedded",
+                    "robotics"
+                  ]
+                },
+                {
+                  "text": "Built and validated <b>LoRa transceiver firmware</b> on STM32WLJ55 <b>microcontroller</b> via ping-pong payload testing, optimizing spread factors for range vs. throughput tradeoffs",
+                  "prefer": [
+                    "hw"
+                  ]
+                },
+                {
+                  "text": "Developed and validated <b>LoRa radio transceiver firmware</b> on STM32WLJ55, testing packet framing, error handling, and <b>CAN bus integration</b> across distributed vehicle subsystems"
+                }
+              ]
+            },
+            {
+              "id": "ev-nucleo",
+              "roles": {
+                "hw": 7,
+                "embedded": 9,
+                "ai": 2,
+                "robotics": 6,
+                "swe": 3
+              },
+              "variants": [
+                {
+                  "text": "Designed and implemented <b>Embedded C firmware</b> for <b>STM32 Nucleo F411/G4</b> microcontroller-based systems, systematically debugging <b>SPI, I2C, and UART</b> communication interfaces and documenting fault sources"
+                }
+              ]
+            },
+            {
+              "id": "ev-hmi",
+              "roles": {
+                "hw": 6,
+                "embedded": 8,
+                "ai": 2,
+                "robotics": 4,
+                "swe": 4
+              },
+              "variants": [
+                {
+                  "text": "Performed system testing and validation of <b>TouchGFX HMI dashboard</b> software across multi-channel sensor inputs; designed supporting <b>PCB schematics in KiCAD</b> to verify hardware-software integration"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ev-auto",
+          "title": "Autonomous Team Member",
+          "when": "Jan. 2025 – Dec. 2025",
+          "lines": [
+            {
+              "id": "ev-yolo",
+              "roles": {
+                "hw": 2,
+                "embedded": 3,
+                "ai": 10,
+                "robotics": 10,
+                "swe": 4
+              },
+              "variants": [
+                {
+                  "text": "Built <b>YOLOv8 perception pipeline</b> in ROS 2 over camera and LiDAR streams; trained and evaluated models in <b>PyTorch/OpenCV</b>, achieving <b>IoU greater than 0.65</b> and <b>mAP approx. 0.70</b>"
+                }
+              ],
+              "excludes": [
+                "ev-autotest"
+              ]
+            },
+            {
+              "id": "ev-astar",
+              "roles": {
+                "hw": 2,
+                "embedded": 3,
+                "ai": 7,
+                "robotics": 9,
+                "swe": 5
+              },
+              "variants": [
+                {
+                  "text": "Developed <b>Python-based validation scripts</b> to verify A*-based path planning across simulated environments, documenting trajectory correctness and collision-free results"
+                }
+              ],
+              "excludes": [
+                "ev-autotest"
+              ]
+            },
+            {
+              "id": "ev-autotest",
+              "excludes": [
+                "ev-yolo",
+                "ev-astar"
+              ],
+              "roles": {
+                "hw": 3,
+                "embedded": 4,
+                "ai": 7,
+                "robotics": 8,
+                "swe": 5
+              },
+              "variants": [
+                {
+                  "text": "Executed <b>functional testing of a YOLOv8 perception pipeline</b> in ROS 2 over camera/LiDAR streams (IoU > 0.65, mAP ≈ 0.70) and verified <b>A*-based path planning</b> across simulated environments in RViz, documenting trajectory correctness and collision-free validation results"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
-      "org": "SIGRobotics @ UIUC: F1TENTH Autonomous Racing", "where": "Champaign, IL",
+      "org": "SIGRobotics @ UIUC: F1TENTH Autonomous Racing",
+      "where": "Champaign, IL",
       "positions": [
-        {"id": "f1t", "title": "Robotics Engineer", "when": "Jan. 2026 – Present",
-         "lines": [
-           {"id": "f1t-stack", "roles": {"hw": 3, "embedded": 5, "ai": 6, "robotics": 10, "swe": 3}, "variants": [
-             {"text": "Developed an <b>autonomous navigation and safety stack in ROS 2</b>: <b>PID wall following</b>, reactive <b>Follow-the-Gap</b> obstacle avoidance, and LaserScan-driven <b>iTTC emergency braking</b>"}]},
-           {"id": "f1t-sim", "roles": {"hw": 2, "embedded": 3, "ai": 6, "robotics": 9, "swe": 3}, "variants": [
-             {"text": "Set up the <b>AutoDRIVE</b> simulator and team racing stack; compared <b>Cartographer and MCL localization</b> with <b>pure pursuit</b> control toward a <b>14.22 s</b> team lap at 5.69 m/s"}]}
-         ]}
+        {
+          "id": "f1t",
+          "title": "Robotics Engineer",
+          "when": "Jan. 2026 – Present",
+          "lines": [
+            {
+              "id": "f1t-stack",
+              "roles": {
+                "hw": 3,
+                "embedded": 5,
+                "ai": 6,
+                "robotics": 10,
+                "swe": 3
+              },
+              "variants": [
+                {
+                  "text": "Developed an <b>autonomous navigation and safety stack in ROS 2</b>: <b>PID wall following</b>, reactive <b>Follow-the-Gap</b> obstacle avoidance, and LaserScan-driven <b>iTTC emergency braking</b>"
+                },
+                {
+                  "text": "Developed and unit-tested <b>safety-critical nodes</b> computing <b>Instantaneous Time-to-Collision (iTTC)</b> from LiDAR LaserScan data, verifying emergency braking behavior through simulation-based testing"
+                },
+                {
+                  "text": "Verified <b>PID wall-following</b> and reactive <b>obstacle-avoidance</b> algorithms against defined behavioral requirements across multiple test environments"
+                }
+              ]
+            },
+            {
+              "id": "f1t-sim",
+              "roles": {
+                "hw": 2,
+                "embedded": 3,
+                "ai": 6,
+                "robotics": 9,
+                "swe": 3
+              },
+              "variants": [
+                {
+                  "text": "Set up the <b>AutoDRIVE</b> simulator and team racing stack; compared <b>Cartographer and MCL localization</b> with <b>pure pursuit</b> control toward a <b>14.22 s</b> team lap at 5.69 m/s"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
-      "org": "Siebel School of Computing: CS 124 Honors", "where": "Champaign, IL",
+      "org": "Siebel School of Computing: CS 124 Honors",
+      "where": "Champaign, IL",
       "positions": [
-        {"id": "cs-lead", "title": "Course Lead", "when": "Jan. 2026 – Aug. 2026",
-         "lines": [
-           {"id": "cs-colead", "roles": {"hw": 3, "embedded": 3, "ai": 6, "robotics": 3, "swe": 10}, "variants": [
-             {"text": "Co-led Illinois' largest undergraduate-run CS course supporting <b>200+ students</b>, managing <b>20+ project managers and developers</b> using structured sprint planning and Git workflows"}]},
-           {"id": "cs-platform", "roles": {"hw": 1, "embedded": 1, "ai": 7, "robotics": 1, "swe": 9}, "variants": [
-             {"text": "Led development of a production <b>Next.js and React</b> platform serving active course operations; organized <b>5+ technical workshops</b> on LLM systems, AI agents, and full-stack architecture"}]}
-         ]},
-        {"id": "cs-web", "title": "Web Developer Team Lead", "when": "Aug. 2025 – Aug. 2026",
-         "lines": [
-           {"id": "cs-checkin", "roles": {"hw": 1, "embedded": 1, "ai": 3, "robotics": 1, "swe": 9}, "variants": [
-             {"text": "Deployed a full-stack event and <b>QR-based check-in system</b> using <b>Next.js, React, and Supabase (PostgreSQL)</b>, automating attendance-to-points for <b>150+ students across 20+ events</b>"}]},
-           {"id": "cs-oauth", "roles": {"hw": 1, "embedded": 1, "ai": 2, "robotics": 1, "swe": 8}, "variants": [
-             {"text": "Implemented <b>Google OAuth</b> authentication with <b>role-based access control</b> and protected admin dashboards, built from modular, reusable UI components"}]}
-         ]},
-        {"id": "cs-pm", "title": "Project Manager", "when": "Aug. 2025 – Dec. 2025",
-         "lines": [
-           {"id": "cs-android", "roles": {"hw": 1, "embedded": 1, "ai": 2, "robotics": 1, "swe": 7}, "variants": [
-             {"text": "Led a <b>6-person engineering team</b> building an <b>Android (Java)</b> calorie tracking app for 4 UIUC dining halls"}]},
-           {"id": "cs-scraper", "roles": {"hw": 1, "embedded": 1, "ai": 4, "robotics": 1, "swe": 7}, "variants": [
-             {"text": "Built a <b>Python web-scraping pipeline</b> serializing weekly menus to JSON, with REST sync keeping <b>100+ live menu records</b> current"}]}
-         ]}
+        {
+          "id": "cs-lead",
+          "title": "Course Lead",
+          "when": "Jan. 2026 – Aug. 2026",
+          "lines": [
+            {
+              "id": "cs-colead",
+              "roles": {
+                "hw": 3,
+                "embedded": 3,
+                "ai": 6,
+                "robotics": 3,
+                "swe": 10
+              },
+              "variants": [
+                {
+                  "text": "Co-led Illinois' largest undergraduate-run CS course supporting <b>200+ students</b>, managing <b>20+ project managers and developers</b> using structured sprint planning and Git workflows"
+                },
+                {
+                  "text": "Led <b>peer code reviews</b> and managed <b>20+ developers</b> across structured sprint cycles using Git, enforcing coding standards and quality-assurance practices"
+                }
+              ]
+            },
+            {
+              "id": "cs-platform",
+              "roles": {
+                "hw": 1,
+                "embedded": 1,
+                "ai": 7,
+                "robotics": 1,
+                "swe": 9
+              },
+              "variants": [
+                {
+                  "text": "Led development of a production <b>Next.js and React</b> platform serving active course operations; organized <b>5+ technical workshops</b> on LLM systems, AI agents, and full-stack architecture"
+                }
+              ]
+            },
+            {
+              "id": "cs-sops",
+              "roles": {
+                "hw": 3,
+                "embedded": 4,
+                "ai": 4,
+                "robotics": 3,
+                "swe": 6
+              },
+              "variants": [
+                {
+                  "text": "Authored <b>SOPs and technical documentation</b> supporting workflow traceability for a <b>30+ person team</b>; delivered <b>5+ workshops</b> on systems architecture and tooling"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cs-web",
+          "title": "Web Developer Team Lead",
+          "when": "Aug. 2025 – Aug. 2026",
+          "lines": [
+            {
+              "id": "cs-checkin",
+              "roles": {
+                "hw": 1,
+                "embedded": 1,
+                "ai": 3,
+                "robotics": 1,
+                "swe": 9
+              },
+              "variants": [
+                {
+                  "text": "Deployed a full-stack event and <b>QR-based check-in system</b> using <b>Next.js, React, and Supabase (PostgreSQL)</b>, automating attendance-to-points for <b>150+ students across 20+ events</b>"
+                }
+              ],
+              "excludes": [
+                "cs-fullstack-test"
+              ]
+            },
+            {
+              "id": "cs-oauth",
+              "roles": {
+                "hw": 1,
+                "embedded": 1,
+                "ai": 2,
+                "robotics": 1,
+                "swe": 8
+              },
+              "variants": [
+                {
+                  "text": "Implemented <b>Google OAuth</b> authentication with <b>role-based access control</b> and protected admin dashboards, built from modular, reusable UI components"
+                }
+              ],
+              "excludes": [
+                "cs-fullstack-test"
+              ]
+            },
+            {
+              "id": "cs-fullstack-test",
+              "excludes": [
+                "cs-checkin",
+                "cs-oauth"
+              ],
+              "roles": {
+                "hw": 1,
+                "embedded": 1,
+                "ai": 2,
+                "robotics": 1,
+                "swe": 7
+              },
+              "variants": [
+                {
+                  "text": "Developed and functionally tested a <b>full-stack platform (Next.js, React, Supabase)</b> for <b>150+ users</b>; verified <b>Google OAuth</b> and role-based access control across admin and user roles"
+                }
+              ]
+            },
+            {
+              "id": "cs-defects",
+              "roles": {
+                "hw": 2,
+                "embedded": 2,
+                "ai": 2,
+                "robotics": 1,
+                "swe": 5
+              },
+              "variants": [
+                {
+                  "text": "Documented and resolved <b>software defects</b> through structured issue tracking, translating requirements into actionable technical solutions"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cs-pm",
+          "title": "Project Manager",
+          "when": "Aug. 2025 – Dec. 2025",
+          "lines": [
+            {
+              "id": "cs-android",
+              "roles": {
+                "hw": 1,
+                "embedded": 1,
+                "ai": 2,
+                "robotics": 1,
+                "swe": 7
+              },
+              "variants": [
+                {
+                  "text": "Led a <b>6-person engineering team</b> building an <b>Android (Java)</b> calorie tracking app for 4 UIUC dining halls"
+                }
+              ]
+            },
+            {
+              "id": "cs-scraper",
+              "roles": {
+                "hw": 1,
+                "embedded": 1,
+                "ai": 4,
+                "robotics": 1,
+                "swe": 7
+              },
+              "variants": [
+                {
+                  "text": "Built a <b>Python web-scraping pipeline</b> serializing weekly menus to JSON, with REST sync keeping <b>100+ live menu records</b> current"
+                }
+              ]
+            }
+          ]
+        }
       ]
     }
   ],
-
   "projects": [
-    {"id": "su", "name": "Strike Urbana: FPGA Motion-Controlled Bowling", "when": "Fall 2026",
-     "stack": ["SystemVerilog", "Vivado", "Python", "I2C"],
-     "roles": {"hw": 10, "embedded": 8, "ai": 6, "robotics": 5, "swe": 3},
-     "lines": [
-       {"id": "su-build", "roles": {"hw": 10, "embedded": 8, "ai": 4, "robotics": 5, "swe": 3}, "variants": [
-         {"text": "Built a motion-controlled bowling game on an <b>AMD Spartan-7 FPGA</b> in <b>SystemVerilog</b>: <b>I2C Wii Nunchuk</b> swing detection, a true-scale <b>240 Hz fixed-point physics engine</b>, and a <b>pseudo-3D HDMI renderer</b> with no frame buffer"}]},
-       {"id": "su-verify", "roles": {"hw": 10, "embedded": 6, "ai": 7, "robotics": 5, "swe": 5}, "variants": [
-         {"text": "Verified physics RTL <b>bit-exact against a Python golden model</b>; tuned collisions so pocket hits strike <b>97%</b> of the time while head-on hits leave realistic splits"}]},
-       {"id": "su-timing", "roles": {"hw": 9, "embedded": 5, "ai": 5, "robotics": 5, "swe": 2}, "variants": [
-         {"text": "Closed timing at <b>+1.25 ns WNS</b> with <b>86% LUT utilization</b> across 8 hardware revisions; CPU opponent plans throws through headless physics dry runs"}]},
-       {"id": "su-telemetry", "roles": {"hw": 5, "embedded": 7, "ai": 6, "robotics": 4, "swe": 4}, "variants": [
-         {"text": "Streamed <b>200 Hz motion telemetry over UART</b> into a capture tool that labels each swing, used to tune detection thresholds"}]}
-     ]},
-    {"id": "hack", "name": "John Deere Hardware Track: HackIllinois 2026", "when": "Feb. 2026",
-     "stack": ["Raspberry Pi", "ESP32-CAM", "Arduino", "C"],
-     "roles": {"hw": 6, "embedded": 8, "ai": 5, "robotics": 9, "swe": 3},
-     "lines": [
-       {"id": "hack-rpi", "roles": {"hw": 5, "embedded": 8, "ai": 6, "robotics": 9, "swe": 3}, "variants": [
-         {"text": "Configured a <b>Raspberry Pi</b> as onboard compute backend, interfacing it with an <b>ESP32-CAM</b> over serial/GPIO for real-time computer vision terrain analysis"}]},
-       {"id": "hack-arduino", "roles": {"hw": 6, "embedded": 9, "ai": 3, "robotics": 8, "swe": 2}, "variants": [
-         {"text": "Programmed <b>Arduino UNO microcontroller</b> firmware in C for motor control and sensor interfacing, integrating <b>Raspberry Pi</b> vision output with actuator control"}]},
-       {"id": "hack-combined", "excludes": ["hack-rpi", "hack-arduino"], "roles": {"hw": 4, "embedded": 7, "ai": 4, "robotics": 7, "swe": 2}, "variants": [
-         {"text": "Programmed <b>Arduino UNO firmware in C</b> for motor control and sensor interfacing; integrated <b>ESP32-CAM</b> for computer vision-based terrain analysis with <b>Raspberry Pi</b> as compute backend"}]},
-       {"id": "hack-rover", "roles": {"hw": 5, "embedded": 7, "ai": 3, "robotics": 9, "swe": 2}, "variants": [
-         {"text": "Assembled and wired a <b>SunFounder GalaxyRVR</b> rover in 36 hours including custom 3D-printed loader bucket; implemented autonomous leveling pipeline with manual override fallback"}]}
-     ]},
-    {"id": "inv", "name": "AI Inventory Automation System", "when": "Sep. – Dec. 2025",
-     "stack": ["Python", "Arduino", "Node-RED", "SQL"],
-     "roles": {"hw": 5, "embedded": 7, "ai": 8, "robotics": 3, "swe": 7},
-     "lines": [
-       {"id": "inv-edge", "roles": {"hw": 8, "embedded": 9, "ai": 4, "robotics": 4, "swe": 2}, "variants": [
-         {"text": "Developed <b>Arduino-based edge monitoring system</b> integrating load cells and ultrasonic sensors; applied calibration, signal conditioning, and impedance-matching to reduce sensor variance by <b>10–15%</b> for reliable real-time stock classification", "prefer": ["embedded", "ai", "swe", "robotics"]},
-         {"text": "Developed <b>Arduino-based edge monitoring system</b> integrating load cells and ultrasonic sensors on custom-wired circuit boards; applied calibration and signal conditioning to reduce sensor variance by <b>10–15%</b>", "prefer": ["hw"]}]},
-       {"id": "inv-analytics", "roles": {"hw": 3, "embedded": 4, "ai": 9, "robotics": 3, "swe": 8}, "variants": [
-         {"text": "Built <b>Python analytics pipeline</b> processing <b>3,204 inventory records</b>, generating <b>3,084 diagnostic KPI alerts</b> (96.3% coverage) identifying stockout risk, demand mismatches, and zone imbalances (<i>Undergraduate Research</i>)"}]},
-       {"id": "inv-nodered", "roles": {"hw": 2, "embedded": 4, "ai": 6, "robotics": 2, "swe": 7}, "variants": [
-         {"text": "Connected forecasted demand and reorder-point logic to a <b>Node-RED</b> workflow, cutting replenishment decision time by approx. <b>40%</b>"}]},
-       {"id": "inv-award", "roles": {"hw": 3, "embedded": 3, "ai": 5, "robotics": 3, "swe": 4}, "variants": [
-         {"text": "Won <b>Best Presentation</b> at the Fall 2025 URSA Research Symposium, selected among the top 28 of 506 applicants"}]}
-     ]}
+    {
+      "id": "su",
+      "name": "Strike Urbana: FPGA Motion-Controlled Bowling",
+      "when": "Fall 2026",
+      "stack": [
+        "SystemVerilog",
+        "Vivado",
+        "Python",
+        "I2C"
+      ],
+      "roles": {
+        "hw": 10,
+        "embedded": 8,
+        "ai": 6,
+        "robotics": 5,
+        "swe": 3
+      },
+      "lines": [
+        {
+          "id": "su-build",
+          "roles": {
+            "hw": 10,
+            "embedded": 8,
+            "ai": 4,
+            "robotics": 5,
+            "swe": 3
+          },
+          "variants": [
+            {
+              "text": "Built a motion-controlled bowling game on an <b>AMD Spartan-7 FPGA</b> in <b>SystemVerilog</b>: <b>I2C Wii Nunchuk</b> swing detection, a true-scale <b>240 Hz fixed-point physics engine</b>, and a <b>pseudo-3D HDMI renderer</b> with no frame buffer"
+            }
+          ]
+        },
+        {
+          "id": "su-verify",
+          "roles": {
+            "hw": 10,
+            "embedded": 6,
+            "ai": 7,
+            "robotics": 5,
+            "swe": 5
+          },
+          "variants": [
+            {
+              "text": "Verified physics RTL <b>bit-exact against a Python golden model</b>; tuned collisions so pocket hits strike <b>97%</b> of the time while head-on hits leave realistic splits"
+            }
+          ]
+        },
+        {
+          "id": "su-timing",
+          "roles": {
+            "hw": 9,
+            "embedded": 5,
+            "ai": 5,
+            "robotics": 5,
+            "swe": 2
+          },
+          "variants": [
+            {
+              "text": "Closed timing at <b>+1.25 ns WNS</b> with <b>86% LUT utilization</b> across 8 hardware revisions; CPU opponent plans throws through headless physics dry runs"
+            }
+          ]
+        },
+        {
+          "id": "su-telemetry",
+          "roles": {
+            "hw": 5,
+            "embedded": 7,
+            "ai": 6,
+            "robotics": 4,
+            "swe": 4
+          },
+          "variants": [
+            {
+              "text": "Streamed <b>200 Hz motion telemetry over UART</b> into a capture tool that labels each swing, used to tune detection thresholds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hack",
+      "name": "John Deere Hardware Track: HackIllinois 2026",
+      "when": "Feb. 2026",
+      "stack": [
+        "Raspberry Pi",
+        "ESP32-CAM",
+        "Arduino",
+        "C"
+      ],
+      "roles": {
+        "hw": 6,
+        "embedded": 8,
+        "ai": 5,
+        "robotics": 9,
+        "swe": 3
+      },
+      "lines": [
+        {
+          "id": "hack-rpi",
+          "roles": {
+            "hw": 5,
+            "embedded": 8,
+            "ai": 6,
+            "robotics": 9,
+            "swe": 3
+          },
+          "variants": [
+            {
+              "text": "Configured a <b>Raspberry Pi</b> as onboard compute backend, interfacing it with an <b>ESP32-CAM</b> over serial/GPIO for real-time computer vision terrain analysis"
+            }
+          ]
+        },
+        {
+          "id": "hack-arduino",
+          "roles": {
+            "hw": 6,
+            "embedded": 9,
+            "ai": 3,
+            "robotics": 8,
+            "swe": 2
+          },
+          "variants": [
+            {
+              "text": "Programmed <b>Arduino UNO microcontroller</b> firmware in C for motor control and sensor interfacing, integrating <b>Raspberry Pi</b> vision output with actuator control"
+            }
+          ]
+        },
+        {
+          "id": "hack-combined",
+          "excludes": [
+            "hack-rpi",
+            "hack-arduino"
+          ],
+          "roles": {
+            "hw": 4,
+            "embedded": 7,
+            "ai": 4,
+            "robotics": 7,
+            "swe": 2
+          },
+          "variants": [
+            {
+              "text": "Programmed <b>Arduino UNO firmware in C</b> for motor control and sensor interfacing; integrated <b>ESP32-CAM</b> for computer vision-based terrain analysis with <b>Raspberry Pi</b> as compute backend"
+            }
+          ]
+        },
+        {
+          "id": "hack-rover",
+          "roles": {
+            "hw": 5,
+            "embedded": 7,
+            "ai": 3,
+            "robotics": 9,
+            "swe": 2
+          },
+          "variants": [
+            {
+              "text": "Assembled and wired a <b>SunFounder GalaxyRVR</b> rover in 36 hours including custom 3D-printed loader bucket; implemented autonomous leveling pipeline with manual override fallback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inv",
+      "name": "AI Inventory Automation System",
+      "when": "Sep. – Dec. 2025",
+      "stack": [
+        "Python",
+        "Arduino",
+        "Node-RED",
+        "SQL"
+      ],
+      "roles": {
+        "hw": 5,
+        "embedded": 7,
+        "ai": 8,
+        "robotics": 3,
+        "swe": 7
+      },
+      "lines": [
+        {
+          "id": "inv-edge",
+          "roles": {
+            "hw": 8,
+            "embedded": 9,
+            "ai": 4,
+            "robotics": 4,
+            "swe": 2
+          },
+          "variants": [
+            {
+              "text": "Developed <b>Arduino-based edge monitoring system</b> integrating load cells and ultrasonic sensors; applied calibration, signal conditioning, and impedance-matching to reduce sensor variance by <b>10–15%</b> for reliable real-time stock classification",
+              "prefer": [
+                "embedded",
+                "ai",
+                "swe",
+                "robotics"
+              ]
+            },
+            {
+              "text": "Developed <b>Arduino-based edge monitoring system</b> integrating load cells and ultrasonic sensors on custom-wired circuit boards; applied calibration and signal conditioning to reduce sensor variance by <b>10–15%</b>",
+              "prefer": [
+                "hw"
+              ]
+            },
+            {
+              "text": "Debugged and calibrated <b>Arduino edge-sensor firmware</b> through signal conditioning, reducing measurement variance <b>10–15%</b> and confirming data integrity feeding the automation workflow"
+            }
+          ]
+        },
+        {
+          "id": "inv-analytics",
+          "roles": {
+            "hw": 3,
+            "embedded": 4,
+            "ai": 9,
+            "robotics": 3,
+            "swe": 8
+          },
+          "variants": [
+            {
+              "text": "Built <b>Python analytics pipeline</b> processing <b>3,204 inventory records</b>, generating <b>3,084 diagnostic KPI alerts</b> (96.3% coverage) identifying stockout risk, demand mismatches, and zone imbalances (<i>Undergraduate Research</i>)"
+            },
+            {
+              "text": "Built a <b>Python-based diagnostic data pipeline</b> validated across <b>3,204 inventory records</b>, automating detection of <b>3,084 KPI-based anomalies</b> (demand mismatches, stockout risks)"
+            }
+          ]
+        },
+        {
+          "id": "inv-nodered",
+          "roles": {
+            "hw": 2,
+            "embedded": 4,
+            "ai": 6,
+            "robotics": 2,
+            "swe": 7
+          },
+          "variants": [
+            {
+              "text": "Connected forecasted demand and reorder-point logic to a <b>Node-RED</b> workflow, cutting replenishment decision time by approx. <b>40%</b>"
+            }
+          ]
+        },
+        {
+          "id": "inv-award",
+          "roles": {
+            "hw": 3,
+            "embedded": 3,
+            "ai": 5,
+            "robotics": 3,
+            "swe": 4
+          },
+          "variants": [
+            {
+              "text": "Won <b>Best Presentation</b> at the Fall 2025 URSA Research Symposium, selected among the top 28 of 506 applicants"
+            }
+          ]
+        }
+      ]
+    }
   ],
-
   "skills": {
     "_doc": "Four lines are shown. Groups are ranked for the role or posting; items that match it move to the front. 'pending' items stay off every resume until moved into 'items'.",
     "groups": [
-      {"label": "Embedded and Firmware", "roles": {"hw": 8, "embedded": 10, "ai": 3, "robotics": 7, "swe": 2},
-       "items": ["Embedded C", "Microcontrollers (STM32 F4/G4/WL, Arduino)", "Raspberry Pi", "PCB-level hardware integration", "Nucleo boards", "I2C", "UART"],
-       "pending": ["CAN Bus", "SPI"]},
-      {"label": "Digital Design", "roles": {"hw": 10, "embedded": 6, "ai": 2, "robotics": 2, "swe": 1},
-       "items": ["SystemVerilog", "Verilog", "Vivado", "MicroBlaze", "AXI4-Lite", "HDMI/VGA timing", "timing analysis", "fixed-point arithmetic"]},
-      {"label": "Testing and Validation", "roles": {"hw": 9, "embedded": 9, "ai": 4, "robotics": 4, "swe": 7},
-       "items": ["Python", "Modbus/RTU", "HIL testing", "functional testing", "defect triage", "test procedures", "SDLC"]},
-      {"label": "Robotics and ML", "roles": {"hw": 2, "embedded": 3, "ai": 10, "robotics": 10, "swe": 3},
-       "items": ["ROS 2", "Gazebo", "PID control", "A* planning", "YOLOv8", "PyTorch", "OpenCV", "LiDAR"]},
-      {"label": "Tools and Platforms", "roles": {"hw": 6, "embedded": 7, "ai": 7, "robotics": 7, "swe": 8},
-       "items": ["Azure DevOps", "Git", "Playwright", "Allure", "Qase", "ClickUp", "ROS 2", "PyTorch", "OpenCV"],
-       "pending": ["Docker"]},
-      {"label": "Software", "roles": {"hw": 3, "embedded": 3, "ai": 6, "robotics": 3, "swe": 10},
-       "items": ["React", "Next.js", "Supabase (PostgreSQL)", "JavaScript", "Java", "SQL", "Google Workspace"]}
+      {
+        "label": "Embedded and Firmware",
+        "roles": {
+          "hw": 8,
+          "embedded": 10,
+          "ai": 3,
+          "robotics": 7,
+          "swe": 2
+        },
+        "items": [
+          "Embedded C",
+          "Microcontrollers (STM32 F4/G4/WL, Arduino)",
+          "Raspberry Pi",
+          "PCB-level hardware integration",
+          "Nucleo boards",
+          "I2C",
+          "UART",
+          "C++",
+          "firmware development",
+          "hardware-software integration",
+          "KiCAD"
+        ],
+        "pending": [
+          "CAN Bus",
+          "SPI"
+        ]
+      },
+      {
+        "label": "Digital Design",
+        "roles": {
+          "hw": 10,
+          "embedded": 6,
+          "ai": 2,
+          "robotics": 2,
+          "swe": 1
+        },
+        "items": [
+          "SystemVerilog",
+          "Verilog",
+          "Vivado",
+          "MicroBlaze",
+          "AXI4-Lite",
+          "HDMI/VGA timing",
+          "timing analysis",
+          "fixed-point arithmetic"
+        ]
+      },
+      {
+        "label": "Testing and Validation",
+        "roles": {
+          "hw": 9,
+          "embedded": 9,
+          "ai": 4,
+          "robotics": 4,
+          "swe": 7
+        },
+        "items": [
+          "Python",
+          "Modbus/RTU",
+          "HIL testing",
+          "functional testing",
+          "defect triage",
+          "test procedures",
+          "SDLC",
+          "unit testing",
+          "software V&V",
+          "debugging",
+          "diagnostic tooling",
+          "test plans",
+          "traceability",
+          "SOPs",
+          "test reports",
+          "defect records"
+        ]
+      },
+      {
+        "label": "Robotics and ML",
+        "roles": {
+          "hw": 2,
+          "embedded": 3,
+          "ai": 10,
+          "robotics": 10,
+          "swe": 3
+        },
+        "items": [
+          "ROS 2",
+          "Gazebo",
+          "PID control",
+          "A* planning",
+          "YOLOv8",
+          "PyTorch",
+          "OpenCV",
+          "LiDAR"
+        ]
+      },
+      {
+        "label": "Tools and Platforms",
+        "roles": {
+          "hw": 6,
+          "embedded": 7,
+          "ai": 7,
+          "robotics": 7,
+          "swe": 8
+        },
+        "items": [
+          "Azure DevOps",
+          "Git",
+          "Playwright",
+          "Allure",
+          "Qase",
+          "ClickUp",
+          "ROS 2",
+          "PyTorch",
+          "OpenCV",
+          "Node-RED"
+        ],
+        "pending": [
+          "Docker"
+        ]
+      },
+      {
+        "label": "Software",
+        "roles": {
+          "hw": 3,
+          "embedded": 3,
+          "ai": 6,
+          "robotics": 3,
+          "swe": 10
+        },
+        "items": [
+          "React",
+          "Next.js",
+          "Supabase (PostgreSQL)",
+          "JavaScript",
+          "Java",
+          "C",
+          "SQL",
+          "Google Workspace"
+        ]
+      }
     ]
   }
 }
