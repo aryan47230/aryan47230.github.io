@@ -1,0 +1,171 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+% Compiled from data/resume.json by the resume compiler at aryan47230.github.io/resume.html
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.3in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% Preset: Hardware & FPGA
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Aryan Aryan} \\ \vspace{1pt}
+    \small \href{mailto:aryan15@illinois.edu}{\underline{aryan15@illinois.edu}} $|$
+    \href{https://www.linkedin.com/in/aryan-aryan-172203233/}{\underline{linkedin.com/in/aryan}} $|$
+    \href{https://github.com/aryan47230}{\underline{github.com/aryan}} \\ \vspace{2pt}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Illinois, Urbana-Champaign}{Urbana-Champaign, IL}
+      {B.S. Electrical Engineering Science, Minor in Computer Science}{Aug. 2024 -- May 2028}
+      \resumeItemListStart
+        \resumeItem{Coursework: Digital Systems Laboratory, Computing and Electronics, Analog Signal Processing, Computer Systems Programming, Data Structures \& Algorithms, Programming Methods for ML}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {BeaconMedaes (Atlas Copco Group): Medical Gas Solutions}{Rock Hill, SC}
+      {Software Quality Intern}{June 2026 -- Aug 2026}
+      \resumeItemListStart
+        \resumeItem{Validated \textbf{STM32 microcontroller alarm PCBs} with \textbf{30+ Python Modbus scripts}, expanding \textbf{embedded test coverage} for critical I/O, sensor, relay, and secure-register flows}
+        \resumeItem{Authored \textbf{20+ hardware test procedures} for \textbf{PCB/microcontroller qualification}, improving repeatability and reducing execution overhead by approx. \textbf{30\%}}
+        \resumeItem{Built \textbf{timestamped test logging workflows} generating traceable run artifacts per test cycle, enabling \textbf{25\% faster defect triage} and root-cause investigation across hardware validation cycles}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Illini EV Concept: Embedded Software Systems}{Champaign, IL}
+      {Embedded Software Engineer}{Jan. 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Cross-compiled \textbf{Codec2 speech codec} into STM32F446RE \textbf{microcontroller} firmware using \textbf{CMake}, compressing MEMS microphone audio to \textbf{under 5 kbps} for real-time LoRa driver-team radio communication}
+        \resumeItem{Developed \textbf{PDM-to-PCM audio pipeline} on STM32F446RE with HAL libraries and \textbf{MP34DT06J MEMS microphone}, validating end-to-end audio capture, Codec2 encode/decode, and playback on custom hardware}
+        \resumeItem{Built and validated \textbf{LoRa transceiver firmware} on STM32WLJ55 \textbf{microcontroller} via ping-pong payload testing, optimizing spread factors for range vs. throughput tradeoffs}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Strike Urbana: FPGA Motion-Controlled Bowling} $|$ \emph{SystemVerilog, Vivado, Python, I2C}}{Fall 2026}
+          \resumeItemListStart
+            \resumeItem{Built a motion-controlled bowling game on an \textbf{AMD Spartan-7 FPGA} in \textbf{SystemVerilog}: \textbf{I2C Wii Nunchuk} swing detection, a true-scale \textbf{240 Hz fixed-point physics engine}, and a \textbf{pseudo-3D HDMI renderer} with no frame buffer}
+            \resumeItem{Verified physics RTL \textbf{bit-exact against a Python golden model}; tuned collisions so pocket hits strike \textbf{97\%} of the time while head-on hits leave realistic splits}
+            \resumeItem{Closed timing at \textbf{+1.25 ns WNS} with \textbf{86\% LUT utilization} across 8 hardware revisions; CPU opponent plans throws through headless physics dry runs}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{AI Inventory Automation System} $|$ \emph{Python, Arduino, Node-RED, SQL}}{Sep. -- Dec. 2025}
+          \resumeItemListStart
+            \resumeItem{Developed \textbf{Arduino-based edge monitoring system} integrating load cells and ultrasonic sensors on custom-wired circuit boards; applied calibration and signal conditioning to reduce sensor variance by \textbf{10--15\%}}
+            \resumeItem{Built \textbf{Python analytics pipeline} processing \textbf{3,204 inventory records}, generating \textbf{3,084 diagnostic KPI alerts} (96.3\% coverage) identifying stockout risk, demand mismatches, and zone imbalances (\textit{Undergraduate Research})}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{John Deere Hardware Track: HackIllinois 2026} $|$ \emph{Raspberry Pi, ESP32-CAM, Arduino, C}}{Feb. 2026}
+          \resumeItemListStart
+            \resumeItem{Programmed \textbf{Arduino UNO microcontroller} firmware in C for motor control and sensor interfacing, integrating \textbf{Raspberry Pi} vision output with actuator control}
+            \resumeItem{Configured a \textbf{Raspberry Pi} as onboard compute backend, interfacing it with an \textbf{ESP32-CAM} over serial/GPIO for real-time computer vision terrain analysis}
+            \resumeItem{Assembled and wired a \textbf{SunFounder GalaxyRVR} rover in 36 hours including custom 3D-printed loader bucket; implemented autonomous leveling pipeline with manual override fallback}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Embedded and Firmware}{: Embedded C, Microcontrollers (STM32 F4/G4/WL, Arduino), Raspberry Pi, PCB-level hardware integration, Nucleo boards, I2C, UART} \\
+     \textbf{Digital Design}{: SystemVerilog, Verilog, Vivado, MicroBlaze, AXI4-Lite, HDMI/VGA timing, timing analysis, fixed-point arithmetic} \\
+     \textbf{Testing and Validation}{: Python, Modbus/RTU, HIL testing, functional testing, defect triage, test procedures, SDLC} \\
+     \textbf{Tools and Platforms}{: Azure DevOps, Git, Playwright, Allure, Qase, ClickUp, ROS 2, PyTorch, OpenCV}
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}

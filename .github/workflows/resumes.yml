@@ -1,0 +1,58 @@
+# Rebuild the five preset resumes whenever the resume data or compiler changes.
+# TeX Live compiles each preset at growing sizes and keeps the largest one-page version
+# (tools/fit_presets.py), then the site pages are rebuilt and committed.
+name: Compile resumes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/resume.json
+      - data/keywords.json
+      - compiler/engine.mjs
+      - tools/presets.mjs
+      - tools/fit_presets.py
+      - .github/workflows/resumes.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resumes
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pypdf
+
+      - name: Fit every preset to one full page
+        run: python tools/fit_presets.py --local
+
+      - name: Rebuild site pages
+        run: python tools/build.py
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A resumes *.html
+          git diff --cached --quiet || git commit -m "Recompile preset resumes"
+          git push

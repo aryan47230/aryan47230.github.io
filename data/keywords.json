@@ -1,0 +1,1007 @@
+{
+ "_doc": "Terms the compiler looks for in a job description. 'aliases' are synonyms; 'roles' tie a term to the preset roles for role fit. Whether Aryan HAS a term is computed from data/resume.json, never set by hand. An alias starting with '=' is matched case-sensitively (so 'CAN' the bus is not 'can' the verb).",
+ "terms": [
+  {
+   "term": "FPGA",
+   "aliases": [
+    "fpgas",
+    "field-programmable gate array",
+    "field programmable gate array"
+   ],
+   "roles": [
+    "hw",
+    "embedded"
+   ]
+  },
+  {
+   "term": "SystemVerilog",
+   "aliases": [
+    "system verilog"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Verilog",
+   "aliases": [],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "VHDL",
+   "aliases": [],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "RTL design",
+   "aliases": [
+    "rtl",
+    "register-transfer level",
+    "register transfer level",
+    "hdl",
+    "hardware description language"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Digital design",
+   "aliases": [
+    "digital logic",
+    "digital circuits",
+    "logic design",
+    "digital hardware",
+    "digital systems",
+    "digital systems laboratory"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Design verification",
+   "aliases": [
+    "verification",
+    "testbench",
+    "testbenches",
+    "simulation",
+    "verified",
+    "golden model",
+    "bit-exact",
+    "regressions"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "UVM",
+   "aliases": [
+    "universal verification methodology"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Formal verification",
+   "aliases": [
+    "formal methods"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Timing analysis",
+   "aliases": [
+    "static timing",
+    "=STA",
+    "timing closure",
+    "timing constraints"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Vivado",
+   "aliases": [
+    "xilinx",
+    "amd vivado"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Quartus",
+   "aliases": [
+    "intel fpga",
+    "altera"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "AXI",
+   "aliases": [
+    "axi4",
+    "axi4-lite",
+    "amba"
+   ],
+   "roles": [
+    "hw",
+    "embedded"
+   ]
+  },
+  {
+   "term": "MicroBlaze",
+   "aliases": [
+    "soft processor",
+    "soft-core"
+   ],
+   "roles": [
+    "hw",
+    "embedded"
+   ]
+  },
+  {
+   "term": "ASIC",
+   "aliases": [
+    "asics"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Fixed-point arithmetic",
+   "aliases": [
+    "fixed point",
+    "fixed-point"
+   ],
+   "roles": [
+    "hw",
+    "embedded",
+    "ai"
+   ]
+  },
+  {
+   "term": "DSP",
+   "aliases": [
+    "digital signal processing",
+    "signal processing",
+    "speech codec"
+   ],
+   "roles": [
+    "hw",
+    "embedded",
+    "ai"
+   ]
+  },
+  {
+   "term": "Video / HDMI",
+   "aliases": [
+    "hdmi",
+    "vga",
+    "video pipeline"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "PCB",
+   "aliases": [
+    "printed circuit board",
+    "board bring-up",
+    "bring-up",
+    "bringup"
+   ],
+   "roles": [
+    "hw",
+    "embedded"
+   ]
+  },
+  {
+   "term": "Altium",
+   "aliases": [
+    "altium designer"
+   ],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "KiCad",
+   "aliases": [],
+   "roles": [
+    "hw"
+   ]
+  },
+  {
+   "term": "Oscilloscope",
+   "aliases": [
+    "oscilloscopes",
+    "logic analyzer",
+    "multimeter",
+    "lab equipment",
+    "bench equipment"
+   ],
+   "roles": [
+    "hw",
+    "embedded"
+   ]
+  },
+  {
+   "term": "Hardware validation",
+   "aliases": [
+    "post-silicon",
+    "validation",
+    "hardware testing",
+    "board validation",
+    "validated"
+   ],
+   "roles": [
+    "hw",
+    "embedded"
+   ]
+  },
+  {
+   "term": "Embedded C",
+   "aliases": [
+    "=C",
+    "c/c++",
+    "c programming",
+    "embedded software",
+    "c language"
+   ],
+   "roles": [
+    "embedded",
+    "hw"
+   ]
+  },
+  {
+   "term": "C++",
+   "aliases": [
+    "cpp",
+    "c/c++"
+   ],
+   "roles": [
+    "embedded",
+    "ai",
+    "robotics",
+    "swe"
+   ]
+  },
+  {
+   "term": "Firmware",
+   "aliases": [
+    "firmware development",
+    "embedded firmware"
+   ],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "Microcontrollers",
+   "aliases": [
+    "microcontroller",
+    "mcu",
+    "mcus",
+    "stm32",
+    "arm cortex",
+    "cortex-m",
+    "=ARM"
+   ],
+   "roles": [
+    "embedded",
+    "hw"
+   ]
+  },
+  {
+   "term": "RTOS",
+   "aliases": [
+    "freertos",
+    "zephyr",
+    "real-time operating system"
+   ],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "Embedded Linux",
+   "aliases": [
+    "yocto",
+    "linux kernel",
+    "device drivers",
+    "device driver"
+   ],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "Linux",
+   "aliases": [
+    "unix",
+    "bash",
+    "shell scripting"
+   ],
+   "roles": [
+    "embedded",
+    "swe",
+    "robotics"
+   ]
+  },
+  {
+   "term": "I2C",
+   "aliases": [
+    "i²c",
+    "iic"
+   ],
+   "roles": [
+    "embedded",
+    "hw"
+   ]
+  },
+  {
+   "term": "SPI",
+   "aliases": [],
+   "roles": [
+    "embedded",
+    "hw"
+   ]
+  },
+  {
+   "term": "UART",
+   "aliases": [
+    "serial",
+    "rs-232",
+    "rs232"
+   ],
+   "roles": [
+    "embedded",
+    "hw"
+   ]
+  },
+  {
+   "term": "CAN",
+   "aliases": [
+    "=CAN bus",
+    "CAN bus",
+    "canbus",
+    "can-bus"
+   ],
+   "roles": [
+    "embedded",
+    "robotics"
+   ],
+   "term_match": "=CAN"
+  },
+  {
+   "term": "Modbus",
+   "aliases": [
+    "modbus rtu"
+   ],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "Ethernet",
+   "aliases": [],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "LoRa",
+   "aliases": [
+    "lorawan",
+    "sx126x"
+   ],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "Wireless / RF",
+   "aliases": [
+    "rf",
+    "wireless",
+    "radio"
+   ],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "HIL testing",
+   "aliases": [
+    "hardware-in-the-loop",
+    "hardware in the loop",
+    "hil"
+   ],
+   "roles": [
+    "embedded",
+    "hw"
+   ]
+  },
+  {
+   "term": "Audio",
+   "aliases": [
+    "codec",
+    "codec2",
+    "pdm",
+    "pcm",
+    "microphone"
+   ],
+   "roles": [
+    "embedded"
+   ]
+  },
+  {
+   "term": "Arduino",
+   "aliases": [],
+   "roles": [
+    "embedded",
+    "robotics"
+   ]
+  },
+  {
+   "term": "Raspberry Pi",
+   "aliases": [
+    "raspberry"
+   ],
+   "roles": [
+    "embedded",
+    "robotics"
+   ]
+  },
+  {
+   "term": "ESP32",
+   "aliases": [
+    "esp32-cam"
+   ],
+   "roles": [
+    "embedded",
+    "robotics"
+   ]
+  },
+  {
+   "term": "Sensors",
+   "aliases": [
+    "sensor",
+    "sensor integration",
+    "load cell",
+    "ultrasonic"
+   ],
+   "roles": [
+    "embedded",
+    "robotics"
+   ]
+  },
+  {
+   "term": "Python",
+   "aliases": [
+    "python3",
+    "scripting"
+   ],
+   "roles": [
+    "ai",
+    "swe",
+    "embedded",
+    "hw",
+    "robotics"
+   ]
+  },
+  {
+   "term": "Test automation",
+   "aliases": [
+    "automated testing",
+    "test framework",
+    "test frameworks",
+    "regression testing",
+    "regression"
+   ],
+   "roles": [
+    "swe",
+    "embedded",
+    "hw"
+   ]
+  },
+  {
+   "term": "CI/CD",
+   "aliases": [
+    "continuous integration",
+    "ci pipeline",
+    "azure devops",
+    "github actions",
+    "jenkins"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Playwright",
+   "aliases": [],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "BDD",
+   "aliases": [
+    "gherkin",
+    "behavior-driven",
+    "cucumber"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Git",
+   "aliases": [
+    "version control",
+    "github"
+   ],
+   "roles": [
+    "swe",
+    "embedded",
+    "hw",
+    "ai",
+    "robotics"
+   ]
+  },
+  {
+   "term": "Machine learning",
+   "aliases": [
+    "=ML",
+    "machine-learning"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "Deep learning",
+   "aliases": [
+    "neural networks",
+    "neural network",
+    "cnn",
+    "cnns"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "Computer vision",
+   "aliases": [
+    "vision",
+    "image classification",
+    "object detection",
+    "perception"
+   ],
+   "roles": [
+    "ai",
+    "robotics"
+   ]
+  },
+  {
+   "term": "PyTorch",
+   "aliases": [
+    "torch"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "TensorFlow",
+   "aliases": [
+    "keras"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "OpenCV",
+   "aliases": [],
+   "roles": [
+    "ai",
+    "robotics"
+   ]
+  },
+  {
+   "term": "YOLO",
+   "aliases": [
+    "yolov8",
+    "yolov5"
+   ],
+   "roles": [
+    "ai",
+    "robotics"
+   ]
+  },
+  {
+   "term": "Model evaluation",
+   "aliases": [
+    "=mAP",
+    "=IoU",
+    "precision",
+    "recall"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "Datasets",
+   "aliases": [
+    "data labeling",
+    "labeling",
+    "annotation",
+    "dataset"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "pandas",
+   "aliases": [
+    "numpy",
+    "data analysis",
+    "analytics"
+   ],
+   "roles": [
+    "ai",
+    "swe"
+   ]
+  },
+  {
+   "term": "LLMs",
+   "aliases": [
+    "llm",
+    "large language models",
+    "generative ai",
+    "genai",
+    "ai agents",
+    "agents"
+   ],
+   "roles": [
+    "ai",
+    "swe"
+   ]
+  },
+  {
+   "term": "CUDA",
+   "aliases": [
+    "gpu"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "MLOps",
+   "aliases": [
+    "model deployment",
+    "model serving"
+   ],
+   "roles": [
+    "ai"
+   ]
+  },
+  {
+   "term": "ROS 2",
+   "aliases": [
+    "ros",
+    "ros2",
+    "robot operating system"
+   ],
+   "roles": [
+    "robotics"
+   ]
+  },
+  {
+   "term": "Gazebo",
+   "aliases": [
+    "rviz",
+    "simulator",
+    "simulation environment"
+   ],
+   "roles": [
+    "robotics"
+   ]
+  },
+  {
+   "term": "Path planning",
+   "aliases": [
+    "a*",
+    "motion planning",
+    "planning",
+    "navigation"
+   ],
+   "roles": [
+    "robotics"
+   ]
+  },
+  {
+   "term": "Controls",
+   "aliases": [
+    "pid",
+    "control systems",
+    "feedback control",
+    "pure pursuit"
+   ],
+   "roles": [
+    "robotics",
+    "embedded"
+   ]
+  },
+  {
+   "term": "SLAM",
+   "aliases": [
+    "localization",
+    "mapping",
+    "cartographer",
+    "mcl",
+    "particle filter"
+   ],
+   "roles": [
+    "robotics"
+   ]
+  },
+  {
+   "term": "LiDAR",
+   "aliases": [
+    "lidar",
+    "laser scan",
+    "laserscan"
+   ],
+   "roles": [
+    "robotics",
+    "ai"
+   ]
+  },
+  {
+   "term": "Sensor fusion",
+   "aliases": [
+    "kalman",
+    "ekf"
+   ],
+   "roles": [
+    "robotics"
+   ]
+  },
+  {
+   "term": "Autonomous systems",
+   "aliases": [
+    "autonomy",
+    "autonomous",
+    "self-driving",
+    "robotics"
+   ],
+   "roles": [
+    "robotics",
+    "ai"
+   ]
+  },
+  {
+   "term": "MATLAB",
+   "aliases": [
+    "simulink"
+   ],
+   "roles": [
+    "robotics",
+    "hw",
+    "embedded"
+   ]
+  },
+  {
+   "term": "React",
+   "aliases": [
+    "react.js",
+    "reactjs"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Next.js",
+   "aliases": [
+    "nextjs"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "JavaScript",
+   "aliases": [
+    "typescript",
+    "js",
+    "node.js",
+    "nodejs"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "SQL",
+   "aliases": [
+    "postgresql",
+    "postgres",
+    "supabase",
+    "mysql",
+    "database",
+    "databases"
+   ],
+   "roles": [
+    "swe",
+    "ai"
+   ]
+  },
+  {
+   "term": "REST APIs",
+   "aliases": [
+    "=REST",
+    "=RESTful",
+    "api",
+    "apis"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Java",
+   "aliases": [],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Android",
+   "aliases": [],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Authentication",
+   "aliases": [
+    "oauth",
+    "rbac",
+    "access control"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Docker",
+   "aliases": [
+    "containers",
+    "kubernetes"
+   ],
+   "roles": [
+    "swe",
+    "ai"
+   ]
+  },
+  {
+   "term": "AWS",
+   "aliases": [
+    "cloud",
+    "azure",
+    "gcp"
+   ],
+   "roles": [
+    "swe",
+    "ai"
+   ]
+  },
+  {
+   "term": "Full-stack",
+   "aliases": [
+    "full stack",
+    "frontend",
+    "front-end",
+    "backend",
+    "back-end",
+    "web development"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Leadership",
+   "aliases": [
+    "lead",
+    "leadership",
+    "mentoring",
+    "mentored",
+    "managed",
+    "project management",
+    "co-led"
+   ],
+   "roles": [
+    "swe",
+    "ai",
+    "embedded",
+    "hw",
+    "robotics"
+   ]
+  },
+  {
+   "term": "Agile",
+   "aliases": [
+    "scrum",
+    "sprint",
+    "sprints"
+   ],
+   "roles": [
+    "swe"
+   ]
+  },
+  {
+   "term": "Debugging",
+   "aliases": [
+    "debug",
+    "troubleshooting",
+    "root cause",
+    "triage"
+   ],
+   "roles": [
+    "hw",
+    "embedded",
+    "swe"
+   ]
+  },
+  {
+   "term": "Documentation",
+   "aliases": [
+    "test procedures",
+    "technical writing",
+    "documentation"
+   ],
+   "roles": [
+    "hw",
+    "embedded",
+    "swe"
+   ]
+  },
+  {
+   "term": "Computer architecture",
+   "aliases": [
+    "cpu design",
+    "processor design",
+    "datapath",
+    "lc-3",
+    "microarchitecture"
+   ],
+   "roles": [
+    "hw"
+   ]
+  }
+ ]
+}

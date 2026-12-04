@@ -1,0 +1,176 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+% Compiled from data/resume.json by the resume compiler at aryan47230.github.io/resume.html
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.3in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% Preset: AI / ML Engineering
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Aryan Aryan} \\ \vspace{1pt}
+    \small \href{mailto:aryan15@illinois.edu}{\underline{aryan15@illinois.edu}} $|$
+    \href{https://www.linkedin.com/in/aryan-aryan-172203233/}{\underline{linkedin.com/in/aryan}} $|$
+    \href{https://github.com/aryan47230}{\underline{github.com/aryan}} \\ \vspace{2pt}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Illinois, Urbana-Champaign}{Urbana-Champaign, IL}
+      {B.S. Electrical Engineering Science, Minor in Computer Science}{Aug. 2024 -- May 2028}
+      \resumeItemListStart
+        \resumeItem{Coursework: Programming Methods for ML, Data Structures \& Algorithms, Digital Systems Laboratory, Computer Systems Programming, Analog Signal Processing, Computing and Electronics}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {BeaconMedaes (Atlas Copco Group): Medical Gas Solutions}{Rock Hill, SC}
+      {Software Quality Intern}{June 2026 -- Aug 2026}
+      \resumeItemListStart
+        \resumeItem{Automated regression tests using \textbf{Python, Playwright, and Gherkin BDD} framework; boosted \textbf{Azure DevOps CI/CD} pipeline from \textbf{67\%} to \textbf{90\%} successful builds and reducing runtime by \textbf{20.1\%}}
+        \resumeItem{Developed \textbf{30+ Python-based Modbus validation scripts} for STM32-based alarm PCBs, increasing \textbf{embedded test coverage} for critical I/O, sensor, relay, and secure-register flows}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Illini EV Concept: Embedded Software Systems}{Champaign, IL}
+      {Autonomous Team Member}{Jan. 2025 -- Dec. 2025}
+      \resumeItemListStart
+        \resumeItem{Built \textbf{YOLOv8 perception pipeline} in ROS 2 over camera and LiDAR streams; trained and evaluated models in \textbf{PyTorch/OpenCV}, achieving \textbf{IoU greater than 0.65} and \textbf{mAP approx. 0.70}}
+        \resumeItem{Developed \textbf{Python-based validation scripts} to verify A*-based path planning across simulated environments, documenting trajectory correctness and collision-free results}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {SIGRobotics @ UIUC: F1TENTH Autonomous Racing}{Champaign, IL}
+      {Robotics Engineer}{Jan. 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Developed an \textbf{autonomous navigation and safety stack in ROS 2}: \textbf{PID wall following}, reactive \textbf{Follow-the-Gap} obstacle avoidance, and LaserScan-driven \textbf{iTTC emergency braking}}
+        \resumeItem{Set up the \textbf{AutoDRIVE} simulator and team racing stack; compared \textbf{Cartographer and MCL localization} with \textbf{pure pursuit} control toward a \textbf{14.22 s} team lap at 5.69 m/s}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Siebel School of Computing: CS 124 Honors}{Champaign, IL}
+      {Course Lead}{Jan. 2026 -- Aug. 2026}
+      \resumeItemListStart
+        \resumeItem{Led development of a production \textbf{Next.js and React} platform serving active course operations; organized \textbf{5+ technical workshops} on LLM systems, AI agents, and full-stack architecture}
+        \resumeItem{Co-led Illinois' largest undergraduate-run CS course supporting \textbf{200+ students}, managing \textbf{20+ project managers and developers} using structured sprint planning and Git workflows}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{AI Inventory Automation System} $|$ \emph{Python, Arduino, Node-RED, SQL}}{Sep. -- Dec. 2025}
+          \resumeItemListStart
+            \resumeItem{Built \textbf{Python analytics pipeline} processing \textbf{3,204 inventory records}, generating \textbf{3,084 diagnostic KPI alerts} (96.3\% coverage) identifying stockout risk, demand mismatches, and zone imbalances (\textit{Undergraduate Research})}
+            \resumeItem{Connected forecasted demand and reorder-point logic to a \textbf{Node-RED} workflow, cutting replenishment decision time by approx. \textbf{40\%}}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Strike Urbana: FPGA Motion-Controlled Bowling} $|$ \emph{SystemVerilog, Vivado, Python, I2C}}{Fall 2026}
+          \resumeItemListStart
+            \resumeItem{Verified physics RTL \textbf{bit-exact against a Python golden model}; tuned collisions so pocket hits strike \textbf{97\%} of the time while head-on hits leave realistic splits}
+            \resumeItem{Streamed \textbf{200 Hz motion telemetry over UART} into a capture tool that labels each swing, used to tune detection thresholds}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Testing and Validation}{: Python, Modbus/RTU, HIL testing, functional testing, defect triage, test procedures, SDLC} \\
+     \textbf{Robotics and ML}{: ROS 2, Gazebo, PID control, A* planning, YOLOv8, PyTorch, OpenCV, LiDAR} \\
+     \textbf{Tools and Platforms}{: Azure DevOps, Git, Playwright, Allure, Qase, ClickUp, ROS 2, PyTorch, OpenCV} \\
+     \textbf{Software}{: React, Next.js, Supabase (PostgreSQL), JavaScript, Java, SQL, Google Workspace}
+    }}
+ \end{itemize}
+
+%-------------------------------------------
+\end{document}

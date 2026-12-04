@@ -12,7 +12,7 @@ import stories as ST  # noqa: E402
 
 def asset_version():
     h = hashlib.sha1()
-    for f in ("style.css", "site.js"):
+    for f in ("style.css", "site.js", "compiler/app.mjs", "compiler/engine.mjs", "data/resume.json", "data/keywords.json"):
         h.update((ROOT / f).read_bytes())
     return h.hexdigest()[:8]
 
@@ -83,7 +83,7 @@ def role_pill():
 
 
 def header(current):
-    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}{" data-resume-link" if h == "resume.html" else ""}>{t}</a>' for h, t in NAV)
+    links = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in NAV)
     return f"""<body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
@@ -325,25 +325,9 @@ def pick(bullets, r, n):
 
 
 def build_resume(r):
-    R = C.RESUME
-    E = R["education"]
-    exp = sorted([e for e in R["experience"] if e["roles"].get(r, 0) >= 3], key=lambda e: -e["roles"][r])
-    # keep chronological among the top ones for readability
-    order = {id(e): i for i, e in enumerate(R["experience"])}
-    exp = sorted(exp[:5], key=lambda e: order[id(e)])
-    projs = sorted([p for p in R["projects"] if p["roles"].get(r, 0) >= 5], key=lambda p: -p["roles"][r])[:2]
-    budget = {e["org"] + e["title"]: (3 if e["roles"][r] >= 8 else 2 if e["roles"][r] >= 5 else 1) for e in exp}
-    exp_html = ""
-    for e in exp:
-        b = pick(e["bullets"], r, budget[e["org"] + e["title"]])
-        if not b:
-            continue
-        exp_html += f'<div class="r-item"><div class="r-row"><b>{e["org"]}</b><span>{e["where"]}</span></div><div class="r-row sub"><i>{e["title"]}</i><span>{e["when"]}</span></div><ul>' + "".join(f"<li>{x}</li>" for x in b) + "</ul></div>"
-    proj_html = ""
-    for p in projs:
-        b = pick(p["bullets"], r, 3 if p["roles"][r] >= 8 else 2)
-        proj_html += f'<div class="r-item"><div class="r-row"><b>{p["name"]}</b> <span class="stack">{p["stack"]}</span><span>{p["when"]}</span></div><ul>' + "".join(f"<li>{x}</li>" for x in b) + "</ul></div>"
-    skills = "".join(f"<p><b>{k}:</b> {v}</p>" for k, v in R["skills"][r])
+    # Body comes from the shared resume engine (compiler/engine.mjs via tools/presets.mjs), so the
+    # web version is exactly what the LaTeX PDF contains.
+    body = (ROOT / "resumes" / "html" / f"{r}.html").read_text(encoding="utf-8")
     switch = "".join(f'<a href="resume-{x}.html"{" aria-current=\"page\"" if x == r else ""}>{C.ROLES[x]["short"]}</a>' for x in C.ROLE_ORDER)
     html = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -352,24 +336,64 @@ def build_resume(r):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
 <link rel="stylesheet" href="style.css?v={V}"></head>
 <body class="resume-body">
-<div class="r-bar"><a href="index.html">← Portfolio</a><nav aria-label="Resume role">{switch}</nav><a class="pdf-link" href="{resume_pdf(r)}" target="_blank" rel="noopener">Open PDF</a></div>
+<div class="r-bar"><a href="index.html">← Portfolio</a><nav aria-label="Resume role">{switch}</nav><span class="r-acts"><a href="resumes/tex/{resume_pdf(r).split("/")[1][:-4]}.tex">LaTeX source</a><a class="pdf-link" href="{resume_pdf(r)}" target="_blank" rel="noopener">Open PDF</a></span></div>
 <main class="resume" id="main">
-<header><h1>{C.FULL_NAME}</h1><p><a href="mailto:{C.EMAIL}">{C.EMAIL}</a> | <a href="{C.LINKEDIN}">linkedin.com/in/aryan-aryan-172203233</a> | <a href="{C.GITHUB}">github.com/aryan47230</a> | <a href="{C.SITE}for-{r}.html">aryan47230.github.io</a></p></header>
-<h2>Education</h2>
-<div class="r-item"><div class="r-row"><b>{E['school']}</b><span>{E['where']}</span></div><div class="r-row sub"><i>{E['degree']}</i><span>{E['when']}</span></div><ul><li>Coursework: {E['courses'][r]}</li></ul></div>
-<h2>Experience</h2>{exp_html}
-<h2>Projects</h2>{proj_html}
-<h2>Technical Skills</h2><div class="r-skills">{skills}</div>
+{body}
 </main></body></html>
 """
     write(f"resume-{r}.html", html)
 
 
 def build_resume_index():
-    cards = "".join(f'<article class="rcard" data-a="up"><b>{C.ROLES[r]["label"]}</b><span>{C.ROLES[r]["covers"]}</span><div class="resume-actions"><a href="{resume_pdf(r)}" target="_blank" rel="noopener">Open PDF</a><a href="resume-{r}.html">Web version</a></div></article>' for r in C.ROLE_ORDER)
-    hero = page_hero("Resume", "One resume per role", "Choose a role to open its one-page PDF or read the web version. Each uses the same project and experience stories.", crumb=crumbs((None, "Resume")))
-    html = head("Resume | Aryan", "Role-specific resumes generated from Aryan's portfolio.") + header("resume.html") + \
-        f'<main id="main">{hero}<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="rgrid">{cards}</div></section></div></main>' + footer()
+    """The resume compiler: presets per role, or a resume tailored to a pasted job description.
+    Logic lives in compiler/app.mjs + compiler/engine.mjs; this is the static shell (works as a
+    plain list of PDFs without JavaScript)."""
+    roles = "".join(f'<button type="button" class="rc-role" data-role="{r}" aria-pressed="false"><b>{C.ROLES[r]["short"]}</b><span>{C.ROLES[r]["covers"]}</span></button>' for r in C.ROLE_ORDER)
+    nojs = "".join(f'<li><a href="{resume_pdf(r)}">{C.ROLES[r]["label"]} (PDF)</a> · <a href="resume-{r}.html">web</a></li>' for r in C.ROLE_ORDER)
+    pipe = "".join(f'<li data-step="{k}"><i></i><b>{t}</b><span>{d}</span></li>' for k, t, d in [
+        ("parse", "Parse", "Read the posting, split it into requirements"),
+        ("extract", "Extract", "Find the skills it names, with synonyms"),
+        ("embed", "Embed", "MiniLM sentence model, running in your browser"),
+        ("rank", "Rank", "Score every verified line against every requirement"),
+        ("fit", "Fit", "Keep the strongest lines that fit one page"),
+        ("typeset", "Typeset", "Write LaTeX in Jake's resume template"),
+        ("compile", "Compile", "pdflatex, via LaTeX-on-HTTP")])
+    hero = page_hero("Resume compiler", "A resume compiled for your role",
+                     "Every resume here is compiled from one file of verified experience into LaTeX. Pick the role you're hiring for, or paste your job description and the compiler chooses and orders the lines that match it. It never writes new claims.",
+                     crumb=crumbs((None, "Resume")))
+    body = f"""<div class="wrap"><section class="rc" id="rc">
+<div class="rc-side">
+<div class="rc-tabs" role="tablist" aria-label="Resume source">
+<button type="button" role="tab" id="tab-preset" aria-controls="panel-preset" aria-selected="true"><span>01</span>Pick a role</button>
+<button type="button" role="tab" id="tab-jd" aria-controls="panel-jd" aria-selected="false"><span>02</span>Tailor to a job</button></div>
+
+<div class="rc-panel" id="panel-preset" role="tabpanel" aria-labelledby="tab-preset">
+<p class="rc-hint">Five presets, each compiled from the same data with different priorities.</p>
+<div class="rc-roles">{roles}</div>
+<div class="rc-acts" id="preset-acts"></div>
+<noscript><ul class="rc-nojs">{nojs}</ul></noscript>
+</div>
+
+<div class="rc-panel" id="panel-jd" role="tabpanel" aria-labelledby="tab-jd" hidden>
+<label class="rc-label" for="jd">Job description</label>
+<textarea id="jd" rows="9" placeholder="Paste the posting here: responsibilities, required and preferred qualifications."></textarea>
+<div class="rc-row"><label class="rc-file">Upload .txt, .md or .pdf<input type="file" id="jdfile" accept=".txt,.md,.pdf,text/plain,application/pdf"></label><button type="button" class="rc-link" id="sample">Try a sample FPGA posting</button></div>
+<button type="button" class="btn solid rc-go" id="run">{ICON['arrow']}Compile my resume for this job</button>
+<p class="rc-fine"><b>Private by design.</b> The job description is read and ranked entirely in your browser. Only the finished resume's LaTeX source is sent to a public LaTeX compiler to make the PDF.</p>
+<ol class="rc-pipe" id="pipe">{pipe}</ol>
+<div class="rc-acts" id="jd-acts"></div>
+</div>
+</div>
+
+<div class="rc-main">
+<div class="rc-metrics" id="metrics" hidden></div>
+<div class="rc-view"><div class="rc-viewbar"><span id="viewtitle">Preview</span><div class="rc-seg" role="group" aria-label="Preview format"><button type="button" data-view="web" aria-pressed="true">Web</button><button type="button" data-view="pdf" aria-pressed="false">LaTeX PDF</button></div></div>
+<div class="rc-paper resume" id="paper"></div><iframe class="rc-pdf" id="pdf" title="Compiled LaTeX PDF" hidden></iframe></div>
+</div>
+</section></div>"""
+    extra = f'<script type="module" src="compiler/app.mjs?v={V}"></script>'
+    html = head("Resume compiler | Aryan", "Role-specific resumes compiled to LaTeX, or tailored to your job description in the browser.", extra=extra) + header("resume.html") + \
+        f'<main id="main">{hero}{body}</main>' + footer()
     write("resume.html", html)
 
 
@@ -419,6 +443,8 @@ def build_redirects():
 
 
 def main():
+    import subprocess
+    subprocess.run(["node", str(ROOT / "tools" / "presets.mjs")], check=True)
     build_home()
     for i, s in enumerate(C.STORIES):
         build_story(i, s)
