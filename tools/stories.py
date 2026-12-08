@@ -355,19 +355,32 @@ S["inventory"] = f"""
 
 # =================================================================== HACKILLINOIS
 S["hackillinois"] = f"""
-<section id="brief" data-toc="The brief">
-<span class="sn">01 · The brief</span><h2>36 hours, one rover, uneven ground</h2>
-<p class="lead" data-a="up">John Deere's hardware track at HackIllinois 2026 asked for something that works in the field. We built a small rover that looks at terrain, decides where it's uneven, and levels it with a loader bucket we designed and 3D-printed during the event.</p>
-{numbers([("36 h", "build time"), ("3", "processors talking"), ("1", "3D-printed bucket"), ("100%", "manual override")])}
+<section id="brief" data-toc="The challenge">
+<span class="sn">01 · The challenge</span><h2>Flatten a sandbox you can't see under</h2>
+<p class="lead" data-a="up">John Deere Construction &amp; Forestry ran a sand-leveling challenge at HackIllinois 2026. Before anything gets built on a site, the ground has to be graded flat. The brief scaled that down: start from a hobby robot kit, add whatever motors, 3D-printed parts and compute you want, and level a sandbox hiding a mystery terrain shape underneath. We had about 36 hours, and our kit was the Easy tier, a SunFounder GalaxyRVR.</p>
+{beats([("Levelness · 50 pts", "Judged 0–10 on how flat the sand ends up. A score under 5 means speed points don't count at all."),
+        ("Speed · 30 pts", "Ranked against teams on the same kit, with a 10-minute cap."),
+        ("Autonomy bonus", "+10 for an autonomous component, +20 if the machine levels entirely on its own."),
+        ("Every touch costs", "−2 each time someone has to fix, swap or reposition anything mid-run, and the clock keeps running.")])}
+{fig("media/hack-sandbox.jpg", 1200, 696, "The challenge sandbox with a projected colour height map showing raised sand and low pits, a GalaxyRVR rover at the far edge", "The judging sandbox. The projected colours show sand height, so you can see the hidden terrain. The rover at the back is a GalaxyRVR, the same kit we used.")}
 </section>
 
 <section id="system" data-toc="System">
-<span class="sn">02 · Architecture</span><h2>Eye, brain, muscles</h2>
-{chain([("ESP32-CAM", "terrain images"), ("Raspberry Pi", "vision + decisions"), ("Serial / GPIO", "commands"), ("Arduino UNO", "C firmware · motors"), ("Loader bucket", "level the ground")])}
-<p data-a="up">The <b>Raspberry Pi</b> is the onboard computer, pulling frames from an <b>ESP32-CAM</b> over serial/GPIO for real-time terrain analysis. It sends commands to an <b>Arduino UNO</b> running my C firmware for motor control and sensing. The base is a SunFounder GalaxyRVR, which we assembled and wired ourselves.</p>
-{callout("Always keep a way out", "Autonomous leveling runs the loop on its own, but a manual override can take control at any time. In a 36-hour build, that fallback is what lets you demo even when the autonomy is having a bad minute.")}
+<span class="sn">02 · Architecture</span><h2>See the high spots, then drive to them</h2>
+{chain([("ESP32-CAM", "images of the sand"), ("Raspberry Pi 5", "16 GB · contour map"), ("Serial", "drive commands"), ("Arduino rover", "C firmware · motors"), ("3D-printed plow", "cut and fill")])}
+<p data-a="up">An <b>ESP32-CAM</b> watches the sand. A <b>Raspberry Pi 5 (16 GB)</b> turns its frames into a contour map of the surface, which shows where the high ridges and low pits are, and tracks how the level changes as the rover works. The Pi sends drive commands to the <b>Arduino</b> on the GalaxyRVR, which runs my C firmware for motor control, terrain traversal and the ultrasonic and IR sensors. A 3D-printed plow on the front moves sand from high spots into low ones.</p>
+<p data-a="up">We built it as modules so the plow, camera mount and electronics could each be swapped on their own. The judges' design notes credited the framing (leveling is a real problem in construction and farming), our research into how industry grades ground, and our planned and simulated path for the rover.</p>
+{callout("Always keep a way out", "The rover drives its path autonomously, but a manual override can take control at any time. In a 36-hour build, that fallback is what lets you finish a run when the autonomy gets stuck.")}
 {gallery([fig("media/hack-rover.jpg", 1400, 1049, "GalaxyRVR rover on the assembly manual, wired to the controller board with blue underglow", "Mid-build: the GalaxyRVR chassis wired up on top of its own assembly manual."),
           fig("media/hack-rover-cam.jpg", 720, 1280, "Close-up of the rover's ESP32-CAM, ultrasonic sensor and IR sensor modules", "The rover's eyes: ESP32-CAM above the ultrasonic and IR sensor modules.")])}
+</section>
+
+<section id="results" data-toc="Results">
+<span class="sn">03 · Results</span><h2>Level and fast, but we touched it too often</h2>
+<p data-a="up">Our run finished in 6:35. From the judges' scoring sheet:</p>
+{numbers([("36.4 / 50", "levelness"), ("28 / 30", "speed"), ("+10", "autonomy bonus"), ("73.0", "total score")])}
+{callout("What cost us", "We had to step in 9 times during the run, at −2 each. That's 18 points lost, nearly double what the autonomy bonus earned us. The rover could level, but it couldn't get itself out of trouble.", "warn")}
+<p data-a="up"><b>What I'd change:</b> close the loop. The contour map already knew where the sand was still high, but recovery wasn't automatic. Stall detection from motor current, a scripted back-off-and-retry when the plow digs in, and re-planning from the latest contour map would have saved most of those touches. Those 18 points would have taken us from 73.0 to 91.0, ahead of every team but the winner.</p>
 </section>
 """
 
