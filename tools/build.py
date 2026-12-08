@@ -128,11 +128,44 @@ def role_order_style(slug):
     return ";".join(f"--o-{r}:{C.ROLES[r]['order'].index(slug) if slug in C.ROLES[r]['order'] else 50}" for r in C.ROLE_ORDER)
 
 
+def disc_line(s):
+    """Primary discipline in bold, the rest as a quiet 'also' list."""
+    d = s.get("disc") or []
+    if not d:
+        return ""
+    also = " · ".join(C.DISCIPLINES[x]["short"] for x in d[1:])
+    also = f'<span>also {also}</span>' if also else ""
+    return f'<p class="disc"><b data-d="{d[0]}">{C.DISCIPLINES[d[0]]["short"]}</b>{also}</p>'
+
+
 def card(s, cls="card", anim="up"):
     m = f'<p class="metric">{s["metric"]}</p>' if s.get("metric") else ""
-    return f"""<a class="{cls}" href="{s['slug']}.html" data-cat="{' '.join(s['cat'])}" data-a="{anim}" style="{role_order_style(s['slug'])}">
+    return f"""<a class="{cls}" href="{s['slug']}.html" data-cat="{' '.join(s['cat'])}" data-disc="{' '.join(s.get('disc', []))}" data-a="{anim}" style="{role_order_style(s['slug'])}">
 {thumb(s)}
-<div class="body"><span class="eyebrow">{s['kicker']}</span><h3>{s['title']}</h3><p>{s['hook']}</p>{m}{tags(s['tags'][:4])}</div></a>"""
+<div class="body"><span class="eyebrow">{s['kicker']}</span><h3>{s['title']}</h3>{disc_line(s)}<p>{s['hook']}</p>{m}{tags(s['tags'][:4])}</div></a>"""
+
+
+def stack_map():
+    """Silicon-to-software map: one column per story, one row per discipline.
+    A filled cell is the story's primary discipline, a soft cell a secondary one."""
+    stories = sorted(C.STORIES, key=lambda s: (C.DISC_ORDER.index(s["disc"][0]), C.DISC_ORDER.index(s["disc"][-1])))
+    head_cells = "".join(f'<th scope="col"><a href="{s["slug"]}.html"><span>{s["short"]}</span></a></th>' for s in stories)
+    rows = ""
+    for d in C.DISC_ORDER:
+        D = C.DISCIPLINES[d]
+        cells = ""
+        for s in stories:
+            if s["disc"][0] == d:
+                cells += f'<td class="on p"><a href="{s["slug"]}.html" title="{s["short"]}: primary {D["short"]}" aria-label="{s["short"]}, primary: {D["short"]}"></a></td>'
+            elif d in s["disc"]:
+                cells += f'<td class="on"><a href="{s["slug"]}.html" title="{s["short"]}: also {D["short"]}" aria-label="{s["short"]}, also: {D["short"]}"></a></td>'
+            else:
+                cells += '<td></td>'
+        n = sum(1 for s in stories if d in s["disc"])
+        rows += f'<tr><th scope="row"><button type="button" data-pick="{d}"><b>{D["short"]}</b><span>{D["layer"]} · {n} stories</span></button></th>{cells}</tr>'
+    legend = '<p class="smap-legend"><span class="k p"></span>primary focus <span class="k"></span>also involved · Click a row to filter the stories below, or a column to open one.</p>'
+    return (f'<div class="smap" data-a="up"><div class="smap-scroll"><table><caption>Every story, mapped from silicon to software</caption>'
+            f'<thead><tr><td></td>{head_cells}</tr></thead><tbody>{rows}</tbody></table></div>{legend}</div>')
 
 
 def band(inner, cls="band"):
@@ -281,12 +314,14 @@ def build_story(i, s):
     else:
         side = f'<figure class="cover rise" style="--d:.2s"><div style="width:100%;height:100%;view-transition-name:p-{s["slug"]}">{gthumb(s["flow"])}</div></figure>'
     fams = " ".join(f'<a href="for-{r}.html">{C.ROLES[r]["short"]}</a>' for r in s["cat"])
+    discs = " ".join(f'<a href="projects.html?d={d}"{" class=\"p\"" if k == 0 else ""}>{C.DISCIPLINES[d]["short"]}</a>' for k, d in enumerate(s.get("disc", [])))
     hero = page_hero(s["kicker"], s["title"], s["hook"], side=side, crumb=crumbs(("projects.html", "Projects"), (None, s["short"])),
                      extra=f'<div class="rise" style="--d:.26s">{tags(s["tags"])}<dl class="meta">{meta}</dl></div>')
     body = ST.S[s["slug"]]
     secs = re.findall(r'<section id="([^"]+)" data-toc="([^"]+)"', body)
     toc = ('<aside class="toc"><nav aria-label="On this page"><span class="t">On this page</span>' + "".join(f'<a href="#{a}">{b}</a>' for a, b in secs) +
-           f'<span class="t" style="margin-top:18px">Relevant for</span><p class="fams">{fams}</p></nav></aside>')
+           f'<span class="t" style="margin-top:18px">Disciplines</span><p class="fams discs">{discs}</p>'
+           f'<span class="t" style="margin-top:14px">Relevant for</span><p class="fams">{fams}</p></nav></aside>')
     def pn_for(order):
         k = order.index(s["slug"])
         p, n = C.story(order[k - 1]), C.story(order[(k + 1) % len(order)])
@@ -399,12 +434,13 @@ def build_resume_index():
 
 # ----------------------------------------------------------------- other pages
 def build_projects():
-    cats = [("all", "All")] + [(r, C.ROLES[r]["short"]) for r in C.ROLE_ORDER]
-    btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in cats)
+    cats = [("all", "All")] + [(d, C.DISCIPLINES[d]["short"]) for d in C.DISC_ORDER]
+    btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}<span>{sum(1 for s in C.STORIES if k == "all" or k in s["disc"])}</span></button>' for k, t in cats)
     cards = "".join(card(s) for s in C.STORIES)
-    hero = page_hero("Projects", "Every story", "Experiences, projects and coursework, each written as the story of a problem. Filter by the kind of role you're hiring for.", crumb=crumbs((None, "Projects")))
-    body = f'<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:64px"><div class="sec-body"><div class="filters" data-for="grid" role="group" aria-label="Filter">{btns}</div><div class="cards three scoped" id="grid">{cards}</div></div></section></div>'
-    write("projects.html", head("Projects | Aryan", "All of Aryan's project stories.") + header("projects.html") + f'<main id="main">{hero}{body}</main>' + footer())
+    hero = page_hero("Projects", "Every story", "Experiences, projects and coursework, each written as the story of a problem. Most of them cross more than one discipline, so the map below shows where each one sits between silicon and software.", crumb=crumbs((None, "Projects")))
+    body = (f'<div class="wrap"><section class="sec" style="grid-template-columns:1fr;padding-top:56px"><div class="sec-body">{stack_map()}'
+            f'<div class="filters" data-for="grid" data-key="disc" role="group" aria-label="Filter by discipline">{btns}</div><div class="cards three" id="grid">{cards}</div></div></section></div>')
+    write("projects.html", head("Projects | Aryan", "All of Aryan's project stories, mapped from RTL and FPGA through firmware, robotics and ML to software.") + header("projects.html") + f'<main id="main">{hero}{body}</main>' + footer())
 
 
 def build_experience():

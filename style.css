@@ -1037,3 +1037,29 @@ figure.hero-video img { width: 100%; height: auto; border-radius: 10px; display:
   .arch-link { display: none; }
   .arch-cols { grid-template-columns: 1fr; gap: 16px; }
 }
+
+
+/* ---------- Disciplines: card line, story sidebar, stack map ---------- */
+.card .disc { margin: -2px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font: 500 .72rem var(--f-mono); color: var(--ink-2); }
+.card .disc b { font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; }
+.fams.discs a.p { font-weight: 700; color: var(--accent); }
+.smap { margin: 0 0 28px; border: 1px solid var(--rule); border-radius: 14px; background: var(--sheet); overflow: hidden; }
+.smap-scroll { overflow-x: auto; }
+.smap table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 760px; }
+.smap caption { text-align: left; padding: 16px 18px 6px; font: 800 1.05rem var(--f-display); font-stretch: 108%; }
+.smap thead th { vertical-align: bottom; height: 128px; padding: 0 0 8px; width: 46px; }
+.smap thead th a { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font: 600 .72rem var(--f-mono); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.smap thead th a:hover { color: var(--accent); }
+.smap tbody th { text-align: left; padding: 0; width: 1%; white-space: nowrap; border-top: 1px solid var(--rule); }
+.smap tbody th button { appearance: none; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; padding: 9px 16px 9px 18px; display: flex; flex-direction: column; width: 100%; }
+.smap tbody th button b { font: 700 .9rem var(--f-display); font-stretch: 106%; }
+.smap tbody th button span { font: 500 .66rem var(--f-mono); color: var(--ink-2); }
+.smap tbody th button:hover b, .smap tr.sel th b { color: var(--accent); }
+.smap td { border-top: 1px solid var(--rule); padding: 0; text-align: center; height: 44px; }
+.smap td.on a { display: block; margin: 9px auto; width: 26px; height: 26px; border-radius: 7px; background: color-mix(in srgb, var(--accent) 22%, transparent); transition: transform .2s var(--ease); }
+.smap td.on.p a { background: var(--accent); }
+.smap td.on a:hover { transform: scale(1.15); }
+.smap tr.sel td, .smap tr.sel th { background: var(--accent-soft); }
+.smap-legend { margin: 0; padding: 10px 18px 14px; border-top: 1px solid var(--rule); font-size: .8rem; color: var(--ink-2); max-width: none !important; }
+.smap-legend .k { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 10px; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.smap-legend .k.p { background: var(--accent); margin-left: 0; }

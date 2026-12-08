@@ -231,8 +231,7 @@ S["autonomy-stack"] = f"""
 <section id="stack" data-toc="The stack">
 <span class="sn">02 · Architecture</span><h2>The stack as a graph</h2>
 <p data-a="up">In ROS 2 every piece is a node publishing and subscribing to topics. That's what makes a stack like this testable: you can replay sensor data into perception, or feed planning a known world, without the rest running.</p>
-{chain([("Camera + LiDAR", "sensor topics"), ("YOLOv8 node", "PyTorch · OpenCV"), ("Detections", "boxes + classes"), ("A* planner", "grid search"), ("Trajectory", "to controller"), ("Gazebo / RViz", "simulate · inspect")],
-        "Perception and planning are separate nodes, so each can be validated on its own.")}
+{fig("media/evc-vehicle-architecture.jpg", 1600, 708, "Vehicle architecture: ZED 2i stereo camera and planned LiDAR into an NVIDIA Jetson Nano running teleop, controls and camera nodes, linked over 2.4 GHz Wi-Fi to an Ubuntu PC running perception and planning nodes, and over CAN to the car or simulator", "The car's compute split: the Jetson Nano on the vehicle runs teleop, controls and the ZED camera; perception and planning run on a GPU PC over Wi-Fi; CAN reaches the car or the simulator.", credit="Illini EV Concept autonomous team")}
 </section>
 
 <section id="perception" data-toc="Perception">
@@ -248,12 +247,18 @@ S["autonomy-stack"] = f"""
         ("Plan", "A* searches a path from start to goal."),
         ("Check", "Scripts verify the trajectory never intersects an obstacle and actually reaches the goal."),
         ("Record", "Results documented per environment, so regressions show up immediately.")])}
+{fig("media/evc-nav2-costmap.jpg", 1412, 812, "RViz with Nav2 active: costmap rings around obstacles, a cloud of AMCL particles around the robot, and a planned path curving to the goal", "What checking a path looks like in RViz. Obstacles are inflated into cost rings, the green cloud is AMCL's guess at where the robot is, and the red line is the global plan. This run: 2.87 m to go, zero recoveries.", credit="Illini EV Concept applied group, spring 2025")}
+</section>
+
+<section id="applied" data-toc="Applied &amp; EOH">
+<span class="sn">05 · Applied</span><h2>Making the stack something people could watch</h2>
+<p data-a="up">In spring 2025 the subteam split into a research group, which compared detectors (YOLO, RetinaNet, CenterNet), and an applied group, which built the ROS 2 side. I was on the applied side: getting ROS 2 Humble running on Ubuntu 22.04, learning the node and topic tooling, and preparing the simulated navigation demo the team showed at its Engineering Open House booth in April 2025.</p>
+{callout("Why simulation first", "A full-size car is slow and expensive to test on. In simulation you can replay the same scene, change one thing, and see exactly what the planner does, which is the only way to check paths for collisions one by one.")}
 </section>
 
 <section id="next" data-toc="What came next">
-<span class="sn">05 · Next</span><h2>From the car to the radio</h2>
-{fig("media/f1t-slam-mapping.jpg", 1240, 700, "Laptop running a ROS 2 mapping session with a live track map and car camera feed", "The same perception-to-map thinking, a year later: a ROS 2 mapping run at SIGRobotics F1TENTH.", credit="SIGRobotics F1TENTH team")}
-<p data-a="up">After a year in autonomy I moved to the embedded subteam to work on hardware that ships on the car: the <a href="lora-radio.html">driver radio over LoRa</a>. The robotics thread continued at SIGRobotics with <a href="f1tenth.html">F1TENTH racing</a>.</p>
+<span class="sn">06 · Next</span><h2>From the car to the radio</h2>
+<p data-a="up">After a year in autonomy I moved to the embedded subteam to work on hardware that ships on the car: the <a href="lora-radio.html">driver radio over LoRa</a>. Autonomy continued separately at SIGRobotics, where I race 1/10-scale cars in <a href="f1tenth.html">F1TENTH</a>.</p>
 </section>
 """
 
