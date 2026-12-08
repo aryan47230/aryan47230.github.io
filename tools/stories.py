@@ -14,6 +14,39 @@ def chain(steps, note=""):
     return f'<div class="chain-wrap" data-a="up"><ol class="chain">{items}</ol>{n}</div>'
 
 
+ARCH_ICONS = {
+    "cam": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+    "cpu": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>',
+    "servo": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="13" height="9" rx="1.5"/><circle cx="9.5" cy="12" r="2.5"/><path d="M9.5 12L19 5"/><circle cx="19.5" cy="4.5" r="1.6"/></svg>',
+    "rover": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="7" rx="2"/><path d="M8 8V5h8v3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="17.5" r="2.5"/></svg>',
+}
+
+
+def arch(uid, nodes, links, hint, start=0):
+    """Clickable system architecture: a row of component buttons (tabs) joined by labelled
+    arrows, and one detail panel per component. Without JS every panel is shown."""
+    flow = []
+    for i, n in enumerate(nodes):
+        sel = "true" if i == start else "false"
+        flow.append(f'<button type="button" class="arch-node" role="tab" id="{uid}-t{i}" aria-controls="{uid}-p{i}" aria-selected="{sel}">'
+                    f'{ARCH_ICONS[n["icon"]]}<b>{n["name"]}</b><span>{n["sub"]}</span></button>')
+        if i < len(links):
+            lab, d = links[i]
+            flow.append(f'<span class="arch-link arch-{d}" aria-hidden="true"><i>{lab}</i><span class="ln"></span></span>')
+    panels = []
+    for i, n in enumerate(nodes):
+        steps = "".join(f"<li>{x}</li>" for x in n["steps"])
+        specs = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in n["specs"])
+        code = f'<pre class="arch-code"><code>{n["code"]}</code></pre>' if n.get("code") else ""
+        note = f'<p class="arch-note">{n["note"]}</p>' if n.get("note") else ""
+        panels.append(f'<div class="arch-panel" role="tabpanel" id="{uid}-p{i}" aria-labelledby="{uid}-t{i}">'
+                      f'<p class="arch-kicker">{n["name"]}</p><h3>{n["title"]}</h3><p class="arch-role">{n["role"]}</p>'
+                      f'<div class="arch-cols"><div><p class="arch-h">How it works</p><ol>{steps}</ol></div>'
+                      f'<div><p class="arch-h">Specs</p><dl class="arch-specs">{specs}</dl>{code}</div></div>{note}</div>')
+    return (f'<div class="arch" data-arch data-a="up" data-start="{start}"><div class="arch-flow" role="tablist" aria-label="System components">{"".join(flow)}</div>'
+            f'<p class="arch-hint">{hint}</p>{"".join(panels)}</div>')
+
+
 def beats(items):
     return '<ol class="beats">' + "".join(
         f'<li data-a="up"><span class="n">{i + 1:02d}</span><div><b>{t}</b><p>{d}</p></div></li>' for i, (t, d) in enumerate(items)) + "</ol>"
@@ -354,6 +387,45 @@ S["inventory"] = f"""
 """
 
 # =================================================================== HACKILLINOIS
+HK_ARCH = arch("hk", [
+  dict(icon="rover", name="Arduino UNO", sub="motors · safety", title="Drives the rover and refuses to crash", role="Turns one-letter commands into motor PWM, and overrides them when something is in the way.",
+       steps=["Listens on UART at 9600 baud for <code>F</code>, <code>B</code>, <code>L</code>, <code>R</code> or <code>S</code> and ignores every other byte. The last valid command keeps running.",
+              "Drives two DC motors through a dual H-bridge. IN1–IN4 on pins 8–11 set direction, and ENA/ENB on PWM pins 5 and 6 set speed at 200/255 (about 78% duty).",
+              "Fires the ultrasonic sensor every loop with a 30 ms echo timeout. Under 20 cm it overrides any command: stop, pivot right for 500 ms, stop again.",
+              "Green LED while moving, red while stopped, so the state is readable from across the room."],
+       specs=[("MCU", "Arduino UNO"), ("Driver", "Dual H-bridge, 4 direction + 2 PWM enable pins"), ("Speed", "PWM 200 / 255"), ("Sensor", "Ultrasonic, trig A0 · echo A1"), ("Safety", "Stop and turn under 20 cm"), ("Input", "UART 9600, 1 char per command")],
+       code="if (distance &gt; 0 &amp;&amp; distance &lt; 20) {\n  stopMoving();  delay(200);\n  turnRight90(); delay(500);\n  stopMoving();  delay(300);\n}",
+       note="Turns are timed, not measured. With no wheel encoders or IMU, a 500 ms pivot is roughly 90° on firm ground and less in loose sand."),
+  dict(icon="cam", name="ESP32-CAM", sub="camera · Wi-Fi", title="Streams the sandbox and relays drive commands", role="The only board on Wi-Fi: it serves the camera feed and forwards drive commands to the Arduino.",
+       steps=["Starts the OV2640 on the AI-Thinker pinout with a 20 MHz XCLK, capturing QVGA (320×240) JPEG frames at quality 10 into a single frame buffer.",
+              "Joins Wi-Fi and serves an MJPEG stream on port 81 at <code>/stream</code>, sending each frame as one part of a <code>multipart/x-mixed-replace</code> response.",
+              "Runs a second HTTP server on port 80. <code>/move?dir=F|B|L|R|S</code> is validated and forwarded to the Arduino as one UART byte. Anything else gets HTTP 400."],
+       specs=[("Board", "AI-Thinker ESP32-CAM"), ("Sensor", "OV2640"), ("Frames", "QVGA JPEG, quality 10, 1 buffer"), ("Stream", "HTTP :81/stream, MJPEG"), ("Control", "HTTP :80/move"), ("Out", "UART, 1 byte per command")],
+       code="if (dir == \"F\" || dir == \"L\" || dir == \"R\" ||\n    dir == \"S\" || dir == \"B\") {\n  Serial.write(dir.charAt(0));\n  server.send(200, \"text/plain\", \"Sent \" + dir);\n}",
+       note="One frame buffer keeps latency low: each frame is grabbed, sent and returned before the next capture."),
+  dict(icon="cpu", name="Raspberry Pi 5", sub="OpenCV · 16 GB", title="Finds the high ground in the contour colours", role="A Python and OpenCV loop that segments the warm contour bands, picks one target, and turns where it sits in the frame into servo angles.",
+       steps=["Captures 640×480 at 30 fps with exposure and white balance locked, so the projected colours don't shift as the camera adapts.",
+              "Converts to HSV and thresholds red in two bands (hue 0–10 and 170–180), because red wraps around the hue circle.",
+              "Cleans the mask with a median blur, a morphological open and close, and one dilation.",
+              "Finds contours and keeps blobs of 550–200,000 px² with aspect ratio 0.25–4 and circularity of at least 0.25.",
+              "Scores each blob as area × circularity, minus 2 per pixel of distance from the last target, so it holds one high spot instead of jumping.",
+              "Smooths the target with an exponential moving average (α = 0.7), ignores errors under 6 px, and converts pixel error to degrees using the lens's 60° × 45° field of view.",
+              "Applies a 0.55 gain, rate-limits to 85°/s pan and 70°/s tilt, and sends <code>A,pan,tilt</code> at most 30 times a second, only when an angle moves by 0.05° or more.",
+              "After losing the target for 0.45 s, it sweeps pan end to end at 35°/s while easing tilt back to centre."],
+       specs=[("Stack", "Python · OpenCV · NumPy · pySerial"), ("Input", "640×480 @ 30 fps, fixed exposure/WB"), ("Segment", "HSV red, two hue bands"), ("Filter", "Area · aspect · circularity"), ("Control", "Gain 0.55 · EMA 0.7 · 6 px deadzone"), ("Out", "USB serial 115200, ≤ 30 Hz")],
+       code="angle_x = (err_x / (w / 2)) * (H_FOV / 2)\nangle_y = (err_y / (h / 2)) * (V_FOV / 2)\npan  += PAN_DIR  * angle_x * 0.55\ntilt += TILT_DIR * angle_y * 0.55",
+       note="Converting pixels to degrees through the field of view makes the gain lens-independent: the same 0.55 works whether the target is near the centre or the edge."),
+  dict(icon="servo", name="ESP32", sub="servo PWM", title="Turns angles into servo pulses", role="A dedicated PWM board, so camera aiming never competes with Wi-Fi or vision for CPU time.",
+       steps=["Reads serial into a line buffer, and throws the line away if it passes 80 characters (a corrupted or runaway line).",
+              "Parses <code>A,pan,tilt</code>, rejects anything malformed, and clamps both angles to 0–180°.",
+              "Drives two servos with hardware PWM through ESP32Servo at 50 Hz, mapping 0–180° to 500–2500 µs pulses on GPIO 18 (pan) and GPIO 19 (tilt).",
+              "Replies <code>OK,pan,tilt</code> so the Pi can confirm what was applied."],
+       specs=[("Library", "ESP32Servo, LEDC timers 0 and 1"), ("PWM", "50 Hz, 500–2500 µs"), ("Pins", "GPIO 18 pan · GPIO 19 tilt"), ("Protocol", "<code>A,PAN,TILT</code> @ 115200"), ("Power", "External regulated 5 V, common ground")],
+       code="panServo.setPeriodHertz(50);\npanServo.attach(PAN_SERVO_PIN, 500, 2500);\n// A,92.50,88.70  -&gt;  clamp  -&gt;  write()",
+       note="The servos run from their own 5 V supply with a shared ground. On the ESP32's rail, two servos starting at once can brown out the board."),
+], [("F·B·L·R·S<br>UART", "l"), ("MJPEG<br>Wi-Fi", "r"), ("A,pan,tilt<br>USB serial", "r")],
+"Click a board to see how it works.<span class=\"arch-dsk\"> Arrows show which way data flows.</span>", start=2)
+
 S["hackillinois"] = f"""
 <section id="brief" data-toc="The challenge">
 <span class="sn">01 · The challenge</span><h2>Flatten a sandbox you can't see under</h2>
@@ -367,8 +439,8 @@ S["hackillinois"] = f"""
 
 <section id="system" data-toc="System">
 <span class="sn">02 · Architecture</span><h2>See the high spots, then drive to them</h2>
-{chain([("ESP32-CAM", "images of the sand"), ("Raspberry Pi 5", "16 GB · contour map"), ("Serial", "drive commands"), ("Arduino rover", "C firmware · motors"), ("3D-printed plow", "cut and fill")])}
-<p data-a="up">An <b>ESP32-CAM</b> watches the sand. A <b>Raspberry Pi 5 (16 GB)</b> turns its frames into a contour map of the surface, which shows where the high ridges and low pits are, and tracks how the level changes as the rover works. The Pi sends drive commands to the <b>Arduino</b> on the GalaxyRVR, which runs my C firmware for motor control, terrain traversal and the ultrasonic and IR sensors. A 3D-printed plow on the front moves sand from high spots into low ones.</p>
+<p data-a="up">Four boards, each with one job. The judging sandbox projects contour colours onto the sand by height, with blue in the pits and warm red–brown on the highest ground. An <b>ESP32-CAM</b> streams that view over Wi-Fi to a <b>Raspberry Pi 5 (16 GB)</b>, which runs an OpenCV pipeline to find the red high spots and keep the camera locked on them. The Pi sends pan and tilt angles to a second <b>ESP32</b> that generates the servo PWM. Drive commands go through the ESP32-CAM's web endpoint to the <b>Arduino</b> that runs the motors and the ultrasonic safety stop.</p>
+{HK_ARCH}
 <p data-a="up">We built it as modules so the plow, camera mount and electronics could each be swapped on their own. The judges' design notes credited the framing (leveling is a real problem in construction and farming), our research into how industry grades ground, and our planned and simulated path for the rover.</p>
 {callout("Always keep a way out", "The rover drives its path autonomously, but a manual override can take control at any time. In a 36-hour build, that fallback is what lets you finish a run when the autonomy gets stuck.")}
 {gallery([fig("media/hack-rover.jpg", 1400, 1049, "GalaxyRVR rover on the assembly manual, wired to the controller board with blue underglow", "Mid-build: the GalaxyRVR chassis wired up on top of its own assembly manual."),
