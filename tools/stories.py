@@ -400,12 +400,62 @@ S["ece385"] = f"""
 <section id="cpu" data-toc="Multi-cycle CPU">
 <span class="sn">04 · CPU</span><h2>An LC-3 that runs real programs</h2>
 <p data-a="up">I completed the SLC-3.2 datapath (register file, ALU, PC, IR and memory registers on a shared 16-bit bus) and the control FSM that walks each instruction through fetch, decode and execute. Verification meant running whole programs, like a sort, and reading the trace.</p>
+<p data-a="up"><a href="slc3.html">Read the full CPU write-up →</a></p>
 </section>
 
 <section id="soc" data-toc="AXI HDMI peripheral">
 <span class="sn">05 · SoC</span><h2>My first custom AXI peripheral</h2>
 <p data-a="up">With my lab partner I packaged an 80×30 colour text controller as an <b>AXI4-Lite</b> peripheral for MicroBlaze, with video memory in dual-port BRAM so the bus and the 640×480 HDMI renderer never contend. That register-map pattern became the backbone of Strike Urbana.</p>
 {fig("video-pipeline.png", 900, 408, "Text controller datapath with AXI, dual-port BRAM, glyph lookup and HDMI", "The text controller's datapath.")}
+</section>
+"""
+
+# =================================================================== SLC-3 (ECE 385 Lab 5)
+S["slc3"] = f"""
+<section id="goal" data-toc="The goal">
+<span class="sn">01 · The goal</span><h2>Make a CPU run real programs</h2>
+<p class="lead" data-a="up">Lab 5 hands you an incomplete core for the SLC-3.2, a cut-down LC-3, and a stack of test programs. The job is to finish the datapath and the instruction state machine until the board runs them: reading switches, writing the hex display, multiplying numbers and sorting a list in memory. I built it alone in SystemVerilog and Vivado for an AMD Spartan-7 board.</p>
+{numbers([("16-bit", "datapath"), ("9", "instructions"), ("26", "FSM states"), ("100 MHz", "timing met")])}
+</section>
+
+<section id="datapath" data-toc="Datapath">
+<span class="sn">02 · Datapath</span><h2>One bus, four drivers, no tristates</h2>
+<p data-a="up">Every register transfer goes over one shared 16-bit bus. The textbook LC-3 drives that bus with four tristate buffers. FPGA fabric has no internal tristates, so I built it as a priority mux: whichever of <b>GatePC</b>, <b>GateMDR</b>, <b>GateALU</b> or <b>GateMARMUX</b> the control unit raises picks the value on the bus.</p>
+<p data-a="up">Around the bus sit an 8×16 register file, an ALU (add, and, not, pass-through), the PC with a three-way next-PC mux (PC+1, branch target, or bus value), and an address adder fed by sign-extended 6-, 9- and 11-bit offsets from the instruction. Condition codes (N, Z, P) are set from whatever lands on the bus, and the branch-enable bit is computed during decode, so a branch only needs one extra state to decide.</p>
+{fig("lc3-datapath.png", 1233, 1307, "SLC-3 datapath: PC, register file, ALU, address adder, MAR/MDR and the shared bus", "The course's reference datapath for SLC-3 (ECE 385 handout). The RTL that implements it is mine.")}
+</section>
+
+<section id="control" data-toc="Control FSM">
+<span class="sn">03 · Control</span><h2>A state machine that waits for memory</h2>
+<p data-a="up">The control unit is a Moore FSM. Each state sets the load enables, bus gate and mux selects for one clock, and every signal has a default so no latches are inferred. Every instruction starts with the same fetch:</p>
+{chain([("State 18", "MAR ← PC, PC ← PC+1"), ("33 ×3", "wait for BRAM"), ("State 35", "IR ← MDR"), ("State 32", "decode, compute BEN"), ("Execute", "1–4 states")])}
+{callout("Block RAM isn't instant", "On-chip memory is synchronous and has an output register, so data shows up cycles after the address does. The starter code hinted at this, so I gave both memory reads (instruction fetch and LDR) three wait states before MDR is used.")}
+{callout("What broke", "The first simulations still fetched from the wrong addresses and produced wrong results. I traced PC, MAR, the bus and the register file cycle by cycle in the waveform, found where the datapath was routing the wrong value, and fixed it until every test program's checkpoints matched.", "warn")}
+<p data-a="up">The decoder supports <b>ADD</b> and <b>AND</b> (register or 5-bit immediate), <b>NOT</b>, conditional <b>BR</b>, <b>JMP</b>, <b>JSR</b>, <b>LDR</b>, <b>STR</b>, and a <b>PAUSE</b> instruction that shows a checkpoint on the LEDs and waits for the Continue button. Unknown opcodes halt the core.</p>
+</section>
+
+<section id="verify" data-toc="Verification">
+<span class="sn">04 · Verification</span><h2>Seven programs, each with a known answer</h2>
+<p data-a="up">One testbench runs any of the seven lab programs. It loads the start address, presses Run, sets the switches and presses Continue at each PAUSE checkpoint, like a person at the board would, then waits for the expected value on the hex display.</p>
+{beats([("XOR from AND and NOT", "x00F0 XOR x0F0F must display x0FFF."),
+        ("Multiplier", "7 × 59 must display 413 (x019D)."),
+        ("Self-modifying code", "The program rewrites its own PAUSE instruction, so checkpoint xC02 must come back as xC03."),
+        ("Bubble sort", "Sorts 16 words in memory, then steps through the display. The bench checks all 16 values in ascending order.")])}
+<p data-a="up">Tests 3–7 run on an accelerated simulation clock so they finish inside Vivado's default 1,000 ns run.</p>
+{fig("lc3-waveform.png", 2048, 1065, "Simulation waveform of the sort program: PC and IR stepping through the loop, with the 16 sorted values in memory", "Sort program in simulation. The memory row near the bottom holds the 16 values in sorted order.")}
+{callout("What I'd change", "The bench waits for the right value instead of asserting on it, so a bug shows up as a simulation that never finishes, not a clear failure. Next time: a timeout and an $error on every checkpoint.", "warn")}
+</section>
+
+<section id="impl" data-toc="On the FPGA">
+<span class="sn">05 · Implementation</span><h2>Small, and closes timing at 100 MHz</h2>
+<p data-a="up">Implemented on a Spartan-7 (xc7s50) with a 100 MHz clock, the design meets timing with <b>+0.566 ns</b> of worst-case setup slack and no failing endpoints out of 963. The whole CPU, including the I/O bridge and hex display drivers, uses a sliver of the chip.</p>
+{numbers([("400", "LUTs (1.2%)"), ("349", "flip-flops (0.5%)"), ("1", "block RAM tile"), ("85 mW", "total on-chip power")])}
+<p data-a="up">Figures are from Vivado's post-route timing, utilization and power reports. The source code isn't public because of course policy, but it's <a href="mailto:aryan15@illinois.edu?subject=SLC-3%20source%20code">available on request</a>.</p>
+</section>
+
+<section id="next" data-toc="Where it led">
+<span class="sn">06 · Next</span><h2>From writing a CPU to integrating one</h2>
+<p data-a="up">After building a processor by hand, the next labs swapped it for AMD's MicroBlaze and moved to memory-mapped peripherals. Knowing what a bus transaction costs in cycles made the <a href="ece385.html#soc">AXI4-Lite HDMI controller</a> and the register map in <a href="strike-urbana.html">Strike Urbana</a> much easier to reason about.</p>
 </section>
 """
 

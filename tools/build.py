@@ -429,7 +429,7 @@ def build_about():
 
 
 REDIRECTS = {
-    "strike-7.html": "strike-urbana.html", "fpga-video.html": "ece385.html#soc", "slc3.html": "ece385.html#cpu",
+    "strike-7.html": "strike-urbana.html", "fpga-video.html": "ece385.html#soc",
     "adders.html": "ece385.html#adders", "logic-processor.html": "ece385.html#logic", "ml-labs.html": "ece364.html",
     "evconcept.html": "autonomy-stack.html", "nutriillini.html": "cs124h.html#nutriillini",
     "exoplanets.html": "projects.html", "game-of-life.html": "projects.html",
