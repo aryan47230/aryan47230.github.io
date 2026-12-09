@@ -752,7 +752,7 @@
           },
           "variants": [
             {
-              "text": "Closed timing at <b>+1.25 ns WNS</b> with <b>86% LUT utilization</b> across 8 hardware revisions; CPU opponent plans throws through headless physics dry runs"
+              "text": "Closed timing at <b>+0.711 ns WNS</b> with <b>91% LUT utilization</b> across 12 hardware revisions; CPU opponent plans throws through headless physics dry runs"
             }
           ]
         },

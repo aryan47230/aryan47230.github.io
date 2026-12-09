@@ -77,8 +77,8 @@ S["strike-urbana"] = f"""
 <section id="idea" data-toc="The idea">
 <span class="sn">01 · The idea</span><h2>Make the swing the hard part</h2>
 <p class="lead" data-a="up">Most ECE 385 final projects take keyboard input and draw sprites. My partner and I wanted Wii Bowling: you hold a Nunchuk, swing your arm, let go, and the FPGA works out how fast, which way and with how much spin, then the pins react the way real pins do.</p>
-<p data-a="up">Everything that has a deadline lives in hardware on an AMD Spartan-7: reading the controller over I²C, a true-scale physics engine, and a renderer that draws a 3D lane in real time. It took eight hardware revisions to get there.</p>
-{numbers([("8", "bitstream revisions"), ("240 Hz", "physics substeps"), ("97%", "strikes on a good pocket hit"), ("86%", "of the FPGA's LUTs")])}
+<p data-a="up">Everything that has a deadline lives in hardware on an AMD Spartan-7: reading the controller over I²C, a true-scale physics engine, and a renderer that draws a 3D lane in real time. It took twelve hardware revisions to get there.</p>
+{numbers([("12", "bitstream revisions"), ("240 Hz", "physics substeps"), ("97%", "strikes on a good pocket hit"), ("91%", "of the FPGA's LUTs")])}
 <figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="594" poster="media/su3-impact.jpg" aria-label="Strike Urbana gameplay recorded from the board's HDMI output"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Recorded straight off the board's HDMI output: menu, aim, swing, pin action and scoring.</figcaption></figure>
 </section>
 
@@ -145,16 +145,16 @@ S["strike-urbana"] = f"""
 </section>
 
 <section id="process" data-toc="How we built it">
-<span class="sn">07 · Process</span><h2>Eight revisions, measured every time</h2>
+<span class="sn">07 · Process</span><h2>Twelve revisions, measured every time</h2>
 <p data-a="up">Every revision was a numbered bitstream with its own timing and utilization report, so we always knew what a change cost. Version 2 roughly doubled the hardware and still closed timing:</p>
-<div class="bars" data-a="up"><h3>FPGA usage, rev 1 → rev 8</h3>
-<div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:86.3"></div></div><span class="v">42 → 86%</span></div>
-<div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:65.3"></div></div><span class="v">21 → 65%</span></div>
-<div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:17.5"></div></div><span class="v">4 → 21</span></div></div>
+<div class="bars" data-a="up"><h3>FPGA usage, rev 1 → rev 12</h3>
+<div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:91.3"></div></div><span class="v">42 → 91%</span></div>
+<div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:76.7"></div></div><span class="v">21 → 77%</span></div>
+<div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:22.5"></div></div><span class="v">4 → 27</span></div></div>
 {beats([("Golden model first", "Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against."),
         ("Regression tests", "Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score."),
-        ("Telemetry on a switch", "Flip SW0 and the board streams raw Nunchuk data over UART at 200 Hz, with no change to the game build."),
-        ("Timing closed", "Revision 8 meets timing with +1.25 ns of worst-case slack at 86% LUT utilization.")])}
+        ("Telemetry on a switch", "Through revision 11, flipping SW0 streamed raw Nunchuk data over UART at 200 Hz with no change to the game build. Rev 12 dropped the logger to fit the chip."),
+        ("Timing closed", "The first rev 12 build needed 34,055 LUTs, more than the chip has. After trimming, the final build uses 29,773 (91%) and meets timing with +0.711 ns of worst-case slack.")])}
 <h3 data-a="up">Swing Lab: seeing the acceleration</h3>
 <p data-a="up">Three axes of raw accelerometer counts are hard to reason about, and the swing detector had to turn them into a speed, a spin and a release moment. So I built Swing Lab, my own real-time 3-axis acceleration simulator. It reads the board's 200 Hz UART stream and drives a 3D bowler live: g-force, arm angle and wrist roll, with the swing phase tracked from aim through backswing, forward swing, follow-through and release. Two poses calibrate it (arm down, arm forward), and every throw is scored for speed, spin and release angle.</p>
 <p data-a="up">The other half of the tool is data. Each swing can be recorded, labeled by throw type and exported as CSV, and those recordings are what I fit the Python golden model's swing detection to. The RTL was then checked against that model, so the thresholds on the board trace back to real throws rather than guesses.</p>
@@ -465,8 +465,8 @@ S["hackillinois"] = f"""
 S["ece385"] = f"""
 <section id="path" data-toc="The path">
 <span class="sn">01 · The path</span><h2>Every lab added one layer</h2>
-<p class="lead" data-a="up">ECE 385 starts with chips on a breadboard and ends with a system-on-chip. Each lab added one layer of abstraction, and each one shows up somewhere in <a href="strike-urbana.html">Strike Urbana</a>.</p>
-{chain([("Lab 2.1 · TTL", "4-bit processor"), ("Lab 2.2 · RTL", "8-bit SystemVerilog"), ("Lab 3 · Timing", "16-bit adders"), ("Lab 5 · CPU", "multi-cycle LC-3"), ("Lab 7 · SoC", "MicroBlaze + AXI")])}
+<p class="lead" data-a="up">ECE 385 starts with chips on a breadboard and ends with a system-on-chip. Each lab added one layer of abstraction, and the final project, <a href="strike-urbana.html">Strike Urbana</a>, started from the Lab 6 MicroBlaze, USB and HDMI system.</p>
+{chain([("Lab 2 · Logic", "TTL → 8-bit RTL"), ("Lab 3 · Timing", "16-bit adders"), ("Lab 5 · CPU", "SLC-3.2"), ("Lab 6 · SoC", "MicroBlaze + USB/HDMI"), ("Lab 7 · AXI", "HDMI text IP")])}
 </section>
 
 <section id="logic" data-toc="Breadboard to RTL">
@@ -496,7 +496,7 @@ S["ece385"] = f"""
 
 <section id="soc" data-toc="AXI HDMI peripheral">
 <span class="sn">05 · SoC</span><h2>My first custom AXI peripheral</h2>
-<p data-a="up">With my lab partner I packaged an 80×30 colour text controller as an <b>AXI4-Lite</b> peripheral for MicroBlaze, with video memory in dual-port BRAM so the bus and the 640×480 HDMI renderer never contend. That register-map pattern became the backbone of Strike Urbana.</p>
+<p data-a="up">Lab 7, with my lab partner: an 80×30 text display controller packaged as our own <b>AXI4-Lite</b> IP for MicroBlaze, driven by a C driver in Vitis. Week 1 (IP v1.0) kept the text in 600 register-backed VRAM words with two global colours. Week 2 (IP v2.0) moved it into a <b>1,200-word dual-port BRAM</b>, one port for AXI reads and byte-enabled writes and one for the pixel clock, so the bus and the 640×480 HDMI renderer never contend, and added a 16-entry RGB444 palette at 0x2000 with per-character foreground and background colours.</p>
 {fig("video-pipeline.png", 900, 408, "Text controller datapath with AXI, dual-port BRAM, glyph lookup and HDMI", "The text controller's datapath.")}
 </section>
 """
@@ -546,7 +546,7 @@ S["slc3"] = f"""
 
 <section id="next" data-toc="Where it led">
 <span class="sn">06 · Next</span><h2>From writing a CPU to integrating one</h2>
-<p data-a="up">After building a processor by hand, the next labs swapped it for AMD's MicroBlaze and moved to memory-mapped peripherals. Knowing what a bus transaction costs in cycles made the <a href="ece385.html#soc">AXI4-Lite HDMI controller</a> and the register map in <a href="strike-urbana.html">Strike Urbana</a> much easier to reason about.</p>
+<p data-a="up">After building a processor by hand, the next labs swapped it for AMD's MicroBlaze and moved to memory-mapped peripherals. Knowing what a bus transaction costs in cycles made the <a href="ece385.html#soc">AXI4-Lite HDMI controller</a> much easier to reason about. <a href="strike-urbana.html">Strike Urbana</a> then went the other way: its game runs entirely in RTL, with the MicroBlaze kept only for USB and UART.</p>
 </section>
 """
 
