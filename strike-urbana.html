@@ -35,8 +35,8 @@
 <section id="idea" data-toc="The idea">
 <span class="sn">01 · The idea</span><h2>Make the swing the hard part</h2>
 <p class="lead" data-a="up">Most ECE 385 final projects take keyboard input and draw sprites. My partner and I wanted Wii Bowling: you hold a Nunchuk, swing your arm, let go, and the FPGA works out how fast, which way and with how much spin, then the pins react the way real pins do.</p>
-<p data-a="up">Everything that has a deadline lives in hardware on an AMD Spartan-7: reading the controller over I²C, a true-scale physics engine, and a renderer that draws a 3D lane in real time. It took eight hardware revisions to get there.</p>
-<div class="numbers" data-a="up"><div><b>8</b><span>bitstream revisions</span></div><div><b>240 Hz</b><span>physics substeps</span></div><div><b>97%</b><span>strikes on a good pocket hit</span></div><div><b>86%</b><span>of the FPGA's LUTs</span></div></div>
+<p data-a="up">Everything that has a deadline lives in hardware on an AMD Spartan-7: reading the controller over I²C, a true-scale physics engine, and a renderer that draws a 3D lane in real time. It took twelve hardware revisions to get there.</p>
+<div class="numbers" data-a="up"><div><b>12</b><span>bitstream revisions</span></div><div><b>240 Hz</b><span>physics substeps</span></div><div><b>97%</b><span>strikes on a good pocket hit</span></div><div><b>91%</b><span>of the FPGA's LUTs</span></div></div>
 <figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="594" poster="media/su3-impact.jpg" aria-label="Strike Urbana gameplay recorded from the board's HDMI output"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Recorded straight off the board's HDMI output: menu, aim, swing, pin action and scoring.</figcaption></figure>
 </section>
 
@@ -88,13 +88,13 @@
 </section>
 
 <section id="process" data-toc="How we built it">
-<span class="sn">07 · Process</span><h2>Eight revisions, measured every time</h2>
+<span class="sn">07 · Process</span><h2>Twelve revisions, measured every time</h2>
 <p data-a="up">Every revision was a numbered bitstream with its own timing and utilization report, so we always knew what a change cost. Version 2 roughly doubled the hardware and still closed timing:</p>
-<div class="bars" data-a="up"><h3>FPGA usage, rev 1 → rev 8</h3>
-<div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:86.3"></div></div><span class="v">42 → 86%</span></div>
-<div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:65.3"></div></div><span class="v">21 → 65%</span></div>
-<div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:17.5"></div></div><span class="v">4 → 21</span></div></div>
-<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Golden model first</b><p>Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Regression tests</b><p>Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score.</p></div></li><li data-a="up"><span class="n">03</span><div><b>Telemetry on a switch</b><p>Flip SW0 and the board streams raw Nunchuk data over UART at 200 Hz, with no change to the game build.</p></div></li><li data-a="up"><span class="n">04</span><div><b>Timing closed</b><p>Revision 8 meets timing with +1.25 ns of worst-case slack at 86% LUT utilization.</p></div></li></ol>
+<div class="bars" data-a="up"><h3>FPGA usage, rev 1 → rev 12</h3>
+<div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:91.3"></div></div><span class="v">42 → 91%</span></div>
+<div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:76.7"></div></div><span class="v">21 → 77%</span></div>
+<div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:22.5"></div></div><span class="v">4 → 27</span></div></div>
+<ol class="beats"><li data-a="up"><span class="n">01</span><div><b>Golden model first</b><p>Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against.</p></div></li><li data-a="up"><span class="n">02</span><div><b>Regression tests</b><p>Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score.</p></div></li><li data-a="up"><span class="n">03</span><div><b>Telemetry on a switch</b><p>Through revision 11, flipping SW0 streamed raw Nunchuk data over UART at 200 Hz with no change to the game build. Rev 12 dropped the logger to fit the chip.</p></div></li><li data-a="up"><span class="n">04</span><div><b>Timing closed</b><p>The first rev 12 build needed 34,055 LUTs, more than the chip has. After trimming, the final build uses 29,773 (91%) and meets timing with +0.711 ns of worst-case slack.</p></div></li></ol>
 <h3 data-a="up">Swing Lab: seeing the acceleration</h3>
 <p data-a="up">Three axes of raw accelerometer counts are hard to reason about, and the swing detector had to turn them into a speed, a spin and a release moment. So I built Swing Lab, my own real-time 3-axis acceleration simulator. It reads the board's 200 Hz UART stream and drives a 3D bowler live: g-force, arm angle and wrist roll, with the swing phase tracked from aim through backswing, forward swing, follow-through and release. Two poses calibrate it (arm down, arm forward), and every throw is scored for speed, spin and release angle.</p>
 <p data-a="up">The other half of the tool is data. Each swing can be recorded, labeled by throw type and exported as CSV, and those recordings are what I fit the Python golden model's swing detection to. The RTL was then checked against that model, so the thresholds on the board trace back to real throws rather than guesses.</p>
