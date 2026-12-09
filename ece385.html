@@ -35,24 +35,25 @@
 <section id="path" data-toc="The path">
 <span class="sn">01 · The path</span><h2>Every lab added one layer</h2>
 <p class="lead" data-a="up">ECE 385 starts with chips on a breadboard and ends with a system-on-chip. Each lab added one layer of abstraction, and each one shows up somewhere in <a href="strike-urbana.html">Strike Urbana</a>.</p>
-<div class="chain-wrap" data-a="up"><ol class="chain"><li><b>TTL logic</b><span>4-bit processor</span></li><li><b>RTL</b><span>8-bit SystemVerilog</span></li><li><b>Timing</b><span>adder study</span></li><li><b>CPU</b><span>multi-cycle LC-3</span></li><li><b>SoC</b><span>MicroBlaze + AXI</span></li></ol></div>
+<div class="chain-wrap" data-a="up"><ol class="chain"><li><b>Lab 2.1 · TTL</b><span>4-bit processor</span></li><li><b>Lab 2.2 · RTL</b><span>8-bit SystemVerilog</span></li><li><b>Lab 3 · Timing</b><span>16-bit adders</span></li><li><b>Lab 5 · CPU</b><span>multi-cycle LC-3</span></li><li><b>Lab 7 · SoC</b><span>MicroBlaze + AXI</span></li></ol></div>
 </section>
 
 <section id="logic" data-toc="Breadboard to RTL">
 <span class="sn">02 · Logic processor</span><h2>From wires to code</h2>
-<p data-a="up">A bit-serial logic processor: two shift registers, one shared compute stage, and a control FSM that pushes one bit through per cycle. A smaller circuit traded for more cycles. Built first as 4-bit TTL on a breadboard, then rebuilt as 8-bit SystemVerilog.</p>
+<p data-a="up">Lab 2.1 had no FPGA at all: a bit-serial logic processor built from <b>13 TTL chips</b> on a breadboard. Two 74HC194 shift registers hold the 4-bit operands A and B. Each clock, one bit from each goes through NAND, NOR and XOR gates plus inverters, and a <b>74HC151 8:1 multiplexer</b> picks one of <b>8 bitwise operations</b> with the function switches F2–F0. A 74HC153 dual 4:1 multiplexer routes the result back: keep both registers, write it into A or B, or swap them. A 74HC161 counter and a 74HC74 flip-flop form a two-state Mealy FSM, derived with K-maps and built in NAND logic, that runs exactly four shifts per Execute press. A smaller circuit, traded for more cycles.</p>
+<p data-a="up">Lab 2.2 rebuilt the same architecture at 8 bits in SystemVerilog on the Urbana board's FPGA, checked in simulation and with a Vivado debug core on the hardware.</p>
 <div class="gallery"><figure class="" data-a="up"><a class="fig" href="media/ece385-ttl-fritzing.jpg"><img src="media/ece385-ttl-fritzing.jpg" width="400" height="268" alt="Fritzing breadboard layout of the logic processor" loading="lazy" decoding="async"></a><figcaption>The plan: the full wiring laid out in Fritzing before touching a wire.</figcaption></figure><figure class="" data-a="up"><a class="fig" href="media/ece385-ttl-board.jpg"><img src="media/ece385-ttl-board.jpg" width="320" height="330" alt="The physical breadboard with labelled TTL chips" loading="lazy" decoding="async"></a><figcaption>The reality: the same circuit on a Digilent breadboard, every chip hand-labelled.</figcaption></figure></div>
-<p data-a="up">Wiring it by hand is the best argument for RTL I know: every bug was a loose wire or a swapped pin, and finding one meant probing the board chip by chip.</p>
+<p data-a="up">Wiring it by hand is the best argument for RTL I know. All three bugs were physical: the NOR output never reached the multiplexer, F2–F0 were wired to its select lines in reverse order, and wires worked loose as the board filled up. I found each one by building and testing one unit at a time, with hardwired inputs, and probing chip by chip.</p>
 </section>
 
 <section id="adders" data-toc="Timing study">
 <span class="sn">03 · Timing</span><h2>Three adders, one race</h2>
-<p data-a="up">Ripple-carry, carry-select and carry-lookahead adders, each implemented in Vivado and compared on post-implementation timing. Carry-lookahead was fastest, at a cost.</p>
+<p data-a="up">Lab 3, now on the FPGA: three <b>16-bit adders</b> in SystemVerilog (ripple-carry, carry-select and carry-lookahead), each taken through Vivado synthesis, implementation, timing and power analysis on the Urbana board's Spartan-7. Carry-lookahead was fastest, at a cost.</p>
 <div class="bars" data-a="up"><h3>Critical path · shorter is better</h3>
 <div class="row"><span>Ripple</span><div class="track"><div class="fill" style="--w:89"></div></div><span class="v">7.121 ns</span></div>
 <div class="row"><span>Select</span><div class="track"><div class="fill" style="--w:71.3"></div></div><span class="v">5.705 ns</span></div>
 <div class="row best"><span>Lookahead</span><div class="track"><div class="fill" style="--w:57.6"></div></div><span class="v">4.611 ns</span></div></div>
-<p data-a="up">About 35% faster for 23 extra LUTs: the first time I saw timing as a design choice rather than a number on a report.</p>
+<p data-a="up">With a 10 ns clock, the slack works out to <b>140, 166 and 211.6 MHz</b> maximum frequency, for <b>88, 95 and 111 LUTs</b>. Power was a wash at about 0.083 W each. A 35% shorter critical path for 23 extra LUTs: the first time I saw timing as a design choice rather than a number on a report.</p>
 </section>
 
 <section id="cpu" data-toc="Multi-cycle CPU">
