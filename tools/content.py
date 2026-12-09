@@ -85,7 +85,7 @@ STORIES = [
     {"slug": "strike-urbana", "code": ('<a href="https://github.com/aryan47230/Strike-Urbana">github.com/aryan47230/Strike-Urbana</a>' if STRIKE_URBANA_PUBLIC else None), "title": "Strike Urbana", "short": "Strike Urbana",
      "kicker": "ECE 385 final project · Showcase",
      "hook": "Wii-style bowling built entirely in FPGA hardware: swing a Nunchuk, and a true-scale physics engine, a pseudo-3D renderer with no frame buffer, and a CPU opponent that plans its throws with physics dry runs take it from there.",
-     "org": "ECE 385 · Digital Systems Lab", "when": "Fall 2026", "team": "2 people", "role": "Architecture, RTL, verification, tools",
+     "org": "ECE 385 · Digital Systems Lab", "when": "Aug 2026 – Present", "team": "2 people", "role": "Architecture, RTL, verification, tools",
      "img": "media/su3-impact.jpg", "size": (1054, 594), "alt": "Strike Urbana pin camera: the ball reaching the pin deck",
      "disc": ["rtl", "dv", "fw", "ml"], "cat": ["hw", "embedded", "ai"], "tags": ["SystemVerilog", "Vivado", "Fixed-point physics", "Pseudo-3D rendering", "I²C", "Python golden model", "MicroBlaze"],
      "metric": "12 hardware revisions · 240 Hz physics · 91% of the FPGA"},
