@@ -165,6 +165,24 @@ STORIES = [
 ]
 SHOWCASE = "strike-urbana"
 FEATURED = ["lora-radio", "autonomy-stack"]
+HOME_MORE = 3  # non-featured stories shown on the home page before "See all"
+
+# One or two lines for story cards; the full hook stays on each story page.
+BLURBS = {
+    "lora-radio": "A driver's voice from racecar to pit wall over LoRa: Codec2 on STM32, under 5 kbps.",
+    "autonomy-stack": "ROS 2 driving stack with YOLOv8 perception over camera and LiDAR, and A* planning.",
+    "f1tenth": "1/10-scale autonomous racing, from wall following to mapping, localization and racelines.",
+    "beaconmedaes": "Validating STM32 alarm boards for medical gas systems, from Modbus registers to CI.",
+    "cs124h": "Co-leading a 200+ student CS course and the Next.js platform it runs on.",
+    "inventory": "Python analytics and Arduino shelf sensors for a low-cost supply chain monitor.",
+    "hackillinois": "Four boards turn a hobby kit into a rover that flattens a sandbox on its own.",
+    "ece385": "A breadboard TTL processor, FPGA adders, a multi-cycle CPU and an AXI4-Lite HDMI IP.",
+    "slc3": "A multi-cycle LC-3 subset CPU in SystemVerilog, checked by seven test programs.",
+    "ece364": "CNNs, ResNet filters and adversarial pixels, studied from the inside in PyTorch.",
+}
+for _s in STORIES:
+    if _s["slug"] in BLURBS:
+        _s["blurb"] = BLURBS[_s["slug"]]
 
 
 def story(slug):

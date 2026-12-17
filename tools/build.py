@@ -142,7 +142,7 @@ def card(s, cls="card", anim="up"):
     m = f'<p class="metric">{s["metric"]}</p>' if s.get("metric") else ""
     return f"""<a class="{cls}" href="{s['slug']}.html" data-cat="{' '.join(s['cat'])}" data-disc="{' '.join(s.get('disc', []))}" data-a="{anim}" style="{role_order_style(s['slug'])}">
 {thumb(s)}
-<div class="body"><span class="eyebrow">{s['kicker']}</span><h3>{s['title']}</h3>{disc_line(s)}<p>{s['hook']}</p>{m}{tags(s['tags'][:4])}</div></a>"""
+<div class="body"><span class="eyebrow">{s['kicker']}</span><h3>{s['title']}</h3>{disc_line(s)}<p>{s.get('blurb', s['hook'])}</p>{m}{tags(s['tags'][:4])}</div></a>"""
 
 
 def stack_map():
@@ -274,7 +274,7 @@ def build_home():
     showcase = f"""<section class="showcase" id="showcase">
 <div class="sc-head" data-a="up"><span class="sec-num">01 · Showcase</span><h2>{sh['title']}</h2><p class="lead">{sh['hook']}</p></div>
 <div class="sc-grid">
-<a class="sc-media" href="{sh['slug']}.html" data-a="zoom"><img src="media/su3-impact.jpg" width="1054" height="594" alt="{sh['alt']}" style="view-transition-name:p-{sh['slug']}"><span class="play">{ICON['play']} Read the full story</span></a>
+<a class="sc-media" href="{sh['slug']}.html" data-a="zoom"><video class="sc-loop" autoplay muted loop playsinline preload="auto" width="960" height="542" poster="media/su-loop-poster.jpg" aria-label="{sh['alt']}" style="view-transition-name:p-{sh['slug']}"><source src="media/su-loop.mp4" type="video/mp4"></video><span class="play">{ICON['play']} Read the full story</span></a>
 <div class="sc-side">
 <a class="sc-tile" href="{sh['slug']}.html#physics" data-a="right"><img src="media/su3-scatter.jpg" width="1054" height="594" alt="Pins scattering after impact" loading="lazy"><div><b>True-scale physics</b><span>60 ft lane, 240 Hz, pin-to-pin collisions; bit-exact with a Python model.</span></div></a>
 <a class="sc-tile" href="{sh['slug']}.html#renderer" data-a="right"><img src="media/su3-aim.jpg" width="1054" height="594" alt="Pseudo-3D lane with aim line" loading="lazy"><div><b>3D with no frame buffer</b><span>Every pixel computed as the beam scans: one divider per row.</span></div></a>
@@ -291,14 +291,24 @@ def build_home():
     rest = [s for s in C.STORIES if s["slug"] != C.SHOWCASE]
     cats = [("all", "All")] + [(r, C.ROLES[r]["short"]) for r in C.ROLE_ORDER]
     btns = "".join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{t}</button>' for k, t in cats)
-    more_cards = "".join(card(s).replace('class="card"', 'class="card is-feat"', 1) if s["slug"] in C.FEATURED else card(s) for s in rest)
+    # Default view shows only the first HOME_MORE stories; the rest appear under a filter, in a role view, or on projects.html.
+    lead = [s["slug"] for s in rest if s["slug"] not in C.FEATURED][:C.HOME_MORE]
+
+    def more_card(s):
+        if s["slug"] in C.FEATURED:
+            return card(s).replace('class="card"', 'class="card is-feat"', 1)
+        if s["slug"] not in lead:
+            return card(s).replace('class="card"', 'class="card extra"', 1)
+        return card(s)
+    more_cards = "".join(more_card(s) for s in rest)
+    see_all = f'<p class="see-all" data-a="up"><a class="btn" href="projects.html">See all {len(C.STORIES)} stories {ICON["arrow"]}</a></p>'
     more = sec("03", "stories", rv("More stories", {r: f"My {C.ROLES[r]['short']} work" for r in C.ROLE_ORDER}),
                rv("Filter by the kind of role you're hiring for.", {r: "Most relevant first. Press All to see everything else." for r in C.ROLE_ORDER}),
-               f'<div class="filters" data-for="grid-more" role="group" aria-label="Filter stories">{btns}</div><div class="cards three scoped" id="grid-more">' + more_cards + "</div>")
-    exp = sec("04", "experience", "Experience", "Most recent first. Every entry links to its story.", zigzag(C.EXPERIENCE))
-    edu = sec("05", "education", "Education", "", education())
+               f'<div class="filters" data-for="grid-more" role="group" aria-label="Filter stories">{btns}</div><div class="cards three scoped" id="grid-more">' + more_cards + "</div>" + see_all)
+    # The timeline lives on experience.html; on the home page it repeated the story cards.
+    edu = sec("04", "education", "Education", "", education())
     html = head("Aryan | Hardware meets AI", C.META_DESC) + header("index.html") + \
-        f'<main id="main">{hero}<div class="wrap">{lenses}{showcase}{featured}{more}{exp}{edu}{contact_block()}</div></main>' + footer()
+        f'<main id="main">{hero}<div class="wrap">{lenses}{showcase}{featured}{more}{edu}{contact_block("05")}</div></main>' + footer()
     write("index.html", html)
 
 

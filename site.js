@@ -130,6 +130,7 @@
     var btns = $$('button', bar);
     function apply(f, instant) {
       btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.f === f)); });
+      grid.classList.toggle('filtered', f !== 'all');
       cards.forEach(function (c) {
         var show = f === 'all' || (' ' + (c.dataset[bar.dataset.key || 'cat'] || '') + ' ').indexOf(' ' + f + ' ') > -1;
         if (instant || reduce) { c.classList.toggle('hide', !show); c.classList.remove('out'); return; }
@@ -149,6 +150,14 @@
     if (role && grid.classList.contains('scoped') && btns.some(function (x) { return x.dataset.f === role; })) preset = role;
     apply(preset, true);
     grid.classList.add('ready');
+  });
+
+  /* ---------- Home showcase loop: still under reduced motion, paused off screen ---------- */
+  $$('video.sc-loop').forEach(function (v) {
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); return; }
+    if (hasIO) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    }).observe(v);
   });
 
   /* ---------- Case-study table of contents ---------- */
