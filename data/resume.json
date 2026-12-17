@@ -752,7 +752,7 @@
           },
           "variants": [
             {
-              "text": "Closed timing at <b>+0.711 ns WNS</b> with <b>91% LUT utilization</b> across 12 hardware revisions; CPU opponent plans throws through headless physics dry runs"
+              "text": "Cut LUTs <b>23%</b> (29.8k to 22.9k) and raised timing slack <b>7x</b> to <b>+4.88 ns WNS</b> across 23 hardware revisions; CPU opponent picks throws from <b>66 headless physics dry runs</b>"
             }
           ]
         },

@@ -77,9 +77,11 @@ S["strike-urbana"] = f"""
 <section id="idea" data-toc="The idea">
 <span class="sn">01 · The idea</span><h2>Make the swing the hard part</h2>
 <p class="lead" data-a="up">Most ECE 385 final projects take keyboard input and draw sprites. My partner and I wanted Wii Bowling: you hold a Nunchuk, swing your arm, let go, and the FPGA works out how fast, which way and with how much spin, then the pins react the way real pins do.</p>
-<p data-a="up">Everything that has a deadline lives in hardware on an AMD Spartan-7: reading the controller over I²C, a true-scale physics engine, and a renderer that draws a 3D lane in real time. It took twelve hardware revisions to get there.</p>
-{numbers([("12", "bitstream revisions"), ("240 Hz", "physics substeps"), ("97%", "strikes on a good pocket hit"), ("91%", "of the FPGA's LUTs")])}
+<p data-a="up">Everything that has a deadline lives in hardware on an AMD Spartan-7: reading the controller over I²C, a true-scale physics engine, and a renderer that draws a 3D lane in real time. There is no processor in the final build. It took 23 hardware revisions to get there.</p>
+{numbers([("23", "bitstream revisions"), ("240 Hz", "physics substeps"), ("66", "physics dry runs per Hard CPU throw"), ("+4.9 ns", "timing slack at 25.2 MHz")])}
 <figure class="hero-video" data-a="zoom"><video controls playsinline preload="none" width="1054" height="594" poster="media/su3-impact.jpg" aria-label="Strike Urbana gameplay recorded from the board's HDMI output"><source src="strike-urbana-demo-1.mp4" type="video/mp4"></video><figcaption>Recorded straight off the board's HDMI output: menu, aim, swing, pin action and scoring.</figcaption></figure>
+<p data-a="up">The final system, rev 23: input on the left, gameplay and physics at the top, video in the middle and audio along the bottom. Everything inside the dashed box is SystemVerilog on the FPGA.</p>
+{fig("media/su23-system-diagram.jpg", 1800, 1278, "Rev 23 block diagram: Nunchuk reader, swing detector, game controller, CPU opponent, physics engine, HUD, 3D renderer, HDMI and a three-source audio mixer, all on the Spartan-7", "Rev 23 system block diagram.")}
 </section>
 
 <section id="v1" data-toc="Version 1">
@@ -122,6 +124,8 @@ S["strike-urbana"] = f"""
 <tr><td>Light pocket hit</td><td>0%</td><td>7 pin</td></tr>
 <tr><td>Gutter</td><td>0%</td><td>all ten</td></tr></tbody></table></div>
 {callout("Why this matters", "Version 1 struck on every hit. Version 2 rewards the same things real bowling does: hit the pocket with hook and you strike almost every time; go straight at the head pin and you leave splits.")}
+<p data-a="up">One thing playtesting still got wrong: slow balls knocked over too many pins. Rev 23 makes the impulse a pin needs to wobble or fall depend on ball speed, so a 12 mph roll down the middle no longer scatters the rack. The simulation below shows three throws through the real RTL. A 17.5 mph hook knocks down 6, a 12 mph centre roll only 2, and an 18 mph head-on ball 7, with the fall and wobble limits rising from 600 and 150 to 2,999 and 1,349 for the slow throw.</p>
+{fig("media/su23-ann-phys-rev23.jpg", 1800, 972, "Vivado simulator waveform of three throws: speed, spin, fall and wobble limits, ball position, pin events and the standing-pin mask", "Physics testbench, rev 23: speed-dependent fall and wobble limits across three throws (annotated by hand).")}
 {gallery([fig("media/su3-impact.jpg", 1054, 594, "Pin camera: the ball reaching the pins", "The pin camera at impact."),
           fig("media/su3-split.jpg", 1054, 594, "A split left standing after a throw", "Not every hit is a strike anymore.")])}
 </section>
@@ -137,24 +141,37 @@ S["strike-urbana"] = f"""
 
 <section id="cpu" data-toc="CPU opponent">
 <span class="sn">06 · Opponent</span><h2>A CPU that plans with physics</h2>
-<p data-a="up">The menu offers practice, versus-CPU and a CPU demo that doubles as the attract mode after a minute idle. The CPU works like a person: pick an aim, then execute it with human-like error.</p>
+<p data-a="up">The menu offers practice, two-player, versus-CPU and Chaos mode, plus a settings page. The CPU works like a person: pick an aim, then execute it with human-like error.</p>
 {beats([("Easy", "Aims straight at the head pin, with a lot of error."),
         ("Medium", "Plays the pocket with a hook and has a spare plan that targets the front-most standing pin."),
-        ("Hard", "Evaluates nine candidate throws by running the physics engine headless as dry runs, picks the best, and then adapts its starting line toward the pocket after every ball. Under pressure, after a strike streak, its error grows.")])}
+        ("Hard", "Freezes the screen and tries 33 candidate throws (start line, angle, speed and spin) in the real physics engine, each with two random seeds: 66 dry runs. It keeps the throw whose worse result is best, breaking ties on the total, so it picks throws that work reliably instead of ones that got lucky once.")])}
+{fig("media/su23-phys-cpu-diagram.jpg", 1800, 1111, "Diagram: one 240 Hz physics substep on the left, and the Hard CPU THINK loop that reuses the same engine on the right", "Left: one physics substep. Right: the Hard CPU's THINK loop, which reuses the same engine for its dry runs.")}
+{fig("media/su23-ann-cpu-A.jpg", 1800, 972, "Vivado simulator waveform of a CPU turn: stage enters THINK, display_hold and dry assert, cand counts to 66, best_pins reaches 10", "CPU testbench: in THINK (stage 8) the display is held while the candidate counter runs through all 66 simulations; the best plan knocks down all 10 pins.")}
 {fig("media/su3-menu.jpg", 1054, 594, "Menu: mode CPU demo, CPU hard, oil long hook", "The menu: mode, CPU level and oil pattern.")}
 </section>
 
+<section id="rev23" data-toc="Rev 23">
+<span class="sn">07 · Rev 23</span><h2>Cutting the processor, finishing the game</h2>
+<p data-a="up">Rev 12 was playable but full: 91% of the LUTs and under a nanosecond of timing slack. The last eleven revisions went into making room and then spending it on the parts that make it a game.</p>
+{beats([("No processor", "The MicroBlaze, USB and UART from the Lab 6 starting point were removed. Nothing in the game needed them. Dropping them and their clock wizard, plus rewrites of the game, physics and renderer, took the design from 29,773 LUTs to 22,872."),
+        ("Chaos mode", "Four arcade levels with walls, ice and a jump, each with its own target score, a lives counter and a LEVEL CLEAR card. The same physics engine handles the hazards."),
+        ("Real audio", "A 12 kHz mixer combines three sources: lossless Rice-coded effects (a rolling sound whose pitch follows ball speed, pin impacts whose volume follows the hit, and strike and gutter clips), a 22.9 s recorded song decoded from block RAM by an IMA ADPCM decoder, and our own FM melody. Music ducks under the effects, then echo and volume are applied before an 8-bit PWM output."),
+        ("Feel fixes", "Speed-dependent pin limits for slow balls, an inverted and wider spin range, a SETTINGS screen and full tenth-frame bonus-ball scoring.")])}
+{fig("media/su23-chaos-frame.jpg", 640, 480, "Chaos mode level 3, Hop Over: a hazard barrier across the lane, lives as hearts, score 18 in 3 shots", "Chaos level 3, rendered by the RTL in simulation: jump the barrier.", cls="narrow")}
+{fig("media/su23-ann-audio-A.jpg", 1800, 972, "Vivado simulator waveform of the audio mixer: ball speed rising from 12 to 20 mph, hit and impact cues, and the PWM output", "Audio testbench: raising ball speed from 12 to 20 mph speeds up the rolling sound, then hit and impact cues play.")}
+</section>
+
 <section id="process" data-toc="How we built it">
-<span class="sn">07 · Process</span><h2>Twelve revisions, measured every time</h2>
-<p data-a="up">Every revision was a numbered bitstream with its own timing and utilization report, so we always knew what a change cost. Version 2 roughly doubled the hardware and still closed timing:</p>
-<div class="bars" data-a="up"><h3>FPGA usage, rev 1 → rev 12</h3>
-<div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:91.3"></div></div><span class="v">42 → 91%</span></div>
-<div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:76.7"></div></div><span class="v">21 → 77%</span></div>
-<div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:22.5"></div></div><span class="v">4 → 27</span></div></div>
+<span class="sn">08 · Process</span><h2>23 revisions, measured every time</h2>
+<p data-a="up">Every revision was a numbered bitstream with its own timing and utilization report, so we always knew what a change cost. Rev 12 nearly filled the chip; rev 23 does more with less. DSP use rose from 27 to 88 with the rewrites:</p>
+<div class="bars" data-a="up"><h3>FPGA usage, final build (rev 23)</h3>
+<div class="row"><span>LUTs</span><div class="track"><div class="fill" style="--w:70.2"></div></div><span class="v">22,872 · 70%</span></div>
+<div class="row"><span>Block RAM</span><div class="track"><div class="fill" style="--w:74.7"></div></div><span class="v">56 of 75</span></div>
+<div class="row best"><span>DSP slices</span><div class="track"><div class="fill" style="--w:73.3"></div></div><span class="v">88 of 120</span></div></div>
 {beats([("Golden model first", "Python models for physics and swing detection came before the RTL, so every hardware result had something to be checked against."),
-        ("Regression tests", "Testbenches for the I²C link, swing detection, game flow, telemetry and a frame-rendering test, plus native C tests covering every legal tenth-frame score."),
+        ("Regression tests", "xsim testbenches for the I²C link, swing detection, game flow, physics, the CPU's THINK loop, Chaos mode, the renderer and audio, plus native C tests covering every legal tenth-frame score. Every waveform on this page comes from those runs."),
         ("Telemetry on a switch", "Through revision 11, flipping SW0 streamed raw Nunchuk data over UART at 200 Hz with no change to the game build. Rev 12 dropped the logger to fit the chip."),
-        ("Timing closed", "The first rev 12 build needed 34,055 LUTs, more than the chip has. After trimming, the final build uses 29,773 (91%) and meets timing with +0.711 ns of worst-case slack.")])}
+        ("Timing closed", "The first rev 12 build needed 34,055 LUTs, more than the chip has, and closed at +0.711 ns after trimming. Rev 23 uses 6,901 fewer LUTs and meets timing with +4.882 ns of slack on the 25.2 MHz pixel clock (about 28.7 MHz maximum), at 0.394 W instead of 0.550 W.")])}
 <h3 data-a="up">Swing Lab: seeing the acceleration</h3>
 <p data-a="up">Three axes of raw accelerometer counts are hard to reason about, and the swing detector had to turn them into a speed, a spin and a release moment. So I built Swing Lab, my own real-time 3-axis acceleration simulator. It reads the board's 200 Hz UART stream and drives a 3D bowler live: g-force, arm angle and wrist roll, with the swing phase tracked from aim through backswing, forward swing, follow-through and release. Two poses calibrate it (arm down, arm forward), and every throw is scored for speed, spin and release angle.</p>
 <p data-a="up">The other half of the tool is data. Each swing can be recorded, labeled by throw type and exported as CSV, and those recordings are what I fit the Python golden model's swing detection to. The RTL was then checked against that model, so the thresholds on the board trace back to real throws rather than guesses.</p>
@@ -163,12 +180,12 @@ S["strike-urbana"] = f"""
 </section>
 
 <section id="bench" data-toc="On the bench">
-<span class="sn">08 · Hardware</span><h2>On the bench</h2>
+<span class="sn">09 · Hardware</span><h2>On the bench</h2>
 {fig("strike-urbana-board.jpg", 1284, 1712, "Urbana FPGA board wired to the Nunchuk breakout", "The Urbana board with the Nunchuk breakout on its I²C header.")}
 </section>
 
 <section id="lessons" data-toc="What I learned">
-<span class="sn">09 · Reflection</span><h2>What I'd tell myself at version 1</h2>
+<span class="sn">10 · Reflection</span><h2>What I'd tell myself at version 1</h2>
 {beats([("Write down what's wrong before fixing it", "The four problems from version 1 became the spec for version 2, and every module traces back to one of them."),
         ("Model it in software, then prove the hardware matches", "A bit-exact golden model made a 500-line physics engine debuggable. Without it, 'the pins look wrong' has no answer."),
         ("Next: learn the swing", "Train a classifier on the recorded swings and run it in fixed point on the FPGA, replacing hand-tuned thresholds.")])}
@@ -465,7 +482,7 @@ S["hackillinois"] = f"""
 S["ece385"] = f"""
 <section id="path" data-toc="The path">
 <span class="sn">01 · The path</span><h2>Every lab added one layer</h2>
-<p class="lead" data-a="up">ECE 385 starts with chips on a breadboard and ends with a system-on-chip. Each lab added one layer of abstraction, and the final project, <a href="strike-urbana.html">Strike Urbana</a>, started from the Lab 6 MicroBlaze, USB and HDMI system.</p>
+<p class="lead" data-a="up">ECE 385 starts with chips on a breadboard and ends with a system-on-chip. Each lab added one layer of abstraction, and the final project, <a href="strike-urbana.html">Strike Urbana</a>, started from the Lab 6 MicroBlaze, USB and HDMI system and ended with no processor at all.</p>
 {chain([("Lab 2 · Logic", "TTL → 8-bit RTL"), ("Lab 3 · Timing", "16-bit adders"), ("Lab 5 · CPU", "SLC-3.2"), ("Lab 6 · SoC", "MicroBlaze + USB/HDMI"), ("Lab 7 · AXI", "HDMI text IP")])}
 </section>
 
